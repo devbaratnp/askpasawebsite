@@ -1,5 +1,5 @@
 /* AskPasa — shared site script.
-   Renders the header and footer, the mobile menu, autocomplete, and exposes
+   Sets up selects and autocomplete, and exposes
    helpers (AP.search, AP.card, AP.row, AP.icon ...) that every page uses. */
 (function () {
   var AP = (window.AP = window.AP || {});
@@ -269,45 +269,13 @@
     });
   }
 
-  /* ---------- Header & footer ---------- */
-  var NAV = [['search', 'Explore', 'search.html'], ['categories', 'Categories', 'categories.html'], ['cities', 'Cities', 'cities.html'], ['guides', 'Guides', 'guides.html'], ['advertise', 'Advertise', 'advertise.html']];
-  function header(active) {
-    return '<div class="container bar">' +
-      '<a class="logo" href="index.html" aria-label="AskPasa home"><img src="assets/logo.png" alt="AskPasa" width="160" height="34"></a>' +
-      '<nav class="nav" aria-label="Primary">' + NAV.map(function (n) { return '<a href="' + n[2] + '"' + (n[0] === active ? ' class="is-active" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
-      '<div class="header-actions"><a class="btn btn-ghost hide-sm" href="login.html">Sign in</a>' +
-      '<a class="btn btn-primary" href="add-business.html">' + AP.icon('store', 18) + '<span class="cta-long">Add Your Business</span><span class="cta-short">Add business</span></a>' +
-      '<button class="btn btn-outline btn-square menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">' + AP.icon('menu', 22) + '</button></div></div>' +
-      '<nav id="drawer" class="drawer" aria-label="Menu" hidden><div class="container" style="padding:0">' +
-      NAV.map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') +
-      '<a href="login.html">Sign in</a><a href="dashboard.html">Business dashboard</a></div></nav>';
-  }
-  function footer() {
-    var col = function (title, links) { return '<div><h4>' + title + '</h4><ul>' + links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + '</a></li>'; }).join('') + '</ul></div>'; };
-    return '<div class="container"><div class="footer-top">' +
-      '<div class="footer-brand"><img src="assets/logo-reversed.png" alt="AskPasa" width="170" height="36"><p>Discover What’s Around You. A business discovery platform for finding businesses and services across Nepal.</p></div>' +
-      col('Discover', [['Search businesses', 'search.html'], ['All categories', 'categories.html'], ['Cities', 'cities.html'], ['Local guides', 'guides.html']]) +
-      col('Top cities', AP.cities.slice(0, 5).map(function (c) { return [c.name, 'city.html?slug=' + c.slug]; })) +
-      col('For businesses', [['Add your business', 'add-business.html'], ['Claim your business', 'claim.html'], ['Advertise', 'advertise.html'], ['Business dashboard', 'dashboard.html']]) +
-      col('AskPasa', [['About', 'about.html'], ['How verification works', 'verification.html'], ['Report a listing', 'report.html'], ['Contact', 'contact.html']]) +
-      '</div><div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' AskPasa · askpasa.com</span><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="terms.html#listing-policy">Listing policy</a></nav></div></div>';
-  }
+  /* Header and footer live in assets/js/components.js (<ap-header>, <ap-footer>). */
 
   var readyQueue = [];
   /* Page scripts call AP.ready(fn): it runs after the header, selects and autocomplete are set up. */
   AP.ready = function (fn) { if (AP._inited) fn(); else readyQueue.push(fn); };
 
   AP.init = function () {
-    var active = document.body.getAttribute('data-page') || '';
-    var h = document.getElementById('site-header'), f = document.getElementById('site-footer');
-    if (h) { h.className = 'site-header'; h.innerHTML = header(active); }
-    if (f) { f.className = 'site-footer'; f.innerHTML = footer(); }
-    var btn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer');
-    if (btn && drawer) btn.addEventListener('click', function () {
-      var open = drawer.hidden; drawer.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-      btn.innerHTML = AP.icon(open ? 'close' : 'menu', 22);
-    });
     fillCities();
     document.querySelectorAll('[data-suggest]').forEach(bindSuggest);
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = AP.icon(el.getAttribute('data-icon'), +el.getAttribute('data-size') || 20) + el.innerHTML; });

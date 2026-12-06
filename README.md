@@ -36,7 +36,8 @@ With a real backend, replace `assets/js/data.js` with an API call and move the s
 
 - `assets/css/site.css`: all styles
 - `assets/js/data.js`: sample categories, cities, businesses and guides
-- `assets/js/app.js`: header, footer, menu, autocomplete, search and HTML helpers
+- `assets/js/app.js`: autocomplete, search and HTML helpers
+- `assets/js/components.js`: shared `<ap-header>` (with sticky search) and `<ap-footer>` components
 - `DEVELOPMENT.md`: page template, helpers and CSS classes for adding pages
 
 ## Docs

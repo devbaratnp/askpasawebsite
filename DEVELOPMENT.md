@@ -6,11 +6,12 @@ Plain HTML, one shared stylesheet and two shared scripts. No build step, no fram
 
 - `assets/css/site.css`: every style. Do not add `<style>` blocks to pages; use the classes below. Small one-off inline `style=""` for spacing is fine.
 - `assets/js/data.js`: sample data on `window.AP`: `AP.categories`, `AP.cities`, `AP.businesses`, `AP.guides`.
-- `assets/js/app.js`: header, footer, mobile menu, autocomplete, search engine and HTML helpers.
+- `assets/js/app.js`: autocomplete, search engine and HTML helpers.
+- `assets/js/components.js`: the shared `<ap-header>` and `<ap-footer>` components. Edit the nav and footer links at the top of this file; every page updates.
 
 ## Page template
 
-Every page uses exactly this shell. Set `data-page` on `<body>` to highlight the nav: `home`, `search`, `categories`, `cities`, `guides`, `advertise`, or leave it empty.
+Every page uses exactly this shell. Set `active` on `<ap-header>` to highlight a nav link: `home`, `search`, `categories`, `cities`, `guides`, `advertise`, or leave it out.
 
 ```html
 <!doctype html>
@@ -28,14 +29,15 @@ Every page uses exactly this shell. Set `data-page` on `<body>` to highlight the
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-page="">
-<header id="site-header"></header>
+<body>
+<ap-header active=""></ap-header>
 <main>
   <!-- page content -->
 </main>
-<footer id="site-footer"></footer>
+<ap-footer></ap-footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/components.js"></script>
 <script>
 AP.ready(function () {
   // page logic: runs after header/footer, selects and autocomplete are ready
@@ -44,6 +46,13 @@ AP.ready(function () {
 </body>
 </html>
 ```
+
+## Shared components
+
+- `<ap-header active="search">`: logo, sticky search bar (with autocomplete and city picker), Sign in, Add Your Business, the nav row, and the mobile menu. The header search hides itself while a big search box near the top of the page (`.hero-search` or `.searchbar`) is on screen.
+- `<ap-footer>`: link columns, legal links and copyright.
+
+Both are custom elements defined in `assets/js/components.js`. The header search fields have ids `hs-form`, `hs-q` and `hs-city`, so a page can read or drive them (search.html does).
 
 ## JavaScript helpers (from app.js)
 

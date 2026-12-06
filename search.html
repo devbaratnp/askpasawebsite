@@ -14,17 +14,12 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-page="search">
-<header id="site-header"></header>
+<ap-header active="search"></ap-header>
 
 <main>
-<section class="page-hero" style="padding:28px 0">
+<section class="page-hero" style="padding:18px 0">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb" id="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Search</span></nav>
-    <form class="searchbar" id="search-form" role="search" data-suggest-host>
-      <label class="sb-what"><span data-icon="search"></span><input type="search" name="q" id="q" placeholder="Search businesses, services…" data-suggest aria-label="Search businesses or services"></label>
-      <label class="sb-where"><span data-icon="pin" data-size="18"></span><select name="city" id="city" data-cities="All of Nepal" aria-label="Location"></select></label>
-      <button class="btn btn-accent" type="submit">Search</button>
-    </form>
   </div>
 </section>
 
@@ -61,6 +56,7 @@
           <label class="check"><input type="checkbox" id="f-verified">Verified only</label>
           <label class="check"><input type="checkbox" id="f-open">Open now</label>
         </fieldset>
+        <fieldset><legend>City</legend><div id="f-cities"></div></fieldset>
         <fieldset><legend>Category</legend><div id="f-cats"></div></fieldset>
         <fieldset id="area-set" hidden><legend>Area</legend><div id="f-areas"></div></fieldset>
       </div>
@@ -69,9 +65,10 @@
 </div>
 </main>
 
-<footer id="site-footer"></footer>
+<ap-footer></ap-footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/components.js"></script>
 <script>
 AP.ready(function () {
   var PER_PAGE = 8;
@@ -84,7 +81,7 @@ AP.ready(function () {
     sort: p.get('sort') || 'relevance', page: +p.get('page') || 1
   };
 
-  $('q').value = state.q; $('city').value = state.city; $('sort').value = state.sort;
+  $('hs-q').value = state.q; $('hs-city').value = state.city; $('sort').value = state.sort;
   $('f-verified').checked = state.verified; $('f-open').checked = state.open;
 
   function syncUrl() {
@@ -108,6 +105,13 @@ AP.ready(function () {
         var n = cc[c.slug] || 0;
         if (!n && state.category !== c.slug) return '';
         return '<label class="check"><input type="radio" name="cat" value="' + c.slug + '"' + (state.category === c.slug ? ' checked' : '') + '>' + AP.esc(c.short) + '<span class="n">' + n + '</span></label>';
+      }).join('');
+    var tc = facetCounts('city');
+    $('f-cities').innerHTML = '<label class="check"><input type="radio" name="fcity" value=""' + (!state.city ? ' checked' : '') + '>All of Nepal</label>' +
+      AP.cities.map(function (c) {
+        var n = tc[c.slug] || 0;
+        if (!n && state.city !== c.slug) return '';
+        return '<label class="check"><input type="radio" name="fcity" value="' + c.slug + '"' + (state.city === c.slug ? ' checked' : '') + '>' + AP.esc(c.name) + '<span class="n">' + n + '</span></label>';
       }).join('');
     var ac = facetCounts('areas'), areas = Object.keys(ac).sort();
     $('area-set').hidden = !state.city || !areas.length;
@@ -152,7 +156,7 @@ AP.ready(function () {
       $('results').innerHTML = '<div class="empty"><h2>No businesses match that search</h2><p>Check the spelling, remove a filter, or try a related word.</p>' +
         '<div class="chips">' + (state.city || state.category || state.verified || state.open || state.areas.length ? '<button class="chip" type="button" id="broaden">Search all of Nepal, no filters</button>' : '') +
         tips.map(function (w) { return '<a class="chip" href="' + AP.searchUrl({ q: w, city: state.city }) + '">' + w + '</a>'; }).join('') + '</div></div>';
-      var br = $('broaden'); if (br) br.onclick = function () { state = { q: state.q, city: '', category: '', areas: [], letter: '', verified: false, open: false, sort: 'relevance', page: 1 }; $('city').value = ''; update(); };
+      var br = $('broaden'); if (br) br.onclick = function () { state = { q: state.q, city: '', category: '', areas: [], letter: '', verified: false, open: false, sort: 'relevance', page: 1 }; $('hs-city').value = ''; update(); };
     } else {
       $('results').innerHTML = (state.page === 1 && r.sponsored ? AP.row(r.sponsored, { sponsored: true }) : '') + slice.map(function (b) { return AP.row(b); }).join('');
     }
@@ -168,17 +172,18 @@ AP.ready(function () {
   }
   function update() { state.page = 1; render(); }
 
-  $('search-form').addEventListener('submit', function (e) {
+  $('hs-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    state.q = $('q').value.trim(); state.city = $('city').value; state.areas = []; state.letter = '';
+    state.q = $('hs-q').value.trim(); state.city = $('hs-city').value; state.areas = []; state.letter = '';
     update();
   });
-  $('city').addEventListener('change', function () { state.city = this.value; state.areas = []; update(); });
+  $('hs-city').addEventListener('change', function () { state.city = this.value; state.areas = []; update(); });
   $('sort').addEventListener('change', function () { state.sort = this.value; update(); });
   $('f-verified').addEventListener('change', function () { state.verified = this.checked; update(); });
   $('f-open').addEventListener('change', function () { state.open = this.checked; update(); });
   $('filters').addEventListener('change', function (e) {
     if (e.target.name === 'cat') { state.category = e.target.value; update(); }
+    if (e.target.name === 'fcity') { state.city = e.target.value; state.areas = []; $('hs-city').value = state.city; update(); }
     if (e.target.name === 'area') {
       state.areas = Array.prototype.slice.call(document.querySelectorAll('input[name=area]:checked')).map(function (i) { return i.value; });
       update();
@@ -186,14 +191,14 @@ AP.ready(function () {
   });
   $('clear').addEventListener('click', function () {
     state = { q: '', city: '', category: '', areas: [], letter: '', verified: false, open: false, sort: 'relevance', page: 1 };
-    $('q').value = ''; $('city').value = ''; $('sort').value = 'relevance'; $('f-verified').checked = false; $('f-open').checked = false;
+    $('hs-q').value = ''; $('hs-city').value = ''; $('sort').value = 'relevance'; $('f-verified').checked = false; $('f-open').checked = false;
     render();
   });
   $('active').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var k = b.getAttribute('data-k');
-    if (k === 'q') { state.q = ''; $('q').value = ''; }
-    else if (k === 'city') { state.city = ''; state.areas = []; $('city').value = ''; }
+    if (k === 'q') { state.q = ''; $('hs-q').value = ''; }
+    else if (k === 'city') { state.city = ''; state.areas = []; $('hs-city').value = ''; }
     else if (k === 'category') state.category = '';
     else if (k === 'letter') state.letter = '';
     else if (k === 'verified') { state.verified = false; $('f-verified').checked = false; }

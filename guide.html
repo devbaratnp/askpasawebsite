@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-page="guides">
-<header id="site-header"></header>
+<ap-header active="guides"></ap-header>
 <main id="main">
   <div class="container-sm" style="padding-top:40px">
     <article>
@@ -44,9 +44,10 @@
     <div class="grid grid-3" id="more"></div>
   </div>
 </main>
-<footer id="site-footer"></footer>
+<ap-footer></ap-footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/components.js"></script>
 <script>
 AP.ready(function () {
   var $ = function (id) { return document.getElementById(id); };
