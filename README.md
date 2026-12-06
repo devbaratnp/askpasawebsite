@@ -13,6 +13,15 @@ Static website for **AskPasa** (askpasa.com), a Nepal-focused business discovery
 
 Plain HTML and CSS with a small script for the mobile menu. No build step: open `index.html` in a browser, or serve the folder with any static host (GitHub Pages, Hostinger, Netlify).
 
+## Docs
+
+`docs/` holds the original brand and product package:
+
+- `docs/brand-overview.md`: brand purpose, positioning, colours, type and logo rules
+- `docs/prd.md`: product requirements for the website, mobile app and admin panel
+- `docs/business-goals.md`: business model, goals, metrics and monetisation plan
+- `docs/assets/`: logo artwork and concept boards
+
 ## Brand
 
 - Colours: Deep Teal `#0F4C5C`, Lime `#84CC16`, Soft Green `#E6F7ED`, Light `#F8FAFC`, Slate `#647280`
