@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskPasa — Discover What's Around You</title>
+<meta name="description" content="Find local businesses, explore services and connect with companies across Nepal.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8FAFC}
+a{color:#0F4C5C;text-decoration:none}a:hover{color:#0B3A47}
+.ap-card{transition:box-shadow .15s,transform .15s}
+.ap-card:hover{box-shadow:0 10px 30px rgba(15,76,92,.10);transform:translateY(-2px)}
+.ap-nav a{color:#334155}.ap-nav a:hover{color:#0F4C5C}
+.ap-foot a{color:#CFE3E8}.ap-foot a:hover{color:#FFFFFF}
+.ap-menu,.ap-short,.ap-mob{display:none}
+@media (max-width:760px){
+.ap-hdr{gap:12px!important;padding:10px 16px!important}
+.ap-logo{height:28px!important}
+.ap-nav,.ap-signin,.ap-long,.ap-cta svg,.ap-desk{display:none!important}
+.ap-short{display:inline}
+.ap-menu,.ap-mob{display:flex!important}
+.ap-cta{padding:10px 14px!important;font-size:14px!important}
+.ap-h1{font-size:38px!important}
+.ap-h2{font-size:28px!important}
+.ap-pad{padding:28px 20px!important}
+.ap-heroimg{height:240px!important}
+.ap-badge{left:12px!important;right:12px}
+.ap-loc{border-left:0!important;border-top:1px solid #E2E8F0;flex:1 1 100%!important}
+.ap-sbtn{flex:1 1 100%!important}
+.ap-gallery{grid-template-rows:150px 150px 110px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ap-stepl{display:none}
+}
+</style>
+</head>
+<body>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A; background: #F8FAFC; min-height: 100vh">
+
+<!-- Header -->
+<header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0; position: sticky; top: 0; z-index: 10">
+<div class="ap-hdr" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<a href="index.html" aria-label="AskPasa home" style="display: flex; align-items: center"><img src="assets/logo.png" alt="AskPasa" class="ap-logo" style="height: 34px; width: auto; display: block"></a>
+<nav class="ap-nav" aria-label="Primary" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; flex-wrap: wrap; flex: 1 1 auto">
+<a href="search.html">Explore</a>
+<a href="#categories" style="display: flex; align-items: center; gap: 4px">Categories <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+<a href="#cities" style="display: flex; align-items: center; gap: 4px">Cities <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+<a href="#guides">Guides</a>
+<a href="#advertise">Advertise</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px; margin-left: auto">
+<a href="#" class="ap-signin" style="font-size: 15px; font-weight: 600; padding: 12px 14px">Sign in</a>
+<a href="Addbusiness.html" class="ap-cta" style="display: flex; align-items: center; gap: 8px; background: #0F4C5C; color: #FFFFFF; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"></path><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"></path><path d="M5 11v9h14v-9"></path></svg><span class="ap-long">Add Your Business</span><span class="ap-short">Add business</span></a><button type="button" class="ap-menu" aria-label="Menu" aria-expanded="false" id="ap-menu-btn" aria-controls="ap-drawer" style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0F4C5C; cursor: pointer; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+<div id="ap-drawer" hidden>
+<nav aria-label="Menu" style="border-top: 1px solid #E2E8F0; padding: 8px 16px 16px; display: flex; flex-direction: column; font-size: 16px; font-weight: 600">
+<a href="search.html" style="padding: 12px 0; border-bottom: 1px solid #F1F5F9">Explore</a>
+<a href="index.html#categories" style="padding: 12px 0; border-bottom: 1px solid #F1F5F9">Categories</a>
+<a href="index.html#cities" style="padding: 12px 0; border-bottom: 1px solid #F1F5F9">Cities</a>
+<a href="index.html#guides" style="padding: 12px 0; border-bottom: 1px solid #F1F5F9">Guides</a>
+<a href="index.html#advertise" style="padding: 12px 0; border-bottom: 1px solid #F1F5F9">Advertise</a>
+<a href="#" style="padding: 12px 0">Sign in</a>
+</nav>
+</div>
+</header>
+
+<!-- Hero -->
+<section style="background: #E6F7ED; overflow: hidden">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 72px; display: flex; gap: 48px; align-items: center; flex-wrap: wrap">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #0F4C5C; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid #C9EBD6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#84CC16" stroke="#3F6212" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5" fill="#FFFFFF"></circle></svg>
+Nepal's Business Directory</div>
+<h1 class="ap-h1" style="margin: 20px 0 0; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: #0F4C5C">Discover What's <span style="background: linear-gradient(transparent 62%, #84CC16 62%, #84CC16 90%, transparent 90%)">Around You.</span></h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #334155; max-width: 520px">Find local businesses, explore services and connect with companies across Nepal.</p>
+
+<form role="search" style="margin-top: 32px; background: #FFFFFF; border-radius: 18px; padding: 8px; display: flex; gap: 8px; flex-wrap: wrap; box-shadow: 0 12px 32px rgba(15,76,92,.12); max-width: 620px">
+<label style="flex: 1 1 200px; display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 52px; color: #647280">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search businesses or services</span>
+<input type="search" placeholder="Search businesses, services…" style="border: 0; outline: none; font: inherit; font-size: 16px; color: #0F172A; width: 100%; background: transparent">
+</label>
+<label class="ap-loc" style="flex: 0 1 160px; display: flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 52px; border-left: 1px solid #E2E8F0; color: #0F4C5C">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Location</span>
+<select style="border: 0; outline: none; font: inherit; font-size: 15px; font-weight: 600; color: #0F4C5C; background: transparent; width: 100%">
+<option>All of Nepal</option><option>Kathmandu</option><option>Lalitpur</option><option>Bhaktapur</option><option>Pokhara</option><option>Birgunj</option>
+</select>
+</label>
+<a href="search.html" class="ap-sbtn" style="display: flex; align-items: center; justify-content: center; background: #84CC16; color: #0F4C5C; font-weight: 700; font-size: 16px; padding: 0 28px; min-height: 52px; border-radius: 12px">Search</a>
+</form>
+
+<div style="margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span style="font-size: 14px; color: #475569; font-weight: 500; margin-right: 4px">Popular:</span>
+<a href="search.html" style="font-size: 14px; font-weight: 500; background: #FFFFFF; border: 1px solid #C9EBD6; padding: 8px 14px; border-radius: 999px">Restaurants</a>
+<a href="search.html" style="font-size: 14px; font-weight: 500; background: #FFFFFF; border: 1px solid #C9EBD6; padding: 8px 14px; border-radius: 999px">Clinics</a>
+<a href="search.html" style="font-size: 14px; font-weight: 500; background: #FFFFFF; border: 1px solid #C9EBD6; padding: 8px 14px; border-radius: 999px">Hostels</a>
+<a href="search.html" style="font-size: 14px; font-weight: 500; background: #FFFFFF; border: 1px solid #C9EBD6; padding: 8px 14px; border-radius: 999px">Electricians</a>
+<a href="search.html" style="font-size: 14px; font-weight: 500; background: #FFFFFF; border: 1px solid #C9EBD6; padding: 8px 14px; border-radius: 999px">Tuition centres</a>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; position: relative">
+<img class="ap-heroimg" src="assets/hero.jpg" alt="Kathmandu valley temples with Himalayan peaks behind" style="width: 100%; height: 440px; object-fit: cover; border-radius: 28px; display: block">
+<div class="ap-badge" style="position: absolute; left: -20px; bottom: 28px; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 12px 30px rgba(15,23,42,.14)">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #E6F7ED; display: flex; align-items: center; justify-content: center; color: #0F4C5C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></div>
+<div><div style="font-size: 14px; font-weight: 700; color: #0F4C5C">Verified by our team</div><div style="font-size: 13px; color: #647280">Every badge means a completed review</div></div>
+</div>
+<div style="position: absolute; right: 20px; top: 20px; background: rgba(255,255,255,.94); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #0F4C5C; display: flex; align-items: center; gap: 6px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Kathmandu Valley</div>
+</div>
+</div>
+</section>
+
+<!-- Trust strip -->
+<section style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></div><div><div style="font-weight: 700; color: #0F4C5C">Clearly marked verification</div><div style="font-size: 14px; color: #647280; line-height: 1.5; margin-top: 2px">Verified details are kept apart from owner-submitted ones.</div></div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></div><div><div style="font-weight: 700; color: #0F4C5C">Local, by city and area</div><div style="font-size: 14px; color: #647280; line-height: 1.5; margin-top: 2px">Browse by province, district, city or neighbourhood.</div></div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></div><div><div style="font-weight: 700; color: #0F4C5C">Contact in one tap</div><div style="font-size: 14px; color: #647280; line-height: 1.5; margin-top: 2px">Call, WhatsApp, visit the website or open directions.</div></div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10v4h4l7 4V6L7 10z"></path><path d="M18 9a4 4 0 0 1 0 6"></path></svg></div><div><div style="font-weight: 700; color: #0F4C5C">Ads always labelled</div><div style="font-size: 14px; color: #647280; line-height: 1.5; margin-top: 2px">Sponsored places never pose as regular results.</div></div></div>
+</div>
+</section>
+
+<!-- Categories -->
+<section id="categories" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div><h2 class="ap-h2" style="margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; color: #0F4C5C">Browse by category</h2><p style="margin: 8px 0 0; font-size: 17px; color: #647280">Start with what you need. Narrow it down by location next.</p></div>
+<a href="search.html" style="font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 10px 0">All categories <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px">
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 2-3 5v5h3v8"></path></svg></span><span style="font-weight: 700; font-size: 16px">Restaurants &amp; Cafés</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 13H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><span style="font-weight: 700; font-size: 16px">Shopping &amp; Retail</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"></path></svg></span><span style="font-weight: 700; font-size: 16px">Healthcare</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span><span style="font-weight: 700; font-size: 16px">Education</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 15l1.5-5A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 15v4H4z"></path><circle cx="8" cy="15.5" r="1"></circle><circle cx="16" cy="15.5" r="1"></circle></svg></span><span style="font-weight: 700; font-size: 16px">Automotive</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path></svg></span><span style="font-weight: 700; font-size: 16px">Real Estate</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 18v-5a3 3 0 0 0-3-3h-7v3"></path><circle cx="7" cy="10.5" r="1.5"></circle></svg></span><span style="font-weight: 700; font-size: 16px">Hotels &amp; Stays</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"></path></svg></span><span style="font-weight: 700; font-size: 16px">Home Services</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5h6v2M3 12h18"></path></svg></span><span style="font-weight: 700; font-size: 16px">Professional Services</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"></rect><path d="M3 19h18"></path></svg></span><span style="font-weight: 700; font-size: 16px">IT &amp; Technology</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="7" r="3"></circle><circle cx="6" cy="17" r="3"></circle><path d="M8.5 8.5 20 19M8.5 15.5 20 5"></path></svg></span><span style="font-weight: 700; font-size: 16px">Beauty &amp; Wellness</span></a>
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A"><span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9 12 4l9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"></path></svg></span><span style="font-weight: 700; font-size: 16px">Banking &amp; Finance</span></a>
+</div>
+</section>
+
+<!-- Featured -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div><h2 class="ap-h2" style="margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; color: #0F4C5C">Featured businesses</h2><p style="margin: 8px 0 0; font-size: 17px; color: #647280">Paid placements, always marked as Sponsored.</p></div>
+<a href="search.html" style="font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 10px 0">See more <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+
+<a href="business.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #0F172A">
+<div style="height: 150px; background: #E6F7ED; position: relative; display: flex; align-items: center; justify-content: center; color: #8FBFA0">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em">Sponsored</span>
+</div>
+<div style="padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #166534; background: #DCFCE7; padding: 3px 9px; border-radius: 999px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>Verified</span>
+
+<div style="font-size: 18px; font-weight: 700; color: #0F4C5C">Thamel Spice Kitchen</div>
+<div style="font-size: 14px; color: #647280">Restaurant · Nepali &amp; Newari</div>
+<div style="font-size: 14px; color: #334155; display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#647280" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Thamel, Kathmandu</div>
+</div>
+</a>
+
+<a href="business.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #0F172A">
+<div style="height: 150px; background: #E6F7ED; position: relative; display: flex; align-items: center; justify-content: center; color: #8FBFA0">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em">Sponsored</span>
+</div>
+<div style="padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #166534; background: #DCFCE7; padding: 3px 9px; border-radius: 999px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>Verified</span>
+
+<div style="font-size: 18px; font-weight: 700; color: #0F4C5C">Patan Family Dental</div>
+<div style="font-size: 14px; color: #647280">Healthcare · Dental clinic</div>
+<div style="font-size: 14px; color: #334155; display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#647280" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Pulchowk, Lalitpur</div>
+</div>
+</a>
+
+<a href="business.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #0F172A">
+<div style="height: 150px; background: #E6F7ED; position: relative; display: flex; align-items: center; justify-content: center; color: #8FBFA0">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em">Sponsored</span>
+</div>
+<div style="padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px">
+
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; padding: 3px 9px; border-radius: 999px">Owner-submitted</span>
+<div style="font-size: 18px; font-weight: 700; color: #0F4C5C">Lakeside Bike Rentals</div>
+<div style="font-size: 14px; color: #647280">Automotive · Rentals</div>
+<div style="font-size: 14px; color: #334155; display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#647280" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Lakeside, Pokhara</div>
+</div>
+</a>
+
+<a href="business.html" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #0F172A">
+<div style="height: 150px; background: #E6F7ED; position: relative; display: flex; align-items: center; justify-content: center; color: #8FBFA0">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-8 8"></path></svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em">Sponsored</span>
+</div>
+<div style="padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #166534; background: #DCFCE7; padding: 3px 9px; border-radius: 999px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>Verified</span>
+
+<div style="font-size: 18px; font-weight: 700; color: #0F4C5C">Bagmati Learning Centre</div>
+<div style="font-size: 14px; color: #647280">Education · Tuition</div>
+<div style="font-size: 14px; color: #334155; display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#647280" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Baneshwor, Kathmandu</div>
+</div>
+</a>
+
+</div>
+</section>
+
+<!-- Cities -->
+<section id="cities" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0">
+<h2 class="ap-h2" style="margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; color: #0F4C5C">Explore by city</h2>
+<p style="margin: 8px 0 0; font-size: 17px; color: #647280">Every city page lists its businesses by category and neighbourhood.</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+
+<a href="search.html" class="ap-card" style="background: #0F4C5C; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Kathmandu</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Bagmati Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #0F4C5C; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Lalitpur</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Bagmati Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #0F4C5C; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Bhaktapur</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Bagmati Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a href="search.html" class="ap-card" style="background: #E6F7ED; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #0F4C5C; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Pokhara</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Gandaki Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a href="search.html" class="ap-card" style="background: #E6F7ED; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #0F4C5C; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Bharatpur</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Bagmati Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #0F4C5C; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Biratnagar</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Koshi Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a href="search.html" class="ap-card" style="background: #FFFFFF; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #0F4C5C; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Birgunj</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Madhesh Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+<a href="search.html" class="ap-card" style="background: #0F4C5C; border-radius: 20px; padding: 24px; min-height: 132px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF; position: relative; overflow: hidden">
+<svg width="140" height="70" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="position: absolute; right: -6px; bottom: -4px; opacity: .22"><path d="M0 70 30 30 45 45 70 12 95 42 110 28 140 60"></path><path d="M62 22 70 12 78 22"></path></svg>
+<div><div style="font-size: 22px; font-weight: 800">Butwal</div><div style="font-size: 14px; margin-top: 4px; opacity: .85">Lumbini Province</div></div>
+<div style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">Explore businesses <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</a>
+
+</div>
+</section>
+
+<!-- Recently added + how it works -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0; display: flex; gap: 32px; flex-wrap: wrap">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 24px; padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 26px; font-weight: 800; color: #0F4C5C">Recently added</h2><a href="search.html" style="font-weight: 600; font-size: 15px; padding: 8px 0">View all</a></div>
+<div style="margin-top: 16px; display: flex; flex-direction: column">
+
+<a href="business.html" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid #F1F5F9; color: #0F172A">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: #0F4C5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">G</span>
+<span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-weight: 700; color: #0F4C5C">Gauri Hardware &amp; Paints</span><span style="display: block; font-size: 14px; color: #647280; margin-top: 2px">Home Services · Adarsha Nagar, Birgunj</span></span>
+<span style="flex: none; font-size: 12px; font-weight: 600; color: #166534; background: #DCFCE7; padding: 4px 10px; border-radius: 999px">Verified</span>
+</a>
+
+<a href="business.html" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid #F1F5F9; color: #0F172A">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: #0F4C5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">S</span>
+<span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-weight: 700; color: #0F4C5C">Summit Physiotherapy</span><span style="display: block; font-size: 14px; color: #647280; margin-top: 2px">Healthcare · Maharajgunj, Kathmandu</span></span>
+<span style="flex: none; font-size: 12px; font-weight: 600; color: #166534; background: #DCFCE7; padding: 4px 10px; border-radius: 999px">Verified</span>
+</a>
+
+<a href="business.html" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid #F1F5F9; color: #0F172A">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: #0F4C5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">K</span>
+<span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-weight: 700; color: #0F4C5C">Koshi Mobile Repair</span><span style="display: block; font-size: 14px; color: #647280; margin-top: 2px">IT &amp; Technology · Main Road, Biratnagar</span></span>
+<span style="flex: none; font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; padding: 4px 10px; border-radius: 999px">Owner-submitted</span>
+</a>
+
+<a href="business.html" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid #F1F5F9; color: #0F172A">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: #0F4C5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">N</span>
+<span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-weight: 700; color: #0F4C5C">Newa Craft House</span><span style="display: block; font-size: 14px; color: #647280; margin-top: 2px">Shopping &amp; Retail · Taumadhi, Bhaktapur</span></span>
+<span style="flex: none; font-size: 12px; font-weight: 600; color: #166534; background: #DCFCE7; padding: 4px 10px; border-radius: 999px">Verified</span>
+</a>
+
+<a href="business.html" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid #F1F5F9; color: #0F172A">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: #0F4C5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">L</span>
+<span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-weight: 700; color: #0F4C5C">Lumbini Guest Inn</span><span style="display: block; font-size: 14px; color: #647280; margin-top: 2px">Hotels &amp; Stays · Traffic Chowk, Butwal</span></span>
+<span style="flex: none; font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; padding: 4px 10px; border-radius: 999px">Owner-submitted</span>
+</a>
+
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #E6F7ED; border-radius: 24px; padding: 32px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 800; color: #0F4C5C">How AskPasa works</h2>
+<ol style="margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<li style="display: flex; gap: 16px"><span style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: #84CC16; color: #0F4C5C; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><span><span style="display: block; font-weight: 700; color: #0F4C5C">Search</span><span style="display: block; font-size: 15px; color: #334155; line-height: 1.5; margin-top: 2px">Type a business name, service or keyword, then pick a city or area.</span></span></li>
+<li style="display: flex; gap: 16px"><span style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: #84CC16; color: #0F4C5C; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><span><span style="display: block; font-weight: 700; color: #0F4C5C">Compare</span><span style="display: block; font-size: 15px; color: #334155; line-height: 1.5; margin-top: 2px">Check hours, photos, location and which details are verified.</span></span></li>
+<li style="display: flex; gap: 16px"><span style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: #84CC16; color: #0F4C5C; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><span><span style="display: block; font-weight: 700; color: #0F4C5C">Connect</span><span style="display: block; font-size: 15px; color: #334155; line-height: 1.5; margin-top: 2px">Call, message on WhatsApp or get directions straight from the profile.</span></span></li>
+</ol>
+</div>
+</section>
+
+<!-- For businesses -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0">
+<div class="ap-pad" style="background: #0F4C5C; border-radius: 28px; padding: 56px; display: flex; gap: 48px; align-items: center; flex-wrap: wrap; color: #FFFFFF">
+<div style="flex: 1 1 440px; min-width: 0">
+<div style="font-size: 14px; font-weight: 700; color: #84CC16; letter-spacing: .08em; text-transform: uppercase">For business owners</div>
+<h2 class="ap-h2" style="margin: 12px 0 0; font-size: 40px; line-height: 1.15; font-weight: 800">Put your business where people are looking.</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #CFE3E8">Listing is free. Add your business, or claim one that is already on AskPasa, and keep your hours, photos and contact details up to date.</p>
+<div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap">
+<a href="Addbusiness.html" style="background: #84CC16; color: #0F4C5C; font-weight: 700; padding: 14px 24px; border-radius: 999px">Add Your Business</a>
+<a href="business.html" style="border: 1.5px solid #5E8F9B; color: #FFFFFF; font-weight: 600; padding: 13px 24px; border-radius: 999px">Claim Your Business</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 24px; color: #0F172A">
+<div style="font-size: 14px; font-weight: 600; color: #647280">Your listing</div>
+<div style="margin-top: 6px; font-size: 20px; font-weight: 800; color: #0F4C5C">[Your Business Name]</div>
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 28px; height: 28px; border-radius: 999px; background: #84CC16; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span><span style="font-weight: 600">Submitted</span><span style="margin-left: auto; font-size: 13px; color: #647280">Step 1</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 28px; height: 28px; border-radius: 999px; background: #FEF3C7; border: 2px solid #F59E0B; box-sizing: border-box"></span><span style="font-weight: 600">Pending review</span><span style="margin-left: auto; font-size: 13px; color: #92400E; font-weight: 600">In progress</span></div>
+<div style="display: flex; align-items: center; gap: 12px; color: #94A3B8"><span style="flex: none; width: 28px; height: 28px; border-radius: 999px; border: 2px solid #CBD5E1; box-sizing: border-box"></span><span style="font-weight: 600">Approved &amp; published</span><span style="margin-left: auto; font-size: 13px">Step 3</span></div>
+</div>
+<div style="margin-top: 20px; padding: 14px; background: #F8FAFC; border-radius: 12px; font-size: 14px; color: #475569; line-height: 1.5">Our team checks every submission before it goes live. You can track its status in your dashboard.</div>
+</div>
+</div>
+</section>
+
+<!-- Guides -->
+<section id="guides" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div><h2 class="ap-h2" style="margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; color: #0F4C5C">Local guides</h2><p style="margin: 8px 0 0; font-size: 17px; color: #647280">Practical write-ups to help you choose.</p></div>
+<a href="#" style="font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 10px 0">All guides <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px">
+<a href="#" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; color: #0F172A"><div style="height: 170px; background: #DCEFE4; display: flex; align-items: center; justify-content: center; color: #6FA483; font-size: 13px; font-weight: 600">Guide photo</div><div style="padding: 20px"><div style="font-size: 13px; font-weight: 700; color: #3F6212; text-transform: uppercase; letter-spacing: .06em">Kathmandu</div><div style="margin-top: 8px; font-size: 19px; font-weight: 700; color: #0F4C5C; line-height: 1.35">How to choose a reliable electrician in Kathmandu</div></div></a>
+<a href="#" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; color: #0F172A"><div style="height: 170px; background: #DCEFE4; display: flex; align-items: center; justify-content: center; color: #6FA483; font-size: 13px; font-weight: 600">Guide photo</div><div style="padding: 20px"><div style="font-size: 13px; font-weight: 700; color: #3F6212; text-transform: uppercase; letter-spacing: .06em">Pokhara</div><div style="margin-top: 8px; font-size: 19px; font-weight: 700; color: #0F4C5C; line-height: 1.35">Lakeside essentials: pharmacies, ATMs and repair shops</div></div></a>
+<a href="#" class="ap-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; color: #0F172A"><div style="height: 170px; background: #DCEFE4; display: flex; align-items: center; justify-content: center; color: #6FA483; font-size: 13px; font-weight: 600">Guide photo</div><div style="padding: 20px"><div style="font-size: 13px; font-weight: 700; color: #3F6212; text-transform: uppercase; letter-spacing: .06em">For owners</div><div style="margin-top: 8px; font-size: 19px; font-weight: 700; color: #0F4C5C; line-height: 1.35">Five things every business profile should include</div></div></a>
+</div>
+</section>
+
+<!-- Advertise -->
+<section id="advertise" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px">
+<div style="border: 1.5px dashed #9CC9AE; background: #FFFFFF; border-radius: 24px; padding: 36px 40px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap">
+<div style="display: flex; gap: 18px; align-items: center; flex: 1 1 480px; min-width: 0"><span style="flex: none; width: 56px; height: 56px; border-radius: 16px; background: #E6F7ED; color: #0F4C5C; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10v4h4l7 4V6L7 10z"></path><path d="M18 9a4 4 0 0 1 0 6"></path></svg></span><div><div style="font-size: 22px; font-weight: 800; color: #0F4C5C">Advertise With AskPasa</div><div style="margin-top: 4px; font-size: 16px; color: #647280; line-height: 1.5">Reach people searching in your category or city, with clear dates and reporting.</div></div></div>
+<a href="#" style="border: 1.5px solid #0F4C5C; color: #0F4C5C; font-weight: 700; padding: 13px 24px; border-radius: 999px">Talk to our team</a>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="ap-foot" style="background: #0B3A47; color: #CFE3E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: flex; gap: 48px; flex-wrap: wrap">
+<div style="flex: 1 1 280px; min-width: 0">
+<img src="assets/logo-reversed.png" alt="AskPasa" style="height: 36px; width: auto; display: block">
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.6; max-width: 300px">Discover What's Around You. A business discovery platform for finding businesses and services across Nepal.</p>
+</div>
+<div style="flex: 1 1 150px"><div style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px">Discover</div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="search.html">Explore businesses</a><a href="#categories">Categories</a><a href="#cities">Cities</a><a href="#guides">Local guides</a></div></div>
+<div style="flex: 1 1 150px"><div style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px">For businesses</div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="Addbusiness.html">Add your business</a><a href="business.html">Claim your business</a><a href="#advertise">Advertise</a><a href="#">Business dashboard</a></div></div>
+<div style="flex: 1 1 150px"><div style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px">AskPasa</div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><a href="#">About</a><a href="#">How verification works</a><a href="#">Report a listing</a><a href="#">Contact</a></div></div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #1F5563; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px"><span>© 2026 AskPasa · askpasa.com</span><span style="display: flex; gap: 20px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Listing policy</a></span></div>
+</footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('ap-menu-btn');
+  var drawer = document.getElementById('ap-drawer');
+  if (!btn || !drawer) return;
+  btn.addEventListener('click', function () {
+    var open = drawer.hasAttribute('hidden');
+    if (open) drawer.removeAttribute('hidden'); else drawer.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>
