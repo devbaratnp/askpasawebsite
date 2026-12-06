@@ -80,7 +80,7 @@
           var visible = entries[0].isIntersecting;
           header.classList.toggle('hs-off', visible);
           if (visible) { var sg = header.querySelector('.suggest'); if (sg) sg.hidden = true; }
-        }, { rootMargin: '-72px 0px 0px 0px' }).observe(big);
+        }, { rootMargin: '-' + Math.round(header.offsetHeight) + 'px 0px 0px 0px' }).observe(big);
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
     }
