@@ -2,16 +2,42 @@
 
 Static website for **AskPasa** (askpasa.com), a Nepal-focused business discovery platform. Tagline: *Discover What's Around You.*
 
+Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser, or deploy the folder to any static host (Vercel, GitHub Pages, Hostinger).
+
 ## Pages
 
-| File | Page |
-|---|---|
-| `index.html` | Homepage: search, categories, featured businesses, cities, guides |
-| `search.html` | Search results with filters |
-| `business.html` | Business profile (sample: Thamel Spice Kitchen) |
-| `add-business.html` | Add Your Business form, step 1 of 5 |
+**Discover**
+- `index.html`: homepage, search hero with autocomplete, categories, featured, cities, recent listings, A–Z, guides
+- `search.html`: search with filters (category, area, verified, open now), sorting, paging and shareable URLs
+- `business.html?id=…`: business profile with gallery, hours, map, verification details, similar places
+- `categories.html`, `category.html?slug=…`: all categories and one category
+- `cities.html`, `city.html?slug=…`: all cities and one city
+- `guides.html`, `guide.html?slug=…`: local guides
 
-Plain HTML and CSS with a small script for the mobile menu. No build step: open `index.html` in a browser, or serve the folder with any static host (GitHub Pages, Hostinger, Netlify).
+**For businesses**
+- `add-business.html`: 5-step listing form with draft saving
+- `claim.html?id=…`: claim an existing listing
+- `dashboard.html`: owner dashboard (listings, statuses, saved places, settings)
+- `advertise.html`: listing plans and advertising enquiry
+- `admin.html`: moderator review queue (prototype)
+
+**Accounts and info**
+- `login.html`, `register.html`
+- `about.html`, `contact.html`, `verification.html`, `report.html`
+- `privacy.html`, `terms.html` (drafts, need legal review), `404.html`
+
+## How search works
+
+All search runs in the browser (`AP.search` in `assets/js/app.js`). It matches every word of the query against business names, services, categories, areas, cities and descriptions, and ranks name matches highest. The query and filters live in the URL, so any search can be shared. At most one sponsored listing is shown, pinned on top and labelled "Sponsored", and only when it matches the search.
+
+With a real backend, replace `assets/js/data.js` with an API call and move the search to the server (for example MySQL full-text search or Meilisearch).
+
+## Code layout
+
+- `assets/css/site.css`: all styles
+- `assets/js/data.js`: sample categories, cities, businesses and guides
+- `assets/js/app.js`: header, footer, menu, autocomplete, search and HTML helpers
+- `DEVELOPMENT.md`: page template, helpers and CSS classes for adding pages
 
 ## Docs
 
@@ -30,6 +56,7 @@ Plain HTML and CSS with a small script for the mobile menu. No build step: open 
 
 ## Before launch
 
-- Business names, phone numbers, addresses and descriptions are sample or `[placeholder]` content.
-- Grey photo boxes need real photos of businesses and places.
-- Search, filters and forms are front-end only. They need a backend (listings, admin review, accounts).
+- Every business in `data.js` is fictional sample content. Phone numbers, addresses, prices and contact details are `[placeholders]`.
+- Photos are Unsplash stock images loaded from images.unsplash.com. Replace them with real photos of businesses and places.
+- Forms, sign-in, the dashboard and the admin queue are front-end only. They need the backend (accounts, listings, review workflow).
+- The privacy policy and terms are drafts and must be reviewed by a lawyer.

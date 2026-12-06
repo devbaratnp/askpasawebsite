@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category | AskPasa</title>
+<meta name="description" content="Browse verified and owner-submitted businesses in one category across Nepal, with popular services and city filters.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="categories">
+<header id="site-header"></header>
+<main id="main"></main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var main = document.getElementById('main');
+  var c = AP.cat(AP.param('slug'));
+
+  if (!c) {
+    document.title = 'Category not found | AskPasa';
+    main.innerHTML = '<div class="container" style="padding-top:64px"><div class="empty">' +
+      '<h2>We could not find that category</h2>' +
+      '<p>The link may be out of date. Choose a category from the full list.</p>' +
+      '<div class="chips"><a class="chip" href="categories.html">All categories</a></div>' +
+      '</div></div>';
+    return;
+  }
+
+  document.title = c.name + ' in Nepal | AskPasa';
+
+  var list = AP.businesses.filter(function (b) { return b.category === c.slug; });
+  var sponsored = list.filter(function (b) { return b.sponsored; });
+  var others = list.filter(function (b) { return !b.sponsored; })
+    .sort(function (a, z) { return (z.verified - a.verified) || (a.order - z.order); });
+  var ordered = sponsored.concat(others);
+
+  var cityChips = AP.cities.map(function (city) {
+    var n = list.filter(function (b) { return b.city === city.slug; }).length;
+    if (!n) return '';
+    return '<a class="chip" href="' + AP.esc(AP.searchUrl({ category: c.slug, city: city.slug })) + '">' +
+      AP.esc(city.name) + ' (' + n + ')</a>';
+  }).join('');
+
+  var tagCount = {};
+  list.forEach(function (b) { b.tags.forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
+  var topTags = Object.keys(tagCount).sort(function (a, z) {
+    return (tagCount[z] - tagCount[a]) || (a < z ? -1 : a > z ? 1 : 0);
+  }).slice(0, 8);
+  var tagChips = topTags.map(function (t) {
+    return '<a class="chip" href="' + AP.esc(AP.searchUrl({ q: t })) + '">' + AP.esc(t) + '</a>';
+  }).join('');
+
+  var html = '<section class="page-hero has-img" style="background-image:url(\'' + AP.img(c.img, 1600) + '\')">' +
+    '<div class="container">' +
+    '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>' +
+    '<a href="categories.html">Categories</a><span aria-hidden="true">/</span>' +
+    '<span aria-current="page">' + AP.esc(c.name) + '</span></nav>' +
+    '<h1>' + AP.esc(c.name) + '</h1>' +
+    '<p class="lead">' + AP.esc(c.blurb) + '</p>' +
+    '</div></section>';
+
+  html += '<div class="container">';
+
+  if (cityChips) {
+    html += '<section class="section" style="padding-top:40px">' +
+      '<div class="eyebrow">Find it in a city</div>' +
+      '<div class="chips" style="margin-top:12px">' + cityChips + '</div></section>';
+  }
+
+  var rows = ordered.map(function (b) { return AP.row(b, { sponsored: true }); }).join('');
+  html += '<section class="section" style="padding-top:40px"><div class="layout"><div class="main">' +
+    '<h2 style="font-size:26px">Verified in this category</h2>' +
+    '<p class="muted" style="margin-top:6px;font-size:15px">Paid placements are labelled Sponsored. Verified listings come before owner-submitted ones.</p>' +
+    '<div class="results">' + (rows || '<div class="empty"><h2>No listings yet</h2><p>Be the first to add a business in this category.</p>' +
+      '<div class="chips"><a class="chip" href="add-business.html">Add your business</a></div></div>') + '</div>' +
+    '</div>' +
+    '<aside class="aside">' +
+      '<div class="card"><h3 style="font-size:20px;font-weight:800">Popular services</h3>' +
+      '<div class="chips" style="margin-top:14px">' + (tagChips || '<p class="muted">No services listed yet.</p>') + '</div></div>' +
+      '<div class="card-soft"><h3 style="font-size:20px;font-weight:800">Own a business in this category?</h3>' +
+      '<p style="margin-top:8px;font-size:15px;color:var(--body)">Add your listing and keep your hours, photos and contact details up to date.</p>' +
+      '<a class="btn btn-primary btn-block" href="add-business.html" style="margin-top:16px">Add your business</a></div>' +
+    '</aside></div></section>';
+
+  html += '</div>';
+  main.innerHTML = html;
+});
+</script>
+</body>
+</html>

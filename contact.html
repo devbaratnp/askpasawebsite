@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us | AskPasa</title>
+<meta name="description" content="Contact the AskPasa team about listings, advertising, partnerships or press.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <h1>Contact us</h1>
+    <p class="lead">Send us a question, a listing problem or a partnership idea. Tell us what you need, and the team will get back to you by email.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="layout section">
+    <div class="main card">
+      <form class="form" id="contact-form" novalidate>
+        <p class="help">Fields marked <span aria-hidden="true">*</span> are required.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ct-name">Your name <span aria-hidden="true">*</span></label>
+            <input class="input" id="ct-name" name="name" type="text" autocomplete="name" required aria-describedby="ct-name-error">
+            <p class="error-text" id="ct-name-error" hidden>Enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="ct-email">Email <span aria-hidden="true">*</span></label>
+            <input class="input" id="ct-email" name="email" type="email" autocomplete="email" required aria-describedby="ct-email-error">
+            <p class="error-text" id="ct-email-error" hidden>Enter a valid email address.</p>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="ct-phone">Phone <span class="opt">(optional)</span></label>
+            <input class="input" id="ct-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="ct-topic">Topic <span aria-hidden="true">*</span></label>
+            <select class="select" id="ct-topic" name="topic" required aria-describedby="ct-topic-error">
+              <option value="">Choose a topic</option>
+              <option>General question</option>
+              <option>Listing problem</option>
+              <option>Advertising</option>
+              <option>Partnership</option>
+              <option>Press</option>
+            </select>
+            <p class="error-text" id="ct-topic-error" hidden>Choose a topic.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ct-message">Message <span aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="ct-message" name="message" rows="6" required aria-describedby="ct-message-error"></textarea>
+          <p class="error-text" id="ct-message-error" hidden>Write a short message.</p>
+        </div>
+
+        <div class="form-actions">
+          <p class="help">We reply to the email address you give.</p>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="aside">
+      <div class="card">
+        <h3>Get in touch</h3>
+        <div class="kv" style="margin-top:18px">
+          <div class="row"><span class="ic" data-icon="mail" data-size="18"></span><div><small>Email</small><b>[EMAIL]</b></div></div>
+          <div class="row"><span class="ic" data-icon="phone" data-size="18"></span><div><small>Phone</small><b>[PHONE]</b></div></div>
+          <div class="row"><span class="ic" data-icon="pin" data-size="18"></span><div><small>Office</small><b>[OFFICE ADDRESS], Kathmandu</b></div></div>
+          <div class="row"><span class="ic" data-icon="clock" data-size="18"></span><div><small>Office hours</small><b>[OFFICE HOURS]</b></div></div>
+        </div>
+      </div>
+
+      <div class="card-soft">
+        <h3>Quick links</h3>
+        <ul style="list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px">
+          <li><a class="link-arrow" href="report.html">Report a listing <span data-icon="arrow" data-size="18"></span></a></li>
+          <li><a class="link-arrow" href="claim.html">Claim a business <span data-icon="arrow" data-size="18"></span></a></li>
+          <li><a class="link-arrow" href="advertise.html">Advertise <span data-icon="arrow" data-size="18"></span></a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setState(el, ok) {
+    el.classList.toggle('is-invalid', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
+    var err = document.getElementById(el.id + '-error');
+    if (err) err.hidden = ok;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var v = el.value.trim();
+      var ok = v !== '' && (el.type !== 'email' || emailRe.test(v));
+      setState(el, ok);
+      if (!ok && !firstBad) firstBad = el;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    var box = document.createElement('div');
+    box.className = 'alert alert-ok';
+    box.setAttribute('role', 'status');
+    box.tabIndex = -1;
+    box.textContent = 'Thanks, we have your message. Our team will reply by email within [X] working days.';
+    form.replaceWith(box);
+    box.focus();
+  });
+});
+</script>
+</body>
+</html>

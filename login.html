@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | AskPasa</title>
+<meta name="description" content="Sign in to manage your AskPasa business listing.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<div class="auth-wrap">
+  <div class="auth-art" style="background-image:url('https://images.unsplash.com/photo-1623492701902-47dc207df5dc?auto=format&fit=crop&q=70&w=1200')">
+    <div class="cap">
+      <h2>Welcome back</h2>
+      <p>Keep your business details, hours and photos up to date, and see where your listing stands.</p>
+    </div>
+  </div>
+  <div class="auth-form">
+    <div class="box">
+      <a href="index.html" aria-label="AskPasa home" style="display:inline-block;margin-bottom:28px"><img src="assets/logo.png" alt="AskPasa" width="160" height="34" style="height:34px;width:auto"></a>
+      <h1>Sign in</h1>
+      <form class="form" id="login-form" novalidate style="margin-top:24px">
+        <div class="field">
+          <label for="email">Email *</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password *</label>
+          <div style="position:relative">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required style="padding-right:84px">
+            <button class="btn btn-ghost btn-sm" type="button" id="toggle-pw" aria-label="Show password" aria-pressed="false" aria-controls="password" style="position:absolute;right:4px;top:5px">Show</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <label class="check" for="remember"><input type="checkbox" id="remember"> <span>Remember me</span></label>
+          <a href="#" id="forgot" style="font-weight:700;font-size:15px">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+      <div class="divider" style="margin:24px 0">or</div>
+      <button class="btn btn-outline btn-block" type="button" id="google-btn">Continue with Google</button>
+      <div id="google-msg" role="status" style="margin-top:16px"></div>
+      <p class="muted" style="margin-top:28px;font-size:15px;text-align:center">New to AskPasa? <a href="register.html" style="font-weight:700">Create an account</a></p>
+    </div>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('login-form');
+  var email = $('email');
+  var password = $('password');
+  var toggle = $('toggle-pw');
+  var google = $('google-btn');
+  var googleMsg = $('google-msg');
+  var forgot = $('forgot');
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setError(el, msg) {
+    var field = el.closest('.field');
+    var p = field.querySelector('.error-text');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'error-text';
+      p.id = el.id + '-error';
+      field.appendChild(p);
+    }
+    p.textContent = msg;
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+  }
+
+  function clearField(field) {
+    var p = field.querySelector('.error-text');
+    if (p) p.parentNode.removeChild(p);
+    field.querySelectorAll('[aria-invalid]').forEach(function (el) {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    });
+  }
+
+  form.addEventListener('input', function (e) {
+    var f = e.target.closest('.field');
+    if (f) clearField(f);
+  });
+
+  toggle.addEventListener('click', function () {
+    var showing = password.type === 'password';
+    password.type = showing ? 'text' : 'password';
+    toggle.textContent = showing ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-pressed', String(showing));
+  });
+
+  google.addEventListener('click', function () {
+    googleMsg.innerHTML = '<div class="alert alert-info">Social sign-in will be added with the backend.</div>';
+  });
+
+  forgot.addEventListener('click', function (e) {
+    e.preventDefault();
+    alert('Password reset will be added with the backend.');
+  });
+
+  // Only a relative page name such as dashboard.html (optionally with a query) is accepted.
+  function safeNext() {
+    var n = AP.param('next');
+    return /^[a-z0-9_-]+\.html(\?[^\s#]*)?$/i.test(n) ? n : 'dashboard.html';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.querySelectorAll('.field').forEach(clearField);
+    var first = null;
+    function bad(el, msg) { setError(el, msg); if (!first) first = el; }
+    var v = email.value.trim();
+    if (!v) bad(email, 'Enter your email address.');
+    else if (!EMAIL.test(v)) bad(email, 'Enter a valid email, for example name@example.com.');
+    if (!password.value) bad(password, 'Enter your password.');
+    if (first) { first.focus(); return; }
+
+    var saved = true;
+    try {
+      localStorage.setItem('ap-user', JSON.stringify({ name: v.split('@')[0], email: v }));
+    } catch (err) {
+      saved = false;
+    }
+    alert(saved
+      ? 'Demo sign-in: your details are kept on this device only, and there is no password check yet. With the backend, your password would be checked on the server before your dashboard opens.'
+      : 'Your browser blocked local storage, so the demo cannot remember this sign-in. With the backend, your password would be checked on the server.');
+    location.href = safeNext();
+  });
+});
+</script>
+</body>
+</html>

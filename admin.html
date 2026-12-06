@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review queue | AskPasa admin</title>
+<meta name="description" content="Moderator review queue for AskPasa business submissions, claims and reports.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<div class="container" style="padding-top:32px;padding-bottom:16px">
+  <div class="alert alert-warn">Prototype: the real admin panel needs authentication and role-based access.</div>
+
+  <div style="margin-top:28px">
+    <h1 style="font-size:34px">Review queue</h1>
+    <p class="muted" style="margin-top:8px">Decisions here are demo only and are not saved to a server.</p>
+  </div>
+
+  <div class="stats" style="margin-top:24px">
+    <div class="stat"><b id="stat-pending">0</b><span>Pending</span></div>
+    <div class="stat"><b id="stat-claims">0</b><span>Claims</span></div>
+    <div class="stat"><b id="stat-reports">0</b><span>Reports</span></div>
+    <div class="stat"><b id="stat-decided">0</b><span>Decided today</span></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Queues" style="margin-top:32px" id="tabs">
+    <button type="button" role="tab" data-tab="pending" class="is-active" aria-selected="true">Pending submissions</button>
+    <button type="button" role="tab" data-tab="claims" aria-selected="false">Claims</button>
+    <button type="button" role="tab" data-tab="reports" aria-selected="false">Reports</button>
+    <button type="button" role="tab" data-tab="changes" aria-selected="false">Changes requested</button>
+  </div>
+
+  <div class="card" style="margin-top:20px;padding:0;overflow:hidden">
+    <div id="panel-pending"></div>
+    <div id="panel-claims" hidden></div>
+    <div id="panel-reports" hidden></div>
+    <div id="panel-changes" hidden></div>
+  </div>
+
+  <div class="card" style="margin-top:28px;padding:0;overflow:hidden">
+    <h2 style="font-size:20px;padding:22px 22px 0">Audit log</h2>
+    <div class="table-wrap" style="border:0;border-radius:0">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Queue</th><th scope="col">Action</th><th scope="col">Business</th><th scope="col">Reviewer</th></tr>
+        </thead>
+        <tbody id="audit-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var STATUS = {
+    pending: ['status-pending', 'Pending'],
+    changes: ['status-changes', 'Changes requested'],
+    approved: ['status-approved', 'Approved'],
+    rejected: ['status-rejected', 'Rejected']
+  };
+  var ACTION_TEXT = { approved: 'Approved', changes: 'Changes requested', rejected: 'Rejected' };
+  var BUTTON = { approved: 'Approve', changes: 'Request changes', rejected: 'Reject' };
+  var TABS = [['pending', 'Pending submissions'], ['claims', 'Claims'], ['reports', 'Reports'], ['changes', 'Changes requested']];
+  var QUEUE_NAME = { pending: 'Submission', claims: 'Claim', reports: 'Report', changes: 'Changes' };
+  var HEADS = {
+    pending: ['Business', 'City', 'Submitted', 'Checks'],
+    claims: ['Business', 'Claimant', 'Role', 'Evidence'],
+    reports: ['Listing', 'Reason', 'Reported by'],
+    changes: ['Business', 'City']
+  };
+  var audit = [];
+
+  function newest(list) { return list.slice().sort(function (a, z) { return z.added.localeCompare(a.added); }); }
+  function cityOf(b) { var c = AP.city(b.city); return c ? c.name : ''; }
+  function nameCell(b) {
+    var c = AP.cat(b.category);
+    return '<div><b>' + AP.esc(b.name) + '</b><div class="muted" style="font-size:13px">' + AP.esc(c ? c.short : '') + '</div></div>';
+  }
+  function now() {
+    return new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit' });
+  }
+  function build(list, status, actions, cellsFor) {
+    return {
+      actions: actions,
+      items: list.filter(Boolean).map(function (b, i) {
+        return { b: b, status: status, done: false, cells: cellsFor(b, i) };
+      })
+    };
+  }
+
+  var unverified = newest(AP.businesses.filter(function (b) { return !b.verified; })).slice(0, 8);
+  var verifiedSome = newest(AP.businesses.filter(function (b) { return b.verified; })).slice(0, 2);
+  var claimBiz = ['butwal-child-clinic', 'pokhara-land-property', 'chitwan-computer-academy'].map(function (id) { return AP.biz(id); });
+  var reportBiz = ['koshi-care-clinic', 'lumbini-guest-inn', 'eastern-heights-apartments'].map(function (id) { return AP.biz(id); });
+  var reasons = ['Wrong phone number', 'Opening hours are wrong', 'Duplicate listing'];
+  var changeBiz = ['birgunj-sweets-snacks', 'koshi-mobile-repair'].map(function (id) { return AP.biz(id); });
+
+  var QUEUES = {
+    pending: build(unverified.concat(verifiedSome), 'pending', ['approved', 'changes', 'rejected'], function (b) {
+      return [
+        nameCell(b),
+        AP.esc(cityOf(b)),
+        AP.esc(AP.fmtDate(b.added)),
+        '<div class="tags"><span class="tag">Duplicate check</span><span class="tag">Phone check</span></div>'
+      ];
+    }),
+    claims: build(claimBiz, 'pending', ['approved', 'changes', 'rejected'], function (b) {
+      return [nameCell(b), AP.esc('[Claimant name]'), AP.esc('[Owner or manager]'), AP.esc('[Document]')];
+    }),
+    reports: build(reportBiz, 'pending', ['approved', 'changes', 'rejected'], function (b, i) {
+      return [nameCell(b), AP.esc(reasons[i]), AP.esc('[Visitor]')];
+    }),
+    changes: build(changeBiz, 'changes', ['approved', 'rejected'], function (b) {
+      return [nameCell(b), AP.esc(cityOf(b))];
+    })
+  };
+
+  function rowHtml(q, it, i) {
+    var st = STATUS[it.status];
+    var cells = it.cells.map(function (c) { return '<td>' + c + '</td>'; }).join('');
+    var buttons = q.actions.map(function (a) {
+      var cls = a === 'approved' ? 'btn-primary' : 'btn-outline';
+      return '<button type="button" class="btn ' + cls + ' btn-sm" data-act="' + a + '" data-i="' + i + '"' +
+        (it.done ? ' disabled' : '') + '>' + BUTTON[a] + '</button>';
+    }).join('');
+    return '<tr>' + cells +
+      '<td><span class="status ' + st[0] + '">' + st[1] + '</span></td>' +
+      '<td><div style="display:flex;gap:8px;flex-wrap:wrap">' + buttons + '</div></td></tr>';
+  }
+
+  function renderQueue(key) {
+    var q = QUEUES[key];
+    $('tb-' + key).innerHTML = q.items.map(function (it, i) { return rowHtml(q, it, i); }).join('');
+  }
+
+  function renderStats() {
+    var open = function (key) {
+      return QUEUES[key].items.filter(function (it) { return it.status === 'pending'; }).length;
+    };
+    $('stat-pending').textContent = open('pending');
+    $('stat-claims').textContent = open('claims');
+    $('stat-reports').textContent = open('reports');
+    $('stat-decided').textContent = audit.length;
+  }
+
+  function renderAudit() {
+    $('audit-body').innerHTML = audit.length
+      ? audit.map(function (a) {
+          return '<tr><td>' + AP.esc(a.time) + '</td><td>' + AP.esc(a.queue) + '</td><td>' + AP.esc(a.action) +
+            '</td><td>' + AP.esc(a.name) + '</td><td>[Moderator]</td></tr>';
+        }).join('')
+      : '<tr><td colspan="5" class="muted">No decisions yet in this session.</td></tr>';
+  }
+
+  TABS.forEach(function (t) {
+    var key = t[0];
+    var heads = HEADS[key].concat(['Status', 'Actions']);
+    $('panel-' + key).innerHTML =
+      '<div class="table-wrap" style="border:0;border-radius:0"><table class="table"><thead><tr>' +
+      heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') +
+      '</tr></thead><tbody id="tb-' + key + '"></tbody></table></div>';
+
+    $('tb-' + key).addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-act]');
+      if (!btn || btn.disabled) return;
+      var it = QUEUES[key].items[Number(btn.getAttribute('data-i'))];
+      var act = btn.getAttribute('data-act');
+      if (!it) return;
+      it.status = act;
+      it.done = true;
+      audit.unshift({ time: now(), queue: QUEUE_NAME[key], action: ACTION_TEXT[act], name: it.b.name });
+      renderQueue(key);
+      renderStats();
+      renderAudit();
+    });
+    renderQueue(key);
+  });
+
+  function showTab(key) {
+    document.querySelectorAll('#tabs button').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === key;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    TABS.forEach(function (t) { $('panel-' + t[0]).hidden = t[0] !== key; });
+  }
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tab]');
+    if (b) showTab(b.getAttribute('data-tab'));
+  });
+
+  renderStats();
+  renderAudit();
+  showTab('pending');
+});
+</script>
+</body>
+</html>

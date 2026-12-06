@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim your business | AskPasa</title>
+<meta name="description" content="Claim an existing AskPasa business listing so you can manage its details.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<div class="container-sm" style="padding-top:40px;padding-bottom:40px">
+  <div id="claim-root"></div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('claim-root');
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var current = AP.biz(AP.param('id')) || null;
+
+  function setError(el, msg) {
+    var field = el.closest('.field');
+    var p = field.querySelector('.error-text');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'error-text';
+      p.id = el.id + '-error';
+      field.appendChild(p);
+    }
+    p.textContent = msg;
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+  }
+
+  function clearField(field) {
+    var p = field.querySelector('.error-text');
+    if (p) p.parentNode.removeChild(p);
+    field.querySelectorAll('[aria-invalid]').forEach(function (el) {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    });
+  }
+
+  function choose(b) {
+    current = b || null;
+    history.replaceState(null, '', current ? 'claim.html?id=' + encodeURIComponent(current.id) : 'claim.html');
+    render();
+  }
+
+  function render() {
+    if (current) renderClaim(current);
+    else renderSearch();
+  }
+
+  function renderSearch() {
+    root.innerHTML =
+      '<h1>Claim your business</h1>' +
+      '<p class="muted" style="margin-top:10px">Find your business in the list and select it. Then tell us how you are connected to it.</p>' +
+      '<div class="alert alert-info" style="margin-top:20px">Claims are reviewed by our team. The exact evidence required is still being finalised.</div>' +
+      '<div class="field" style="margin-top:24px">' +
+        '<label for="biz-search">Search for your business</label>' +
+        '<input class="input" id="biz-search" type="search" autocomplete="off" placeholder="Type part of the business name">' +
+        '<p class="help">Results update as you type.</p>' +
+      '</div>' +
+      '<div id="biz-results" class="card" style="margin-top:12px;padding:8px 20px" aria-live="polite">' +
+        '<p class="muted" style="padding:12px 0">Start typing to see matching businesses.</p>' +
+      '</div>' +
+      '<p class="help" style="margin-top:16px">Not listed yet? <a href="add-business.html" style="font-weight:700">Add your business</a> for free.</p>';
+
+    var input = $('biz-search');
+    var results = $('biz-results');
+    input.addEventListener('input', function () {
+      var q = AP.norm(input.value);
+      if (!q) {
+        results.innerHTML = '<p class="muted" style="padding:12px 0">Start typing to see matching businesses.</p>';
+        return;
+      }
+      var list = AP.businesses.filter(function (b) { return AP.norm(b.name).indexOf(q) > -1; }).slice(0, 8);
+      results.innerHTML = list.length
+        ? list.map(function (b) { return AP.miniRow(b); }).join('')
+        : '<p class="muted" style="padding:12px 0">No business matches that name yet.</p>';
+    });
+    results.addEventListener('click', function (e) {
+      var a = e.target.closest('a.mini-row');
+      if (!a) return;
+      e.preventDefault();
+      choose(AP.biz(new URL(a.getAttribute('href'), location.href).searchParams.get('id')));
+    });
+  }
+
+  function formHtml() {
+    return '<form id="claim-form" class="form" novalidate>' +
+      '<div class="field"><label for="claim-name">Your full name *</label><input class="input" id="claim-name" name="name" type="text" autocomplete="name" required></div>' +
+      '<div class="field">' +
+        '<span class="label" id="role-label">Your role for this business *</span>' +
+        '<div class="radio-cards" id="claim-role" role="radiogroup" aria-labelledby="role-label" tabindex="-1">' +
+          '<label><input type="radio" name="role" value="owner"> Owner</label>' +
+          '<label><input type="radio" name="role" value="manager"> Manager or staff</label>' +
+          '<label><input type="radio" name="role" value="agency"> Agency acting for owner</label>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field"><label for="claim-phone">Phone *</label><input class="input" id="claim-phone" name="phone" type="tel" autocomplete="tel" required><p class="help">Our team may call this number to confirm the claim.</p></div>' +
+      '<div class="field"><label for="claim-email">Email *</label><input class="input" id="claim-email" name="email" type="email" autocomplete="email" required></div>' +
+      '<div class="field"><label for="claim-file">[Supporting document, e.g. registration certificate — final list to be confirmed] *</label><input class="input" id="claim-file" name="evidence" type="file" accept="image/*,.pdf" required style="padding:10px"><p class="help">Image or PDF.</p></div>' +
+      '<div class="field"><label for="claim-note">Note for the team <span class="opt">(optional)</span></label><textarea class="textarea" id="claim-note" name="note" rows="4"></textarea></div>' +
+      '<div class="field"><label class="check" for="claim-confirm" style="font-weight:500;color:var(--body)"><input type="checkbox" id="claim-confirm"> <span>I confirm that I am authorised to represent this business and that the details I have given are accurate. *</span></label></div>' +
+      '<div class="form-actions"><span class="help">Fields marked * are required.</span><button class="btn btn-primary" type="submit">Submit claim</button></div>' +
+    '</form>';
+  }
+
+  function successHtml(b, name) {
+    return '<div class="alert alert-ok"><div>' +
+      '<b>Claim recorded for ' + AP.esc(b.name) + '.</b>' +
+      '<p style="margin-top:6px">This is a prototype, so nothing has been sent to our team. With the backend, the next steps would be:</p>' +
+      '<ol style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px">' +
+        '<li><b>Pending review.</b> Our team checks your details and the supporting document.</li>' +
+        '<li><b>Approved.</b> The claim is confirmed and the listing is linked to you.</li>' +
+        '<li><b>Management access.</b> You can then update the permitted details from your dashboard.</li>' +
+      '</ol>' +
+      '<p style="margin-top:14px"><a class="btn btn-primary btn-sm" href="dashboard.html">Go to dashboard</a></p>' +
+    '</div></div>';
+  }
+
+  function renderClaim(b) {
+    root.innerHTML =
+      '<h1>Claim ' + AP.esc(b.name) + '</h1>' +
+      '<p class="muted" style="margin-top:10px">Check that this is your business, then tell us how you are connected to it.</p>' +
+      '<div class="card" style="margin-top:20px;padding:8px 20px 12px"><p class="help" style="padding-top:12px">Business to claim</p>' + AP.miniRow(b) + '</div>' +
+      '<div class="alert alert-info" style="margin-top:20px">Claims are reviewed by our team. The exact evidence required is still being finalised.</div>' +
+      '<div class="card" id="claim-card" style="margin-top:20px">' + formHtml() + '</div>' +
+      '<p style="margin-top:16px"><button type="button" class="btn btn-ghost btn-sm" id="other-biz">Choose a different business</button></p>';
+
+    $('other-biz').addEventListener('click', function () { choose(null); });
+
+    var form = $('claim-form');
+    var clearOnEdit = function (e) {
+      var f = e.target.closest && e.target.closest('.field');
+      if (f) clearField(f);
+    };
+    form.addEventListener('input', clearOnEdit);
+    form.addEventListener('change', clearOnEdit);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.querySelectorAll('.field').forEach(clearField);
+      var first = null;
+      function bad(el, msg) { setError(el, msg); if (!first) first = el; }
+
+      var name = $('claim-name').value.trim();
+      var phone = $('claim-phone').value.trim();
+      var mail = $('claim-email').value.trim();
+      var role = form.querySelector('input[name="role"]:checked');
+      var file = $('claim-file');
+
+      if (!name) bad($('claim-name'), 'Enter your full name.');
+      if (!role) bad($('claim-role'), 'Choose your role for this business.');
+      if (!phone) bad($('claim-phone'), 'Enter a phone number.');
+      else if (phone.replace(/\D/g, '').length < 7) bad($('claim-phone'), 'Enter a phone number with at least 7 digits.');
+      if (!mail) bad($('claim-email'), 'Enter your email address.');
+      else if (!EMAIL.test(mail)) bad($('claim-email'), 'Enter a valid email, for example name@example.com.');
+      if (!file.files || !file.files.length) bad(file, 'Attach a supporting document.');
+      if (!$('claim-confirm').checked) bad($('claim-confirm'), 'Confirm the statement above to submit.');
+      if (first) { first.focus(); return; }
+
+      var card = $('claim-card');
+      card.innerHTML = successHtml(b, name);
+      card.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  render();
+});
+</script>
+</body>
+</html>

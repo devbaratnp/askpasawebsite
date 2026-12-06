@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a listing | AskPasa</title>
+<meta name="description" content="Tell us if a business listing on AskPasa has a wrong phone or address, has closed, is a duplicate or contains misleading content.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<div class="container-sm" style="padding-top:48px;padding-bottom:64px">
+  <h1 style="font-size:34px;font-weight:800">Report a listing</h1>
+  <p class="muted" style="margin-top:8px;font-size:16px">Help us keep AskPasa accurate. Our team reviews every report.</p>
+
+  <div class="card" id="report-listing" hidden style="margin-top:24px">
+    <p class="eyebrow" style="margin-bottom:6px">Listing you are reporting</p>
+    <div id="report-listing-row"></div>
+  </div>
+
+  <form class="form" id="report-form" novalidate style="margin-top:28px">
+    <input type="hidden" name="listing" value="">
+
+    <div id="field-biz" hidden>
+      <div class="field">
+        <label for="report-business">Business name or link <span aria-hidden="true">*</span></label>
+        <input class="input" id="report-business" name="business" type="text" aria-describedby="report-business-error">
+        <p class="error-text" id="report-business-error" hidden>Enter the business name or a link to its listing.</p>
+      </div>
+    </div>
+
+    <fieldset class="field" style="border:0;padding:0;margin:0;min-width:0">
+      <legend class="label" style="padding:0;margin-bottom:10px">What is wrong? <span aria-hidden="true">*</span></legend>
+      <div class="radio-cards" aria-describedby="reason-error">
+        <label><input type="radio" name="reason" value="Wrong phone or address"> Wrong phone or address</label>
+        <label><input type="radio" name="reason" value="Business has closed"> Business has closed</label>
+        <label><input type="radio" name="reason" value="Duplicate listing"> Duplicate listing</label>
+        <label><input type="radio" name="reason" value="Misleading or offensive content"> Misleading or offensive content</label>
+        <label><input type="radio" name="reason" value="Something else"> Something else</label>
+      </div>
+      <p class="error-text" id="reason-error" hidden>Choose what is wrong.</p>
+    </fieldset>
+
+    <div class="field">
+      <label for="report-details">Details <span aria-hidden="true">*</span></label>
+      <textarea class="textarea" id="report-details" name="details" rows="5" required aria-describedby="report-details-help report-details-error"></textarea>
+      <p class="help" id="report-details-help">Tell us what is wrong and, if you can, what it should say.</p>
+      <p class="error-text" id="report-details-error" hidden>Add a few details so we can check.</p>
+    </div>
+
+    <div class="field">
+      <label for="report-email">Your email <span class="opt">(optional)</span></label>
+      <input class="input" id="report-email" name="email" type="email" autocomplete="email" aria-describedby="report-email-help report-email-error">
+      <p class="help" id="report-email-help">Only used to follow up on this report.</p>
+      <p class="error-text" id="report-email-error" hidden>Enter a valid email address, or leave this blank.</p>
+    </div>
+
+    <div class="form-actions">
+      <p class="help">Reports are not published.</p>
+      <button class="btn btn-primary" type="submit">Send report</button>
+    </div>
+  </form>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var form = document.getElementById('report-form');
+  if (!form) return;
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  var id = AP.param('id');
+  var biz = id ? AP.biz(id) : null;
+  if (biz) {
+    document.getElementById('report-listing').hidden = false;
+    document.getElementById('report-listing-row').innerHTML = AP.miniRow(biz);
+    form.elements.listing.value = biz.id;
+  } else {
+    document.getElementById('field-biz').hidden = false;
+    document.getElementById('report-business').required = true;
+  }
+
+  function setState(el, ok) {
+    el.classList.toggle('is-invalid', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
+    var err = document.getElementById(el.id + '-error');
+    if (err) err.hidden = ok;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+
+    var reasonOk = !!form.querySelector('input[name=reason]:checked');
+    document.getElementById('reason-error').hidden = reasonOk;
+    if (!reasonOk) firstBad = form.querySelector('input[name=reason]');
+
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var ok = el.value.trim() !== '';
+      setState(el, ok);
+      if (!ok && !firstBad) firstBad = el;
+    });
+
+    var email = document.getElementById('report-email');
+    var emailVal = email.value.trim();
+    var emailOk = !emailVal || emailRe.test(emailVal);
+    setState(email, emailOk);
+    if (!emailOk && !firstBad) firstBad = email;
+
+    if (firstBad) { firstBad.focus(); return; }
+
+    var box = document.createElement('div');
+    box.className = 'alert alert-ok';
+    box.setAttribute('role', 'status');
+    box.tabIndex = -1;
+    box.textContent = 'Thanks, we have your report. Our team reviews reports, and the listing may be updated if the information is wrong. If you left an email address and we need more detail, we will reply there.';
+    form.replaceWith(box);
+    box.focus();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Businesses in city | AskPasa</title>
+<meta name="description" content="Find businesses in one city on AskPasa, by category, featured listings and neighbourhood.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="cities">
+<header id="site-header"></header>
+<main id="main">
+  <section class="page-hero has-img" id="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="cities.html">Cities</a><span aria-hidden="true">/</span><span aria-current="page" id="crumb"></span></nav>
+      <h1 id="title"></h1>
+      <p class="lead" id="lead"></p>
+      <form class="searchbar" action="search.html" role="search" data-suggest-host>
+        <input type="hidden" name="city" id="city-slug" value="">
+        <label class="sb-what"><span data-icon="search"></span><input type="search" name="q" placeholder="Search in this city" data-suggest aria-label="Search businesses in this city"></label>
+        <button class="btn btn-accent" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+  <div class="container" id="body"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function listings(n) { return n + ' listing' + (n === 1 ? '' : 's'); }
+  var c = AP.city(AP.param('slug'));
+
+  if (!c) {
+    document.title = 'City not found | AskPasa';
+    $('main').innerHTML = '<div class="container" style="padding-top:64px"><div class="empty">' +
+      '<h2>We could not find that city</h2>' +
+      '<p>The link may be out of date. Choose a city from the full list.</p>' +
+      '<div class="chips"><a class="chip" href="cities.html">All cities</a></div>' +
+      '</div></div>';
+    return;
+  }
+
+  document.title = 'Businesses in ' + c.name + ' | AskPasa';
+  $('hero').style.backgroundImage = "url('" + AP.img(c.img, 1600) + "')";
+  $('crumb').textContent = c.name;
+  $('title').textContent = 'Businesses in ' + c.name;
+  $('lead').textContent = c.blurb + ' Located in ' + c.province + '.';
+  $('city-slug').value = c.slug;
+
+  var list = AP.businesses.filter(function (b) { return b.city === c.slug; });
+
+  var catHtml = AP.categories.filter(function (cat) {
+    return list.some(function (b) { return b.category === cat.slug; });
+  }).map(function (cat) {
+    var n = list.filter(function (b) { return b.category === cat.slug; }).length;
+    return '<a class="cat-tile hover-lift" href="' + AP.esc(AP.searchUrl({ category: cat.slug, city: c.slug })) + '">' +
+      '<span class="ic">' + AP.icon(cat.icon, 24) + '</span>' +
+      '<span><b>' + AP.esc(cat.name) + '</b><small>' + listings(n) + '</small></span></a>';
+  }).join('');
+
+  var featured = list.slice().sort(function (a, z) {
+    return (z.verified - a.verified) || (a.order - z.order);
+  }).slice(0, 6);
+  var featuredHtml = featured.map(function (b) { return AP.card(b, { sponsored: true }); }).join('');
+
+  var areas = [];
+  list.forEach(function (b) { if (areas.indexOf(b.area) < 0) areas.push(b.area); });
+  areas.sort();
+  var areaChips = areas.map(function (a) {
+    return '<a class="chip" href="' + AP.esc('search.html?city=' + encodeURIComponent(c.slug) + '&area=' + encodeURIComponent(a)) + '">' + AP.esc(a) + '</a>';
+  }).join('');
+
+  $('body').innerHTML =
+    '<section class="section" style="padding-top:40px"><div class="section-head"><div>' +
+      '<h2>Browse by category</h2><p>Only categories with businesses in ' + AP.esc(c.name) + '.</p></div></div>' +
+    '<div class="grid grid-auto">' + catHtml + '</div></section>' +
+
+    '<section class="section"><div class="section-head"><div>' +
+      '<h2>Featured in ' + AP.esc(c.name) + '</h2><p>Verified listings first.</p></div>' +
+      '<a class="link-arrow" href="' + AP.esc(AP.searchUrl({ city: c.slug })) + '">See all ' + AP.icon('arrow', 18) + '</a></div>' +
+    (featuredHtml ? '<div class="grid grid-3">' + featuredHtml + '</div>' : '<p class="muted">No listings yet.</p>') +
+    '</section>' +
+
+    '<section class="section"><div class="section-head"><div>' +
+      '<h2>Neighbourhoods</h2><p>Narrow the search to one area of ' + AP.esc(c.name) + '.</p></div></div>' +
+    (areaChips ? '<div class="chips">' + areaChips + '</div>' : '<p class="muted">No neighbourhoods listed yet.</p>') +
+    '</section>';
+});
+</script>
+</body>
+</html>

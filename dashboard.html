@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business dashboard | AskPasa</title>
+<meta name="description" content="Manage your AskPasa business listing, track its status and keep your details up to date.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<div class="container">
+  <div id="demo-banner"></div>
+
+  <div class="dash" id="dash">
+    <nav class="dash-nav" aria-label="Dashboard sections">
+      <a href="#overview" data-panel="overview" class="is-active" aria-current="page"><span data-icon="grid" data-size="18"></span>Overview</a>
+      <a href="#listings" data-panel="listings"><span data-icon="store" data-size="18"></span>My listings</a>
+      <a href="#saved" data-panel="saved"><span data-icon="heart" data-size="18"></span>Saved places</a>
+      <a href="#advertising" data-panel="advertising"><span data-icon="megaphone" data-size="18"></span>Advertising</a>
+      <a href="#account" data-panel="account"><span data-icon="user" data-size="18"></span>Account settings</a>
+    </nav>
+
+    <div class="dash-main">
+
+      <!-- Overview -->
+      <section class="panel" id="p-overview" aria-labelledby="greet">
+        <div>
+          <h1 id="greet" style="font-size:32px">Namaste, there</h1>
+          <p class="muted" style="margin-top:8px">Here is how your business looks on AskPasa.</p>
+        </div>
+        <div class="stats" style="margin-top:0">
+          <div class="stat"><b>[—]</b><span>Profile views</span></div>
+          <div class="stat"><b>[—]</b><span>Calls</span></div>
+          <div class="stat"><b>[—]</b><span>Direction requests</span></div>
+          <div class="stat"><b>[—]</b><span>WhatsApp taps</span></div>
+        </div>
+        <p class="help">Analytics appear once your listing is live.</p>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+            <h2 style="font-size:22px">Your listings</h2>
+            <a class="link-arrow" href="#listings" data-panel="listings">Manage all</a>
+          </div>
+          <div id="ov-table"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:20px">What each status means</h2>
+          <ul style="list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px">
+            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-draft">Draft</span><span class="muted" style="font-size:15px">Not submitted yet. Only you can see it.</span></li>
+            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-pending">Pending</span><span class="muted" style="font-size:15px">Submitted and waiting for our team to review it.</span></li>
+            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-changes">Changes requested</span><span class="muted" style="font-size:15px">Our team needs a change before the listing can go live.</span></li>
+            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-approved">Approved</span><span class="muted" style="font-size:15px">Live on AskPasa and in search.</span></li>
+            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-rejected">Rejected</span><span class="muted" style="font-size:15px">Not published.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- My listings -->
+      <section class="panel" id="p-listings" aria-labelledby="listings-title" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+          <h1 id="listings-title" style="font-size:32px">My listings</h1>
+          <a class="btn btn-primary" href="add-business.html">Add another business</a>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div id="ls-table"></div>
+        </div>
+      </section>
+
+      <!-- Saved places -->
+      <section class="panel" id="p-saved" aria-labelledby="saved-title" hidden>
+        <div>
+          <h1 id="saved-title" style="font-size:32px">Saved places</h1>
+          <p class="muted" style="margin-top:8px">Businesses you saved from their profile page.</p>
+        </div>
+        <div id="saved-body"></div>
+      </section>
+
+      <!-- Advertising -->
+      <section class="panel" id="p-advertising" aria-labelledby="ad-title" hidden>
+        <div>
+          <h1 id="ad-title" style="font-size:32px">Advertising</h1>
+          <p class="muted" style="margin-top:8px">Listing is free. Paid options are optional.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:20px">Featured placements</h2>
+          <p class="muted" style="margin-top:10px;font-size:15px;line-height:1.6">A featured placement shows your business near the top of a category or city page. Every paid placement is labelled Sponsored, and it only appears where it matches the search.</p>
+          <div style="margin-top:20px"><a class="btn btn-primary" href="advertise.html#enquire">Advertise with AskPasa</a></div>
+        </div>
+      </section>
+
+      <!-- Account settings -->
+      <section class="panel" id="p-account" aria-labelledby="account-title" hidden>
+        <div>
+          <h1 id="account-title" style="font-size:32px">Account settings</h1>
+          <p class="muted" style="margin-top:8px">Update your details. Password changes need the backend.</p>
+        </div>
+        <div class="card">
+          <form id="acc-form" class="form" novalidate>
+            <div class="row-2">
+              <div class="field">
+                <label for="acc-name">Full name *</label>
+                <input class="input" id="acc-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="acc-email">Email *</label>
+                <input class="input" id="acc-email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="acc-phone">Phone <span class="opt">(optional)</span></label>
+              <input class="input" id="acc-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="acc-current">Current password</label>
+                <input class="input" id="acc-current" name="current" type="password" autocomplete="current-password">
+              </div>
+              <div class="field">
+                <label for="acc-new">New password</label>
+                <input class="input" id="acc-new" name="new" type="password" autocomplete="new-password" aria-describedby="acc-new-help">
+                <p class="help" id="acc-new-help">Use at least 8 characters.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="acc-confirm">Confirm new password</label>
+              <input class="input" id="acc-confirm" name="confirm" type="password" autocomplete="new-password">
+            </div>
+            <div id="acc-msg" role="status"></div>
+            <div class="form-actions">
+              <span class="help">Leave the password fields empty to keep your password.</span>
+              <button class="btn btn-primary" type="submit">Save changes</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2 style="font-size:20px">Sign out</h2>
+          <p class="muted" style="margin-top:8px;font-size:15px">Signing out removes your demo session from this device.</p>
+          <div style="margin-top:16px"><button class="btn btn-outline" type="button" id="sign-out">Sign out</button></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } }
+
+  var user = read('ap-user');
+  var draft = read('ap-draft');
+  if (!user || typeof user !== 'object') user = null;
+  if (!draft || typeof draft !== 'object') draft = null;
+
+  if (!user) {
+    $('demo-banner').innerHTML = '<div class="alert alert-info" style="margin-top:32px">You’re viewing a demo dashboard. <a href="login.html" style="font-weight:700">Sign in</a></div>';
+  }
+  $('greet').textContent = 'Namaste, ' + ((user && user.name) || 'there');
+
+  // Listing rows: the saved draft (if any), the pending demo row and one approved demo row.
+  var rows = [];
+  if (draft) {
+    var fields = draft.fields || {};
+    var dc = AP.cat(fields['biz-category']), dcity = AP.city(fields['biz-city']);
+    rows.push({
+      name: (fields['biz-name'] || '').trim() || 'Untitled draft',
+      cat: dc ? dc.name : '', city: dcity ? dcity.name : '',
+      status: 'draft', edit: 'add-business.html', view: ''
+    });
+  }
+  rows.push({ name: '[Your Business Name]', cat: '[Category]', city: '[City]', status: 'pending', edit: 'add-business.html', view: '' });
+  var live = AP.businesses[0];
+  rows.push({
+    name: live.name, cat: AP.cat(live.category).name, city: AP.city(live.city).name,
+    status: 'approved', edit: 'add-business.html', view: 'business.html?id=' + encodeURIComponent(live.id)
+  });
+
+  var PILLS = { draft: ['status-draft', 'Draft'], pending: ['status-pending', 'Pending'], changes: ['status-changes', 'Changes requested'], approved: ['status-approved', 'Approved'], rejected: ['status-rejected', 'Rejected'] };
+
+  function table(list, full) {
+    var heads = full ? ['Business', 'Category', 'City', 'Status', 'Actions'] : ['Business', 'Status', 'Actions'];
+    return '<div class="table-wrap"><table class="table"><thead><tr>' +
+      heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') +
+      '</tr></thead><tbody>' +
+      list.map(function (r) {
+        var p = PILLS[r.status];
+        var actions = '<span style="display:flex;gap:16px;flex-wrap:wrap"><a class="link-arrow" href="' + r.edit + '">Edit</a>' +
+          (r.view ? '<a class="link-arrow" href="' + r.view + '">View</a>' : '<span class="help">Not public yet</span>') + '</span>';
+        return '<tr><td><b>' + AP.esc(r.name) + '</b></td>' +
+          (full ? '<td>' + AP.esc(r.cat) + '</td><td>' + AP.esc(r.city) + '</td>' : '') +
+          '<td><span class="status ' + p[0] + '">' + p[1] + '</span></td>' +
+          '<td>' + actions + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>';
+  }
+  $('ov-table').innerHTML = table(rows, false);
+  $('ls-table').innerHTML = table(rows, true);
+
+  // Saved places from business.html
+  var savedIds = read('ap-saved');
+  var saved = Array.isArray(savedIds)
+    ? savedIds.map(function (id) { return AP.biz(id); }).filter(Boolean)
+    : [];
+  $('saved-body').innerHTML = saved.length
+    ? '<div class="grid grid-3">' + saved.map(function (b) { return AP.card(b); }).join('') + '</div>'
+    : '<div class="empty"><h2>No saved places yet</h2><p>Tap the heart on a business profile to save it here.</p>' +
+      '<div class="chips"><a class="btn btn-primary" href="search.html">Search businesses</a></div></div>';
+
+  // Panel switching
+  var NAV = document.querySelectorAll('.dash-nav a');
+  function showPanel(name) {
+    if (!$('p-' + name)) name = 'overview';
+    NAV.forEach(function (a) {
+      var on = a.getAttribute('data-panel') === name;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== 'p-' + name; });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-panel]');
+    if (!a) return;
+    e.preventDefault();
+    var name = a.getAttribute('data-panel');
+    showPanel(name);
+    history.replaceState(null, '', '#' + name);
+  });
+  showPanel((location.hash || '#overview').slice(1));
+
+  // Account settings
+  function setError(el, msg) {
+    var field = el.closest('.field');
+    var p = field.querySelector('.error-text');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'error-text';
+      p.id = el.id + '-error';
+      field.appendChild(p);
+    }
+    p.textContent = msg;
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+  }
+  function clearField(field) {
+    var p = field.querySelector('.error-text');
+    if (p) p.parentNode.removeChild(p);
+    field.querySelectorAll('[aria-invalid]').forEach(function (el) {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    });
+  }
+
+  var accForm = $('acc-form');
+  $('acc-name').value = user ? (user.name || '') : '';
+  $('acc-email').value = user ? (user.email || '') : '';
+
+  var clearOnEdit = function (e) {
+    var f = e.target.closest && e.target.closest('.field');
+    if (f) clearField(f);
+  };
+  accForm.addEventListener('input', clearOnEdit);
+  accForm.addEventListener('change', clearOnEdit);
+
+  accForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    accForm.querySelectorAll('.field').forEach(clearField);
+    var first = null;
+    function bad(el, msg) { setError(el, msg); if (!first) first = el; }
+
+    var n = $('acc-name').value.trim();
+    var em = $('acc-email').value.trim();
+    var ph = $('acc-phone').value.trim();
+    var cur = $('acc-current').value, nw = $('acc-new').value, cf = $('acc-confirm').value;
+
+    if (!n) bad($('acc-name'), 'Enter your name.');
+    if (!em) bad($('acc-email'), 'Enter your email address.');
+    else if (!EMAIL.test(em)) bad($('acc-email'), 'Enter a valid email, for example name@example.com.');
+    if (ph && ph.replace(/\D/g, '').length < 7) bad($('acc-phone'), 'Enter a phone number with at least 7 digits, or leave it blank.');
+    if (cur || nw || cf) {
+      if (!cur) bad($('acc-current'), 'Enter your current password to change it.');
+      if (nw.length < 8) bad($('acc-new'), 'Use at least 8 characters.');
+      else if (nw !== cf) bad($('acc-confirm'), 'The new passwords do not match.');
+    }
+    if (first) { first.focus(); return; }
+
+    var msg = $('acc-msg');
+    if (user) {
+      write('ap-user', { name: n, email: em });
+      user = { name: n, email: em };
+      msg.innerHTML = '<div class="alert alert-ok">Saved on this device. Phone and password changes need the backend, so they are not stored yet.</div>';
+    } else {
+      msg.innerHTML = '<div class="alert alert-info">Demo only. Sign in to save these details. Nothing has been changed.</div>';
+    }
+    $('acc-current').value = '';
+    $('acc-new').value = '';
+    $('acc-confirm').value = '';
+  });
+
+  $('sign-out').addEventListener('click', function () {
+    try { localStorage.removeItem('ap-user'); } catch (e) {}
+    location.href = 'index.html';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account | AskPasa</title>
+<meta name="description" content="Create a free AskPasa account to find businesses or list and manage your own.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<div class="auth-wrap">
+  <div class="auth-art" style="background-image:url('https://images.unsplash.com/photo-1623492701902-47dc207df5dc?auto=format&fit=crop&q=70&w=1200')">
+    <div class="cap">
+      <h2>List your business for free</h2>
+      <p>Add your business or claim one that is already on AskPasa. Our team reviews each listing before it appears in search.</p>
+    </div>
+  </div>
+  <div class="auth-form">
+    <div class="box">
+      <a href="index.html" aria-label="AskPasa home" style="display:inline-block;margin-bottom:28px"><img src="assets/logo.png" alt="AskPasa" width="160" height="34" style="height:34px;width:auto"></a>
+      <h1>Create account</h1>
+      <form class="form" id="register-form" novalidate style="margin-top:24px">
+        <div class="field">
+          <label for="full-name">Full name *</label>
+          <input class="input" id="full-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="opt">(optional)</span></label>
+          <input class="input" id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="password">Password *</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-help">
+          <p class="help" id="password-help">Use at least 8 characters.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="type-label">I want to *</span>
+          <div class="radio-cards" id="account-type" role="radiogroup" aria-labelledby="type-label" tabindex="-1">
+            <label><input type="radio" name="account" value="customer"> Find businesses</label>
+            <label><input type="radio" name="account" value="owner"> Own or manage a business</label>
+          </div>
+        </div>
+        <div class="field" id="terms-field">
+          <label class="check" for="terms" style="font-weight:500;color:var(--body)"><input type="checkbox" id="terms" required> <span>I agree to the <a href="terms.html" style="font-weight:700">Terms</a> and the listing policy. *</span></label>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+      <p class="muted" style="margin-top:28px;font-size:15px;text-align:center">Already have an account? <a href="login.html" style="font-weight:700">Sign in</a></p>
+    </div>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('register-form');
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setError(el, msg) {
+    var field = el.closest('.field');
+    var p = field.querySelector('.error-text');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'error-text';
+      p.id = el.id + '-error';
+      field.appendChild(p);
+    }
+    p.textContent = msg;
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+  }
+
+  function clearField(field) {
+    var p = field.querySelector('.error-text');
+    if (p) p.parentNode.removeChild(p);
+    field.querySelectorAll('[aria-invalid]').forEach(function (el) {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    });
+  }
+
+  function clearOnEdit(e) {
+    var f = e.target.closest && e.target.closest('.field');
+    if (f) clearField(f);
+  }
+  form.addEventListener('input', clearOnEdit);
+  form.addEventListener('change', clearOnEdit);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.querySelectorAll('.field').forEach(clearField);
+    var first = null;
+    function bad(el, msg) { setError(el, msg); if (!first) first = el; }
+
+    var name = $('full-name').value.trim();
+    var mail = $('email').value.trim();
+    var phone = $('phone').value.trim();
+    var pw = $('password').value;
+    var type = form.querySelector('input[name="account"]:checked');
+
+    if (!name) bad($('full-name'), 'Enter your full name.');
+    if (!mail) bad($('email'), 'Enter your email address.');
+    else if (!EMAIL.test(mail)) bad($('email'), 'Enter a valid email, for example name@example.com.');
+    if (phone && phone.replace(/\D/g, '').length < 7) bad($('phone'), 'Enter a phone number with at least 7 digits, or leave it blank.');
+    if (!pw) bad($('password'), 'Create a password.');
+    else if (pw.length < 8) bad($('password'), 'Use at least 8 characters.');
+    if (!type) bad($('account-type'), 'Choose the option that describes you.');
+    if (!$('terms').checked) bad($('terms'), 'Accept the terms to create an account.');
+    if (first) { first.focus(); return; }
+
+    var isOwner = type.value === 'owner';
+    var saved = true;
+    try {
+      localStorage.setItem('ap-user', JSON.stringify({ name: name, email: mail }));
+    } catch (err) {
+      saved = false;
+    }
+    var next = isOwner ? 'dashboard.html' : 'index.html';
+    if (saved) {
+      alert(isOwner
+        ? 'Demo only: your account is saved on this device. With the backend, this would create your account and open your dashboard, where you add your business.'
+        : 'Demo only: your account is saved on this device. With the backend, this would create your account and open the homepage.');
+    } else {
+      alert('Your browser blocked local storage, so the demo cannot remember this account. With the backend, this would create your account.');
+    }
+    location.href = next;
+  });
+});
+</script>
+</body>
+</html>

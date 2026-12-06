@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All categories | AskPasa</title>
+<meta name="description" content="Browse every business category on AskPasa, from restaurants and clinics to hotels, repairs and tuition across Nepal.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="categories">
+<header id="site-header"></header>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Categories</span></nav>
+    <h1>All categories</h1>
+    <p class="lead">Pick a category to see every listing in it, or search for a service by name.</p>
+    <form class="searchbar" action="search.html" role="search" data-suggest-host>
+      <label class="sb-what"><span data-icon="search"></span><input type="search" name="q" placeholder="Search businesses, services…" data-suggest aria-label="Search businesses or services"></label>
+      <label class="sb-where"><span data-icon="pin" data-size="18"></span><select name="city" data-cities="All of Nepal" aria-label="Location"></select></label>
+      <button class="btn btn-accent" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section" style="padding-top:40px">
+    <div class="grid grid-3" id="cat-photos"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2>Browse A–Z</h2><p>Jump to businesses by the first letter of their name.</p></div>
+    </div>
+    <div class="az" id="az"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2>Every category</h2><p>The number shows how many listings each category has.</p></div>
+    </div>
+    <div class="grid grid-auto" id="cat-list"></div>
+  </section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function listings(n) { return n + ' listing' + (n === 1 ? '' : 's'); }
+
+  $('cat-photos').innerHTML = AP.categories.map(function (c) {
+    return AP.photoTile('category.html?slug=' + encodeURIComponent(c.slug), c.img, c.name, c.blurb, AP.countBy('category', c.slug));
+  }).join('');
+
+  var letters = {};
+  AP.businesses.forEach(function (b) { letters[b.name.charAt(0).toUpperCase()] = true; });
+  $('az').innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (l) {
+    return letters[l]
+      ? '<a href="search.html?letter=' + l + '" aria-label="Businesses starting with ' + l + '">' + l + '</a>'
+      : '<span aria-hidden="true">' + l + '</span>';
+  }).join('');
+
+  $('cat-list').innerHTML = AP.categories.map(function (c) {
+    return '<a class="cat-tile hover-lift" href="category.html?slug=' + encodeURIComponent(c.slug) + '">' +
+      '<span class="ic">' + AP.icon(c.icon, 24) + '</span>' +
+      '<span><b>' + AP.esc(c.name) + '</b><small>' + listings(AP.countBy('category', c.slug)) + '</small></span></a>';
+  }).join('');
+});
+</script>
+</body>
+</html>

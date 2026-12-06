@@ -9,119 +9,636 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F8FAFC}
-a{color:#0F4C5C;text-decoration:none}a:hover{color:#0B3A47}
-.ap-f{font:inherit;font-size:16px;color:#0F172A;border:1.5px solid #CBD5E1;border-radius:12px;padding:13px 14px;background:#FFFFFF;width:100%;box-sizing:border-box}
-.ap-f:focus{outline:none;border-color:#0F4C5C;box-shadow:0 0 0 3px rgba(132,204,22,.35)}
-.ap-menu,.ap-short,.ap-mob{display:none}
-@media (max-width:760px){
-.ap-hdr{gap:12px!important;padding:10px 16px!important}
-.ap-logo{height:28px!important}
-.ap-nav,.ap-signin,.ap-long,.ap-cta svg,.ap-desk{display:none!important}
-.ap-short{display:inline}
-.ap-menu,.ap-mob{display:flex!important}
-.ap-cta{padding:10px 14px!important;font-size:14px!important}
-.ap-h1{font-size:38px!important}
-.ap-h2{font-size:28px!important}
-.ap-pad{padding:28px 20px!important}
-.ap-heroimg{height:240px!important}
-.ap-badge{left:12px!important;right:12px}
-.ap-loc{border-left:0!important;border-top:1px solid #E2E8F0;flex:1 1 100%!important}
-.ap-sbtn{flex:1 1 100%!important}
-.ap-gallery{grid-template-rows:150px 150px 110px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.ap-stepl{display:none}
-}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A; background: #F8FAFC; min-height: 100vh">
-
-<header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0">
-<div class="ap-hdr" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-<a href="index.html" aria-label="AskPasa home" style="display: flex"><img src="assets/logo.png" alt="AskPasa" class="ap-logo" style="height: 34px; width: auto; display: block"></a>
-<div style="display: flex; align-items: center; gap: 16px; font-size: 15px"><span class="ap-signin" style="color: #647280">Signed in as [owner name]</span><a href="index.html" style="font-weight: 600; padding: 10px 0">Save &amp; exit</a></div>
-</div>
-</header>
-
-<section style="background: #E6F7ED">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 32px">
-<h1 class="ap-h2" style="margin: 0; font-size: 40px; font-weight: 800; color: #0F4C5C; letter-spacing: -0.01em">Add Your Business</h1>
-<p style="margin: 10px 0 0; font-size: 17px; color: #334155; max-width: 620px; line-height: 1.55">Listing on AskPasa is free. Fill in what you can; our team reviews every submission before it appears in search.</p>
-<ol aria-label="Steps" style="margin: 28px 0 0; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap">
-<li style="display: flex; align-items: center; gap: 10px; background: #0F4C5C; color: #FFFFFF; padding: 10px 16px 10px 10px; border-radius: 999px; font-weight: 700; font-size: 15px" aria-current="step"><span style="width: 28px; height: 28px; border-radius: 999px; background: #84CC16; color: #0F4C5C; display: flex; align-items: center; justify-content: center; font-size: 14px">1</span>Business details</li>
-<li style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #475569; padding: 10px 16px 10px 10px; border-radius: 999px; font-weight: 600; font-size: 15px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 14px">2</span><span class="ap-stepl">Location</span></li>
-<li style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #475569; padding: 10px 16px 10px 10px; border-radius: 999px; font-weight: 600; font-size: 15px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 14px">3</span><span class="ap-stepl">Contact</span></li>
-<li style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #475569; padding: 10px 16px 10px 10px; border-radius: 999px; font-weight: 600; font-size: 15px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 14px">4</span><span class="ap-stepl">Photos &amp; hours</span></li>
-<li style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; color: #475569; padding: 10px 16px 10px 10px; border-radius: 999px; font-weight: 600; font-size: 15px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 14px">5</span><span class="ap-stepl">Review &amp; submit</span></li>
-</ol>
-</div>
+<body data-page="">
+<header id="site-header"></header>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Add your business</span></nav>
+    <h1>Add Your Business</h1>
+    <p class="lead">Listing on AskPasa is free. Our team reviews every submission before it appears in search.</p>
+    <ol class="stepper" id="stepper" aria-label="Form steps" style="margin-top:22px"></ol>
+  </div>
 </section>
 
-<main style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start">
-<form class="ap-pad" style="flex: 999 1 600px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 24px">
-<div><h2 style="margin: 0; font-size: 24px; font-weight: 800; color: #0F4C5C">Business details</h2><p style="margin: 6px 0 0; font-size: 15px; color: #647280">Step 1 of 5 · Fields marked * are required.</p></div>
+<div class="container" style="padding-top:32px;padding-bottom:16px">
+  <div class="layout">
+    <div class="main">
+      <div class="card" id="wizard-card">
+        <div id="restore-wrap" hidden>
+          <div class="alert alert-info" style="margin-bottom:20px;flex-wrap:wrap;align-items:center">
+            <span style="flex:1 1 200px"><b>We restored your draft.</b> Pick up where you left off, or start again.</span>
+            <button class="btn btn-outline btn-sm" type="button" id="restart">Start over</button>
+          </div>
+        </div>
 
-<label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #334155">Business name *</span><input class="ap-f" type="text" placeholder="e.g. Thamel Spice Kitchen"><span style="font-size: 13px; color: #647280">Use the name on your signboard or registration.</span></label>
+        <div id="form-wrap">
+          <div class="eyebrow" id="step-count">Step 1 of 5</div>
+          <h2 id="step-title" style="margin-top:8px;font-size:28px">Business details</h2>
 
-<div style="display: flex; gap: 20px; flex-wrap: wrap">
-<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #334155">Main category *</span><select class="ap-f"><option>Select a category</option><option>Restaurants &amp; Cafés</option><option>Shopping &amp; Retail</option><option>Healthcare</option><option>Education</option><option>Home Services</option></select></label>
-<label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #334155">Industry</span><select class="ap-f"><option>Select an industry</option><option>Food &amp; hospitality</option><option>Retail</option><option>Health</option></select></label>
+          <form id="biz-form" novalidate style="margin-top:24px">
+
+            <!-- Step 1 -->
+            <div class="step" data-step="1">
+              <div class="form">
+                <div class="field">
+                  <label for="biz-name">Business name *</label>
+                  <input class="input" id="biz-name" name="name" type="text" autocomplete="organization" required>
+                </div>
+                <div class="field">
+                  <label for="biz-category">Main category *</label>
+                  <select class="select" id="biz-category" data-categories="Choose a category" required></select>
+                </div>
+                <div class="field">
+                  <label for="biz-extra-cat">More categories <span class="opt">(optional, up to 3)</span></label>
+                  <select class="select" id="biz-extra-cat" data-categories="Add another category" data-nodraft></select>
+                  <div class="chips" id="extra-chips" style="margin-top:4px"></div>
+                  <p class="help" id="extra-msg" role="status"></p>
+                </div>
+                <div class="field">
+                  <label for="biz-desc">Description *</label>
+                  <textarea class="textarea" id="biz-desc" name="description" maxlength="500" required></textarea>
+                  <p class="help" id="desc-count" aria-live="polite">0 of 500 characters</p>
+                </div>
+                <div class="field">
+                  <span class="label" id="role-label">Your role *</span>
+                  <div class="radio-cards" id="role-group" role="radiogroup" aria-labelledby="role-label" tabindex="-1">
+                    <label><input type="radio" name="role" value="owner"> Owner</label>
+                    <label><input type="radio" name="role" value="manager"> Manager</label>
+                    <label><input type="radio" name="role" value="staff"> Staff member</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step" data-step="2" hidden>
+              <div class="form">
+                <div class="field">
+                  <label for="biz-city">City *</label>
+                  <select class="select" id="biz-city" data-cities="Choose a city" required></select>
+                </div>
+                <div class="field">
+                  <label for="biz-area">Area or tole *</label>
+                  <input class="input" id="biz-area" name="area" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="biz-street">Street address <span class="opt">(optional)</span></label>
+                  <input class="input" id="biz-street" name="street" type="text">
+                </div>
+                <div class="field">
+                  <label for="biz-ward">Ward number <span class="opt">(optional)</span></label>
+                  <input class="input" id="biz-ward" name="ward" type="text" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <span class="label">Map</span>
+                  <div class="map-box" style="height:240px">
+                    <iframe id="map-frame" title="Map of the selected city" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nepal&output=embed"></iframe>
+                  </div>
+                  <p class="help">Pin exact location will be available with the backend.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step" data-step="3" hidden>
+              <div class="form">
+                <div class="field">
+                  <label for="biz-phone">Phone number *</label>
+                  <input class="input" id="biz-phone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+                <div class="field">
+                  <label for="biz-whatsapp">WhatsApp number <span class="opt">(optional)</span></label>
+                  <input class="input" id="biz-whatsapp" name="whatsapp" type="tel">
+                </div>
+                <div class="field">
+                  <label for="biz-email">Email <span class="opt">(optional)</span></label>
+                  <input class="input" id="biz-email" name="email" type="email" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="biz-website">Website <span class="opt">(optional)</span></label>
+                  <input class="input" id="biz-website" name="website" type="url" placeholder="https://">
+                  <p class="help">Include https:// or http://</p>
+                </div>
+                <div class="field">
+                  <label for="biz-facebook">Facebook page <span class="opt">(optional)</span></label>
+                  <input class="input" id="biz-facebook" name="facebook" type="url" placeholder="https://">
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step" data-step="4" hidden>
+              <div class="form">
+                <div class="field">
+                  <label for="biz-photos">Photos <span class="opt">(optional)</span></label>
+                  <input class="input" id="biz-photos" name="photos" type="file" accept="image/*" multiple>
+                  <p class="help">Clear photos of the entrance, the inside, and what you sell or do. Images only.</p>
+                </div>
+                <p class="help" id="photo-count">No photos added yet.</p>
+                <div class="grid grid-auto" id="photo-list" style="gap:12px"></div>
+
+                <div class="field" style="margin-top:8px">
+                  <span class="label">Opening hours <span class="opt">(optional)</span></span>
+                  <p class="help">Leave a day blank if you have not decided yet. Times are Nepal time.</p>
+                </div>
+                <div id="hours" class="form" style="gap:16px"></div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                  <button class="btn btn-outline btn-sm" type="button" id="same-hours">Same hours every day</button>
+                  <span class="help" id="same-msg" role="status"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step" data-step="5" hidden>
+              <div class="form">
+                <p class="muted" style="font-size:15px">Check everything below. Use Edit to change a section.</p>
+                <div id="review"></div>
+                <div class="field" id="confirm-field" style="margin-top:12px">
+                  <label class="check" for="biz-confirm" style="font-weight:500;color:var(--body)"><input type="checkbox" id="biz-confirm"> <span>The details are accurate, and I am authorised to list this business. *</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div id="draft-msg"></div>
+
+            <div class="form-actions" style="margin-top:28px">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-outline" type="button" id="btn-back">Back</button>
+                <button class="btn btn-ghost" type="button" id="btn-draft">Save as draft</button>
+              </div>
+              <button class="btn btn-primary" type="submit" id="btn-next">Continue</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="done" hidden></div>
+      </div>
+    </div>
+
+    <aside class="aside">
+      <div class="card">
+        <h2 style="font-size:20px">Already on AskPasa?</h2>
+        <p class="muted" style="margin-top:8px;font-size:15px">If your business is listed, claim it instead of adding it again.</p>
+        <div class="field" style="margin-top:16px">
+          <label for="exists-search">Search by business name</label>
+          <input class="input" id="exists-search" type="search" autocomplete="off">
+        </div>
+        <div id="exists-results" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:20px">What happens after you submit</h2>
+        <ol style="margin:16px 0 0;padding-left:20px;display:grid;gap:12px;font-size:15px;color:var(--body)">
+          <li><b>Review.</b> Our team checks the details you entered and may contact you.</li>
+          <li><b>Decision.</b> We approve the listing, ask for changes or reject it.</li>
+          <li><b>Live.</b> Approved listings appear in search and on their category and city pages.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2 style="font-size:20px">Tips for a strong profile</h2>
+        <ul style="margin:16px 0 0;padding-left:20px;display:grid;gap:10px;font-size:15px;color:var(--body)">
+          <li>Use your exact name, as it appears on your signboard or registration.</li>
+          <li>Add your street address and ward, so customers can find you.</li>
+          <li>Keep opening hours current, including holidays.</li>
+          <li>Add at least three clear photos: the entrance, the inside, and what you sell or do.</li>
+          <li>Give a phone number that someone answers.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </div>
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 15px; font-weight: 600; color: #334155">More categories <span style="font-weight: 400; color: #647280">(optional, up to 3)</span></span>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; background: #E6F7ED; color: #0F4C5C; padding: 8px 12px; border-radius: 999px">Nepali &amp; Newari <span aria-hidden="true">×</span></span>
-<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; background: #E6F7ED; color: #0F4C5C; padding: 8px 12px; border-radius: 999px">Catering <span aria-hidden="true">×</span></span>
-<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; color: #0F4C5C; background: #FFFFFF; border: 1.5px dashed #9CC9AE; padding: 7px 14px; border-radius: 999px; cursor: pointer">+ Add category</button>
-</div>
-</div>
-
-<label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #334155">Short description *</span><textarea class="ap-f" rows="5" placeholder="What do you offer, and who is it for?" style="resize: vertical"></textarea><span style="font-size: 13px; color: #647280">0 / 500 characters. Plain facts work best; avoid prices that change often.</span></label>
-
-<fieldset style="border: 0; padding: 0; margin: 0"><legend style="font-size: 15px; font-weight: 600; color: #334155; padding: 0">Your role at this business *</legend>
-<div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap">
-<label style="display: flex; align-items: center; gap: 10px; border: 1.5px solid #0F4C5C; background: #F0FDF4; border-radius: 12px; padding: 12px 16px; font-size: 15px; font-weight: 600"><input type="radio" name="role" checked style="accent-color: #0F4C5C; width: 18px; height: 18px">Owner</label>
-<label style="display: flex; align-items: center; gap: 10px; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 12px 16px; font-size: 15px; font-weight: 600"><input type="radio" name="role" style="accent-color: #0F4C5C; width: 18px; height: 18px">Manager / staff</label>
-<label style="display: flex; align-items: center; gap: 10px; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 12px 16px; font-size: 15px; font-weight: 600"><input type="radio" name="role" style="accent-color: #0F4C5C; width: 18px; height: 18px">Agency acting for owner</label>
-</div>
-</fieldset>
-
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid #F1F5F9; padding-top: 24px">
-<button type="button" style="font: inherit; font-weight: 600; color: #0F4C5C; background: transparent; border: 0; padding: 12px 0; cursor: pointer">Save as draft</button>
-<button type="button" style="font: inherit; font-weight: 700; font-size: 16px; color: #0F4C5C; background: #84CC16; border: 0; padding: 14px 28px; border-radius: 999px; cursor: pointer">Continue to location</button>
-</div>
-</form>
-
-<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 24px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #0F4C5C">Already on AskPasa?</h2>
-<p style="margin: 8px 0 0; font-size: 15px; color: #475569; line-height: 1.5">Search first so you don't create a duplicate. If it's listed, claim it instead.</p>
-<label style="margin-top: 14px; display: flex; align-items: center; gap: 10px; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 0 12px; min-height: 48px; color: #647280"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" aria-label="Find your business" placeholder="Find your business" style="border: 0; outline: none; font: inherit; font-size: 15px; width: 100%; background: transparent"></label>
-</section>
-
-<section style="background: #0F4C5C; color: #FFFFFF; border-radius: 20px; padding: 24px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 800">What happens after you submit</h2>
-<ol style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; color: #CFE3E8">
-<li style="display: flex; gap: 12px"><span style="flex: none; width: 26px; height: 26px; border-radius: 999px; background: #84CC16; color: #0F4C5C; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center">1</span><span>Your listing gets <strong style="color: #FFFFFF">Pending review</strong> status.</span></li>
-<li style="display: flex; gap: 12px"><span style="flex: none; width: 26px; height: 26px; border-radius: 999px; background: #84CC16; color: #0F4C5C; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center">2</span><span>Our team checks the details and may ask for changes.</span></li>
-<li style="display: flex; gap: 12px"><span style="flex: none; width: 26px; height: 26px; border-radius: 999px; background: #84CC16; color: #0F4C5C; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center">3</span><span>Once approved, it appears in search and on its own profile page.</span></li>
-</ol>
-<p style="margin: 16px 0 0; font-size: 13px; color: #A9C9D1; line-height: 1.5">Track status anytime in your business dashboard: Draft, Pending, Changes requested, Approved or Rejected.</p>
-</section>
-
-<section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 24px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #0F4C5C">Tips for a strong profile</h2>
-<ul style="margin: 12px 0 0; padding-left: 20px; font-size: 15px; color: #334155; line-height: 1.7">
-<li>Add at least three clear photos</li>
-<li>Keep opening hours current</li>
-<li>Pin your exact location on the map</li>
-</ul>
-</section>
-</aside>
 </main>
-</div>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('biz-form');
+  var DRAFT_KEY = 'ap-draft';
+  var TOTAL = 5;
+  var STEPS = ['Business details', 'Location', 'Contact', 'Photos & hours', 'Review & submit'];
+  var DAYS = [['sun', 'Sunday'], ['mon', 'Monday'], ['tue', 'Tuesday'], ['wed', 'Wednesday'], ['thu', 'Thursday'], ['fri', 'Friday'], ['sat', 'Saturday']];
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var WEB = /^https?:\/\/[^\s]+\.[^\s]+$/i;
+  var ROLE_NAMES = { owner: 'Owner', manager: 'Manager', staff: 'Staff member' };
+  var step = 1, extras = [], photos = [];
+
+  // Opening hours rows, Sunday first.
+  $('hours').innerHTML = DAYS.map(function (d) {
+    var k = d[0];
+    return '<div style="display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end">' +
+      '<span style="width:100px;font-weight:700;color:var(--body);padding-bottom:12px">' + d[1] + '</span>' +
+      '<label class="check" for="h-' + k + '-closed" style="min-height:48px;padding-bottom:0"><input type="checkbox" id="h-' + k + '-closed"> Closed</label>' +
+      '<div class="field" style="flex:1 1 120px;min-width:120px"><label for="h-' + k + '-open">Opens</label><input class="input" id="h-' + k + '-open" type="time"></div>' +
+      '<div class="field" style="flex:1 1 120px;min-width:120px"><label for="h-' + k + '-close">Closes</label><input class="input" id="h-' + k + '-close" type="time"></div>' +
+      '</div>';
+  }).join('');
+
+  function setError(el, msg) {
+    var field = el.closest('.field');
+    var p = field.querySelector('.error-text');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'error-text';
+      p.id = el.id + '-error';
+      field.appendChild(p);
+    }
+    p.textContent = msg;
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+  }
+
+  function clearField(field) {
+    var p = field.querySelector('.error-text');
+    if (p) p.parentNode.removeChild(p);
+    field.querySelectorAll('[aria-invalid]').forEach(function (el) {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    });
+  }
+
+  function clearStep(n) {
+    document.querySelectorAll('.step[data-step="' + n + '"] .field').forEach(clearField);
+  }
+
+  function digits(v) { return v.replace(/\D/g, '').length; }
+  function checkedValue(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  // Validates one step, marks errors and returns the first invalid element (or null).
+  function validate(n) {
+    clearStep(n);
+    var first = null;
+    function bad(el, msg) { setError(el, msg); if (!first) first = el; }
+
+    if (n === 1) {
+      if (!$('biz-name').value.trim()) bad($('biz-name'), 'Enter the business name.');
+      if (!$('biz-category').value) bad($('biz-category'), 'Choose a main category.');
+      if (!$('biz-desc').value.trim()) bad($('biz-desc'), 'Describe what the business does.');
+      if (!checkedValue('role')) bad($('role-group'), 'Choose the role that describes you.');
+    } else if (n === 2) {
+      if (!$('biz-city').value) bad($('biz-city'), 'Choose a city.');
+      if (!$('biz-area').value.trim()) bad($('biz-area'), 'Enter the area or tole.');
+      var ward = $('biz-ward').value.trim();
+      if (ward && !/^\d+$/.test(ward)) bad($('biz-ward'), 'Use a number, or leave this blank.');
+    } else if (n === 3) {
+      var ph = $('biz-phone').value.trim();
+      if (!ph) bad($('biz-phone'), 'Enter a phone number.');
+      else if (digits(ph) < 7) bad($('biz-phone'), 'Enter a phone number with at least 7 digits.');
+      var wa = $('biz-whatsapp').value.trim();
+      if (wa && digits(wa) < 7) bad($('biz-whatsapp'), 'Enter a WhatsApp number with at least 7 digits, or leave it blank.');
+      var mail = $('biz-email').value.trim();
+      if (mail && !EMAIL.test(mail)) bad($('biz-email'), 'Enter a valid email, for example name@example.com.');
+      var site = $('biz-website').value.trim();
+      if (site && !WEB.test(site)) bad($('biz-website'), 'Start with https:// or http://, or leave this blank.');
+      var fb = $('biz-facebook').value.trim();
+      if (fb && !WEB.test(fb)) bad($('biz-facebook'), 'Start with https:// or http://, or leave this blank.');
+    } else if (n === 4) {
+      DAYS.forEach(function (d) {
+        var k = d[0];
+        if ($('h-' + k + '-closed').checked) return;
+        var o = $('h-' + k + '-open'), c = $('h-' + k + '-close');
+        if (!!o.value !== !!c.value) bad(o.value ? c : o, 'Add both opening and closing times, or leave both blank.');
+      });
+    } else if (n === 5) {
+      if (!$('biz-confirm').checked) bad($('biz-confirm'), 'Confirm the details are accurate to submit.');
+    }
+    return first;
+  }
+
+  function renderStepper() {
+    $('stepper').innerHTML = STEPS.map(function (label, i) {
+      var n = i + 1;
+      var cls = n < step ? 'is-done' : (n === step ? 'is-current' : '');
+      return '<li class="' + cls + '"' + (n === step ? ' aria-current="step"' : '') + '>' +
+        '<span class="n">' + (n < step ? AP.icon('check', 16) : n) + '</span>' + AP.esc(label) + '</li>';
+    }).join('');
+  }
+
+  function hoursText(k) {
+    if ($('h-' + k + '-closed').checked) return 'Closed';
+    var o = $('h-' + k + '-open').value, c = $('h-' + k + '-close').value;
+    if (o && c) return o + ' to ' + c;
+    return 'Not set';
+  }
+
+  function renderReview() {
+    var val = function (id) { return $(id).value.trim(); };
+    var cat = AP.cat(val('biz-category'));
+    var city = AP.city(val('biz-city'));
+    var sections = [
+      { n: 1, title: 'Business details', rows: [
+        ['Business name', val('biz-name')],
+        ['Main category', cat ? cat.name : ''],
+        ['More categories', extras.map(function (s) { return AP.cat(s).name; }).join(', ')],
+        ['Description', val('biz-desc')],
+        ['Your role', ROLE_NAMES[checkedValue('role')] || '']
+      ] },
+      { n: 2, title: 'Location', rows: [
+        ['City', city ? city.name : ''],
+        ['Area or tole', val('biz-area')],
+        ['Street address', val('biz-street')],
+        ['Ward number', val('biz-ward')]
+      ] },
+      { n: 3, title: 'Contact', rows: [
+        ['Phone', val('biz-phone')],
+        ['WhatsApp', val('biz-whatsapp')],
+        ['Email', val('biz-email')],
+        ['Website', val('biz-website')],
+        ['Facebook page', val('biz-facebook')]
+      ] },
+      { n: 4, title: 'Photos & hours', rows: [['Photos', photos.length + (photos.length === 1 ? ' photo' : ' photos')]]
+        .concat(DAYS.map(function (d) { return [d[1], hoursText(d[0])]; })) }
+    ];
+    $('review').innerHTML = sections.map(function (s) {
+      return '<div style="border-top:1px solid var(--line-2);padding-top:18px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
+          '<h3 style="font-size:18px">' + AP.esc(s.title) + '</h3>' +
+          '<a class="link-arrow" href="#biz-form" data-go="' + s.n + '" style="font-size:15px">Edit</a>' +
+        '</div>' +
+        '<dl style="display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:10px 16px;margin:12px 0 0;font-size:15px">' +
+        s.rows.map(function (r) {
+          return '<dt style="color:var(--muted);font-weight:600">' + AP.esc(r[0]) + '</dt>' +
+            '<dd style="margin:0;min-width:0;overflow-wrap:anywhere">' + (r[1] ? AP.esc(r[1]) : '<span class="muted">Not provided</span>') + '</dd>';
+        }).join('') +
+        '</dl></div>';
+    }).join('');
+  }
+
+  function show(n) {
+    step = n;
+    document.querySelectorAll('.step').forEach(function (s) {
+      s.hidden = Number(s.getAttribute('data-step')) !== n;
+    });
+    $('step-count').textContent = 'Step ' + n + ' of ' + TOTAL;
+    $('step-title').textContent = STEPS[n - 1];
+    $('btn-back').style.display = n === 1 ? 'none' : '';
+    $('btn-next').textContent = n === TOTAL ? 'Submit for review' : 'Continue';
+    renderStepper();
+    if (n === TOTAL) renderReview();
+  }
+
+  function renderChips() {
+    $('extra-chips').innerHTML = extras.map(function (s) {
+      var c = AP.cat(s);
+      return '<span class="chip is-active">' + AP.esc(c.short) +
+        ' <button type="button" data-drop="' + AP.esc(s) + '" aria-label="Remove ' + AP.esc(c.name) + '" style="background:none;border:0;padding:0;color:inherit;cursor:pointer;display:inline-flex">' + AP.icon('close', 14) + '</button></span>';
+    }).join('');
+  }
+
+  function renderPhotos() {
+    $('photo-list').innerHTML = photos.map(function (p, i) {
+      return '<div class="card" style="padding:10px">' +
+        '<img src="' + AP.esc(p.url) + '" alt="Preview of ' + AP.esc(p.file.name) + '" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:12px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px">' +
+          '<span class="help" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + AP.esc(p.file.name) + '</span>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-remove="' + i + '" aria-label="Remove ' + AP.esc(p.file.name) + '">Remove</button>' +
+        '</div></div>';
+    }).join('');
+    $('photo-count').textContent = photos.length
+      ? photos.length + (photos.length === 1 ? ' photo' : ' photos') + ' added.'
+      : 'No photos added yet.';
+  }
+
+  function syncMap() {
+    var c = AP.city($('biz-city').value);
+    $('map-frame').src = 'https://www.google.com/maps?q=' + (c ? encodeURIComponent(c.name) + ',Nepal' : 'Nepal') + '&output=embed';
+  }
+
+  function syncHours() {
+    DAYS.forEach(function (d) {
+      var closed = $('h-' + d[0] + '-closed').checked;
+      $('h-' + d[0] + '-open').disabled = closed;
+      $('h-' + d[0] + '-close').disabled = closed;
+    });
+  }
+
+  function updateCounter() {
+    $('desc-count').textContent = $('biz-desc').value.length + ' of 500 characters';
+  }
+
+  function collect() {
+    var d = { fields: {}, checks: {}, radios: {}, extras: extras.slice(), step: step };
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      if (el.type === 'file' || el.hasAttribute('data-nodraft')) return;
+      if (el.type === 'radio') { if (el.checked) d.radios[el.name] = el.value; return; }
+      if (!el.id) return;
+      if (el.type === 'checkbox') d.checks[el.id] = el.checked;
+      else d.fields[el.id] = el.value;
+    });
+    return d;
+  }
+
+  function restore(d) {
+    var fields = d.fields || {}, checks = d.checks || {}, radios = d.radios || {}, list = [];
+    Object.keys(fields).forEach(function (id) {
+      var el = $(id);
+      if (el && el.tagName !== 'DIV') el.value = fields[id];
+    });
+    Object.keys(checks).forEach(function (id) {
+      var el = $(id);
+      if (el) el.checked = !!checks[id];
+    });
+    Object.keys(radios).forEach(function (name) {
+      var el = form.querySelector('input[name="' + name + '"][value="' + radios[name] + '"]');
+      if (el) el.checked = true;
+    });
+    (d.extras || []).forEach(function (s) {
+      if (AP.cat(s) && list.indexOf(s) < 0 && list.length < 3) list.push(s);
+    });
+    extras = list;
+    renderChips();
+    syncMap();
+    syncHours();
+    updateCounter();
+  }
+
+  function finish() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    $('form-wrap').hidden = true;
+    $('restore-wrap').hidden = true;
+    var done = $('done');
+    done.hidden = false;
+    done.innerHTML =
+      '<span class="status status-pending">Pending review</span>' +
+      '<h2 style="margin-top:16px;font-size:28px">Thanks. ' + AP.esc($('biz-name').value.trim()) + ' is in our review queue.</h2>' +
+      '<p class="muted" style="margin-top:12px;font-size:16px;line-height:1.6">Our team checks the details before the listing appears in search. We may ask for changes first. This is a prototype, so nothing has been sent to a server yet.</p>' +
+      '<div class="form-actions" style="margin-top:24px;border-top:0;padding-top:0;justify-content:flex-start">' +
+        '<a class="btn btn-primary" href="dashboard.html">Go to dashboard</a>' +
+        '<a class="btn btn-outline" href="index.html">View homepage</a>' +
+      '</div>';
+    done.scrollIntoView({ block: 'start' });
+  }
+
+  // Events
+  form.addEventListener('input', function (e) {
+    var f = e.target.closest('.field');
+    if (f) clearField(f);
+    if (e.target.id === 'biz-desc') updateCounter();
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.id !== 'biz-photos') {
+      var f = e.target.closest('.field');
+      if (f) clearField(f);
+    }
+    syncHours();
+    if (e.target.id === 'biz-city') syncMap();
+  });
+
+  $('biz-extra-cat').addEventListener('change', function (e) {
+    var sel = e.target, v = sel.value, msg = $('extra-msg');
+    sel.value = '';
+    if (!v) return;
+    msg.textContent = '';
+    if (v === $('biz-category').value || extras.indexOf(v) > -1) {
+      msg.textContent = 'That category is already chosen.';
+    } else if (extras.length >= 3) {
+      msg.textContent = 'You can add up to 3 more categories.';
+    } else {
+      extras.push(v);
+      renderChips();
+    }
+  });
+
+  $('extra-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-drop]');
+    if (!b) return;
+    var slug = b.getAttribute('data-drop');
+    extras = extras.filter(function (s) { return s !== slug; });
+    $('extra-msg').textContent = '';
+    renderChips();
+  });
+
+  $('biz-photos').addEventListener('change', function (e) {
+    var input = e.target, field = input.closest('.field'), skipped = false;
+    Array.prototype.forEach.call(input.files || [], function (f) {
+      if (/^image\//.test(f.type)) photos.push({ file: f, url: URL.createObjectURL(f) });
+      else skipped = true;
+    });
+    input.value = '';
+    clearField(field);
+    if (skipped) setError(input, 'Only image files can be added. Other files were skipped.');
+    renderPhotos();
+  });
+
+  $('photo-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-remove]');
+    if (!b) return;
+    var i = Number(b.getAttribute('data-remove'));
+    if (photos[i]) URL.revokeObjectURL(photos[i].url);
+    photos.splice(i, 1);
+    renderPhotos();
+  });
+
+  $('same-hours').addEventListener('click', function () {
+    var o = $('h-sun-open').value, c = $('h-sun-close').value, closed = $('h-sun-closed').checked;
+    DAYS.forEach(function (d) {
+      $('h-' + d[0] + '-closed').checked = closed;
+      $('h-' + d[0] + '-open').value = o;
+      $('h-' + d[0] + '-close').value = c;
+    });
+    syncHours();
+    $('same-msg').textContent = 'Sunday’s hours were copied to every day.';
+  });
+
+  $('review').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    show(Number(a.getAttribute('data-go')));
+    $('wizard-card').scrollIntoView({ block: 'start' });
+  });
+
+  $('btn-back').addEventListener('click', function () {
+    show(step - 1);
+    $('wizard-card').scrollIntoView({ block: 'start' });
+  });
+
+  $('btn-draft').addEventListener('click', function () {
+    var msg = $('draft-msg');
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(collect()));
+      msg.innerHTML = '<div class="alert alert-ok" style="margin-top:16px">Draft saved on this device.</div>';
+    } catch (err) {
+      msg.innerHTML = '<div class="alert alert-bad" style="margin-top:16px">Could not save the draft. Your browser may be blocking local storage.</div>';
+    }
+  });
+
+  $('restart').addEventListener('click', function () {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
+    form.reset();
+    photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
+    photos = [];
+    extras = [];
+    renderChips();
+    renderPhotos();
+    $('extra-msg').textContent = '';
+    $('draft-msg').innerHTML = '';
+    $('same-msg').textContent = '';
+    $('restore-wrap').hidden = true;
+    syncMap();
+    syncHours();
+    updateCounter();
+    show(1);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (step < TOTAL) {
+      var blocked = validate(step);
+      if (blocked) { blocked.focus(); return; }
+      show(step + 1);
+      $('wizard-card').scrollIntoView({ block: 'start' });
+      return;
+    }
+    for (var n = 1; n <= 4; n++) {
+      var first = validate(n);
+      if (first) { show(n); first.focus(); return; }
+    }
+    var last = validate(5);
+    if (last) { last.focus(); return; }
+    finish();
+  });
+
+  $('exists-search').addEventListener('input', function () {
+    var q = AP.norm($('exists-search').value), out = $('exists-results');
+    if (!q) { out.innerHTML = ''; return; }
+    var list = AP.businesses.filter(function (b) { return AP.norm(b.name).indexOf(q) > -1; }).slice(0, 6);
+    out.innerHTML = list.length
+      ? list.map(function (b) {
+          var c = AP.city(b.city);
+          return '<a class="mini-row" href="claim.html?id=' + encodeURIComponent(b.id) + '"><span class="t"><b>' + AP.esc(b.name) + '</b><small>' + AP.esc(b.area + ', ' + (c ? c.name : '')) + '</small></span></a>';
+        }).join('')
+      : '<p class="help">No match. Your business may not be listed yet, so you can keep going.</p>';
+  });
+
+  // Initial state: fill selects are ready, so restore a draft if there is one.
+  $('biz-desc').addEventListener('input', updateCounter);
+  var draft = null;
+  try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (err) { draft = null; }
+  if (draft && typeof draft === 'object') {
+    restore(draft);
+    $('restore-wrap').hidden = false;
+    show(Math.min(Math.max(Number(draft.step) || 1, 1), TOTAL));
+  } else {
+    show(1);
+  }
+  renderChips();
+  renderPhotos();
+  syncMap();
+  syncHours();
+  updateCounter();
+});
+</script>
 </body>
 </html>
