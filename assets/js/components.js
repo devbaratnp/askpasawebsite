@@ -58,7 +58,6 @@
           '</div></nav>' +
         '</header>';
 
-      var header = this.querySelector('.site-header');
       this.querySelector('#hs-q').value = AP.param('q');
 
       // Mobile menu
@@ -70,19 +69,6 @@
         btn.innerHTML = AP.icon(open ? 'close' : 'menu', 22);
       });
 
-      // Hide the header search while a big search box near the top of the page is on screen.
-      var watch = function () {
-        var big = Array.prototype.filter.call(document.querySelectorAll('main .hero-search, main .searchbar'), function (el) {
-          return el.getBoundingClientRect().top + window.scrollY < 760;
-        })[0];
-        if (!big || !('IntersectionObserver' in window)) return;
-        new IntersectionObserver(function (entries) {
-          var visible = entries[0].isIntersecting;
-          header.classList.toggle('hs-off', visible);
-          if (visible) { var sg = header.querySelector('.suggest'); if (sg) sg.hidden = true; }
-        }, { rootMargin: '-' + Math.round(header.offsetHeight) + 'px 0px 0px 0px' }).observe(big);
-      };
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
     }
   }
 

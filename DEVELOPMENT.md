@@ -49,7 +49,7 @@ AP.ready(function () {
 
 ## Shared components
 
-- `<ap-header active="search">`: logo, sticky search bar (with autocomplete and city picker), Sign in, Add Your Business, the nav row, and the mobile menu. The header search hides itself while a big search box near the top of the page (`.hero-search` or `.searchbar`) is on screen.
+- `<ap-header active="search">`: logo, sticky search bar (with autocomplete and city picker), Sign in, Add Your Business, the nav row, and the mobile menu.
 - `<ap-footer>`: link columns, legal links and copyright.
 
 Both are custom elements defined in `assets/js/components.js`. The header search fields have ids `hs-form`, `hs-q` and `hs-city`, so a page can read or drive them (search.html does).

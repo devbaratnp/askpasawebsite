@@ -66,7 +66,6 @@ ap-footer { display: block; }
 .hsearch select { font-weight: 700; color: var(--teal); cursor: pointer; }
 .hs-btn { min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; }
 .hsearch .suggest { top: calc(100% + 8px); }
-.site-header.hs-off .hsearch { opacity: 0; pointer-events: none; transform: translateY(-4px); visibility: hidden; }
 .subnav { border-top: 1px solid var(--line-2); }
 .subnav .nav { min-height: 44px; align-items: center; }
 .subnav .nav a { padding: 11px 0; }
@@ -380,7 +379,6 @@ ap-footer { display: block; }
   .nav, .header-actions .hide-sm, .subnav { display: none; }
   .site-header .bar { flex-wrap: wrap; row-gap: 0; }
   .hsearch { order: 3; flex: 1 1 100%; max-width: none; margin-bottom: 10px; }
-  .site-header.hs-off .hsearch { display: none; }
   .menu-btn { display: inline-flex; }
   .hero h1 { font-size: 46px; }
   .hero-inner { padding: 48px 28px 120px; }
