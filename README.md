@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser, o
 **For businesses**
 - `add-business.html`: 5-step listing form with draft saving
 - `claim.html?id=…`: claim an existing listing
-- `dashboard.html`: owner dashboard (listings, statuses, saved places, settings)
+- `dashboard.html`: business portal with its own sidebar: overview with stats and charts, listings, enquiries inbox, analytics, advertising, plan and billing, saved places, settings (sample data)
 - `advertise.html`: listing plans, banner ad spaces and advertising enquiry
 - `admin.html`: moderator review queue (prototype)
 

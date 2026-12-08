@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Business dashboard | AskPasa</title>
-<meta name="description" content="Manage your AskPasa business listing, track its status and keep your details up to date.">
-<meta name="theme-color" content="#0F4C5C">
+<title>Business portal | AskPasa</title>
+<meta name="description" content="Manage your AskPasa business listings, see how customers find you, answer enquiries and run ads.">
+<meta name="theme-color" content="#0B3A47">
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,313 +14,629 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-page="">
-<ap-header></ap-header>
-<main>
-<div class="container">
-  <div id="demo-banner"></div>
-
-  <div class="dash" id="dash">
-    <nav class="dash-nav" aria-label="Dashboard sections">
-      <a href="#overview" data-panel="overview" class="is-active" aria-current="page"><span data-icon="grid" data-size="18"></span>Overview</a>
-      <a href="#listings" data-panel="listings"><span data-icon="store" data-size="18"></span>My listings</a>
-      <a href="#saved" data-panel="saved"><span data-icon="heart" data-size="18"></span>Saved places</a>
-      <a href="#advertising" data-panel="advertising"><span data-icon="megaphone" data-size="18"></span>Advertising</a>
-      <a href="#account" data-panel="account"><span data-icon="user" data-size="18"></span>Account settings</a>
+<body class="portal">
+<div class="pt" id="pt">
+  <!-- Sidebar -->
+  <aside class="pt-side" id="side" aria-label="Portal navigation">
+    <div class="pt-brand">
+      <a href="dashboard.html" aria-label="AskPasa business portal"><img src="assets/logo-reversed.png" alt="AskPasa" width="150" height="32"></a>
+      <button class="close" type="button" id="side-close" aria-label="Close menu"><span data-icon="close" data-size="22"></span></button>
+    </div>
+    <div class="pt-biz">
+      <label for="biz-switch">Business</label>
+      <select id="biz-switch"></select>
+    </div>
+    <nav class="pt-nav" id="nav">
+      <div class="grp">Manage</div>
+      <a href="#overview" data-panel="overview"><span data-icon="grid" data-size="19"></span>Overview</a>
+      <a href="#listings" data-panel="listings"><span data-icon="store" data-size="19"></span>My listings</a>
+      <a href="#enquiries" data-panel="enquiries"><span data-icon="inbox" data-size="19"></span>Enquiries<span class="count" id="nav-new"></span></a>
+      <a href="#analytics" data-panel="analytics"><span data-icon="chart" data-size="19"></span>Analytics</a>
+      <div class="grp">Grow</div>
+      <a href="#advertising" data-panel="advertising"><span data-icon="megaphone" data-size="19"></span>Advertising</a>
+      <a href="#billing" data-panel="billing"><span data-icon="receipt" data-size="19"></span>Plan &amp; billing</a>
+      <div class="grp">Account</div>
+      <a href="#saved" data-panel="saved"><span data-icon="heart" data-size="19"></span>Saved places</a>
+      <a href="#settings" data-panel="settings"><span data-icon="cog" data-size="19"></span>Settings</a>
     </nav>
+    <div class="pt-side-foot">
+      <div class="pt-upgrade">
+        <b>Get seen first</b>
+        <p>Featured listings show near the top of your category, labelled Sponsored.</p>
+        <a class="btn btn-accent" href="#advertising" data-panel="advertising">See options</a>
+      </div>
+      <a class="site-link" href="index.html"><span data-icon="external" data-size="16"></span>Go to askpasa.com</a>
+    </div>
+  </aside>
+  <div class="pt-scrim" id="scrim"></div>
 
-    <div class="dash-main">
+  <!-- Main -->
+  <div class="pt-main">
+    <header class="pt-top">
+      <button class="pt-icon-btn menu" type="button" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span data-icon="menu" data-size="20"></span></button>
+      <div>
+        <div class="crumb">Business portal</div>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <form class="pt-search" role="search" id="pt-search">
+        <span data-icon="search" data-size="18"></span>
+        <input type="search" id="pt-q" placeholder="Search enquiries and listings" aria-label="Search enquiries and listings">
+      </form>
+      <div class="right" style="display:flex;gap:10px;align-items:center">
+        <a class="btn btn-primary" href="add-business.html" style="min-height:42px;padding:0 16px"><span data-icon="plus" data-size="18"></span><span class="add-txt">Add business</span></a>
+        <div class="pt-pop">
+          <button class="pt-icon-btn" type="button" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="notes"><span data-icon="bell" data-size="20"></span><span class="dot" id="bell-dot"></span></button>
+          <div class="pt-menu" id="notes" hidden></div>
+        </div>
+        <div class="pt-pop">
+          <button class="pt-avatar" type="button" id="me" aria-label="Account menu" aria-expanded="false" aria-controls="me-menu"></button>
+          <div class="pt-menu" id="me-menu" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-body" id="body">
+      <div id="demo-banner"></div>
 
       <!-- Overview -->
-      <section class="panel" id="p-overview" aria-labelledby="greet">
-        <div>
-          <h1 id="greet" style="font-size:32px">Namaste, there</h1>
-          <p class="muted" style="margin-top:8px">Here is how your business looks on AskPasa.</p>
+      <section class="panel" id="p-overview" aria-labelledby="greet" style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head">
+          <div><h2 id="greet">Namaste</h2><p id="greet-sub"></p></div>
+          <div class="pt-filters" data-filters></div>
         </div>
-        <div class="stats" style="margin-top:0">
-          <div class="stat"><b>[—]</b><span>Profile views</span></div>
-          <div class="stat"><b>[—]</b><span>Calls</span></div>
-          <div class="stat"><b>[—]</b><span>Direction requests</span></div>
-          <div class="stat"><b>[—]</b><span>WhatsApp taps</span></div>
-        </div>
-        <p class="help">Analytics appear once your listing is live.</p>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
-            <h2 style="font-size:22px">Your listings</h2>
-            <a class="link-arrow" href="#listings" data-panel="listings">Manage all</a>
-          </div>
-          <div id="ov-table"></div>
-        </div>
-
-        <div class="card">
-          <h2 style="font-size:20px">What each status means</h2>
-          <ul style="list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px">
-            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-draft">Draft</span><span class="muted" style="font-size:15px">Not submitted yet. Only you can see it.</span></li>
-            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-pending">Pending</span><span class="muted" style="font-size:15px">Submitted and waiting for our team to review it.</span></li>
-            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-changes">Changes requested</span><span class="muted" style="font-size:15px">Our team needs a change before the listing can go live.</span></li>
-            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-approved">Approved</span><span class="muted" style="font-size:15px">Live on AskPasa and in search.</span></li>
-            <li style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="status status-rejected">Rejected</span><span class="muted" style="font-size:15px">Not published.</span></li>
-          </ul>
-        </div>
+        <div id="ov-body" style="display:flex;flex-direction:column;gap:22px"></div>
       </section>
 
-      <!-- My listings -->
-      <section class="panel" id="p-listings" aria-labelledby="listings-title" hidden>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-          <h1 id="listings-title" style="font-size:32px">My listings</h1>
-          <a class="btn btn-primary" href="add-business.html">Add another business</a>
+      <!-- Listings -->
+      <section class="panel" id="p-listings" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head">
+          <div><h2>My listings</h2><p>Every business you added or claimed, with its review status.</p></div>
+          <div class="pt-filters"><a class="btn btn-outline" href="claim.html">Claim a business</a><a class="btn btn-primary" href="add-business.html"><span data-icon="plus" data-size="18"></span>Add business</a></div>
         </div>
-        <div class="card" style="padding:0;overflow:hidden">
+        <div class="pt-card" style="padding:0;overflow:hidden">
+          <div class="tabs-row" role="tablist" id="ls-tabs"></div>
           <div id="ls-table"></div>
         </div>
+        <div class="pt-card">
+          <div class="pt-card-head"><div><h3>What each status means</h3></div></div>
+          <div class="grid grid-2" style="gap:12px">
+            <div style="display:flex;gap:10px;align-items:center"><span class="status status-draft">Draft</span><span class="muted" style="font-size:14px">Not submitted. Only you can see it.</span></div>
+            <div style="display:flex;gap:10px;align-items:center"><span class="status status-pending">Pending</span><span class="muted" style="font-size:14px">Waiting for our team to review it.</span></div>
+            <div style="display:flex;gap:10px;align-items:center"><span class="status status-changes">Changes requested</span><span class="muted" style="font-size:14px">Fix the note from our team, then resubmit.</span></div>
+            <div style="display:flex;gap:10px;align-items:center"><span class="status status-approved">Live</span><span class="muted" style="font-size:14px">Approved and showing in search.</span></div>
+          </div>
+        </div>
       </section>
 
-      <!-- Saved places -->
-      <section class="panel" id="p-saved" aria-labelledby="saved-title" hidden>
-        <div>
-          <h1 id="saved-title" style="font-size:32px">Saved places</h1>
-          <p class="muted" style="margin-top:8px">Businesses you saved from their profile page.</p>
+      <!-- Enquiries -->
+      <section class="panel" id="p-enquiries" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head">
+          <div><h2>Enquiries</h2><p>Messages customers sent from your AskPasa profile.</p></div>
+          <div class="pt-filters"><div class="seg" id="enq-filter"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="new" aria-pressed="false">New</button><button type="button" data-f="replied" aria-pressed="false">Replied</button></div></div>
         </div>
-        <div id="saved-body"></div>
+        <div class="pt-card inbox">
+          <div class="inbox-list" id="enq-list" role="list"></div>
+          <div class="inbox-view" id="enq-view"></div>
+        </div>
+      </section>
+
+      <!-- Analytics -->
+      <section class="panel" id="p-analytics" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head">
+          <div><h2>Analytics</h2><p id="an-sub"></p></div>
+          <div class="pt-filters" data-filters></div>
+        </div>
+        <div id="an-body" style="display:flex;flex-direction:column;gap:22px"></div>
       </section>
 
       <!-- Advertising -->
-      <section class="panel" id="p-advertising" aria-labelledby="ad-title" hidden>
-        <div>
-          <h1 id="ad-title" style="font-size:32px">Advertising</h1>
-          <p class="muted" style="margin-top:8px">Listing is free. Paid options are optional.</p>
+      <section class="panel" id="p-advertising" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head">
+          <div><h2>Advertising</h2><p>Your campaigns and the ad spaces you can book. Every paid placement is labelled.</p></div>
+          <div class="pt-filters"><a class="btn btn-primary" href="advertise.html#enquire">New campaign</a></div>
         </div>
-        <div class="card">
-          <h2 style="font-size:20px">Featured placements</h2>
-          <p class="muted" style="margin-top:10px;font-size:15px;line-height:1.6">A featured placement shows your business near the top of a category or city page. Every paid placement is labelled Sponsored, and it only appears where it matches the search.</p>
-          <div style="margin-top:20px"><a class="btn btn-primary" href="advertise.html#enquire">Advertise with AskPasa</a></div>
+        <div class="pt-card" style="padding:0;overflow:hidden">
+          <div class="pt-card-head" style="padding:20px 22px 0"><div><h3>Campaigns</h3><p>Sample data. Real reports appear when a campaign runs.</p></div></div>
+          <div id="camp-table"></div>
         </div>
-      </section>
-
-      <!-- Account settings -->
-      <section class="panel" id="p-account" aria-labelledby="account-title" hidden>
-        <div>
-          <h1 id="account-title" style="font-size:32px">Account settings</h1>
-          <p class="muted" style="margin-top:8px">Update your details. Password changes need the backend.</p>
-        </div>
-        <div class="card">
-          <form id="acc-form" class="form" novalidate>
-            <div class="row-2">
-              <div class="field">
-                <label for="acc-name">Full name *</label>
-                <input class="input" id="acc-name" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="acc-email">Email *</label>
-                <input class="input" id="acc-email" name="email" type="email" autocomplete="email" required>
-              </div>
-            </div>
-            <div class="field">
-              <label for="acc-phone">Phone <span class="opt">(optional)</span></label>
-              <input class="input" id="acc-phone" name="phone" type="tel" autocomplete="tel">
-            </div>
-            <div class="row-2">
-              <div class="field">
-                <label for="acc-current">Current password</label>
-                <input class="input" id="acc-current" name="current" type="password" autocomplete="current-password">
-              </div>
-              <div class="field">
-                <label for="acc-new">New password</label>
-                <input class="input" id="acc-new" name="new" type="password" autocomplete="new-password" aria-describedby="acc-new-help">
-                <p class="help" id="acc-new-help">Use at least 8 characters.</p>
-              </div>
-            </div>
-            <div class="field">
-              <label for="acc-confirm">Confirm new password</label>
-              <input class="input" id="acc-confirm" name="confirm" type="password" autocomplete="new-password">
-            </div>
-            <div id="acc-msg" role="status"></div>
-            <div class="form-actions">
-              <span class="help">Leave the password fields empty to keep your password.</span>
-              <button class="btn btn-primary" type="submit">Save changes</button>
-            </div>
-          </form>
-        </div>
-        <div class="card">
-          <h2 style="font-size:20px">Sign out</h2>
-          <p class="muted" style="margin-top:8px;font-size:15px">Signing out removes your demo session from this device.</p>
-          <div style="margin-top:16px"><button class="btn btn-outline" type="button" id="sign-out">Sign out</button></div>
+        <div class="pt-card">
+          <div class="pt-card-head"><div><h3>Book an ad space</h3><p>Banner spaces across AskPasa. Prices are sent with your quote.</p></div></div>
+          <div class="slot-cards" id="slot-cards"></div>
         </div>
       </section>
 
-    </div>
+      <!-- Billing -->
+      <section class="panel" id="p-billing" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head"><div><h2>Plan &amp; billing</h2><p>Your plan, payment method and invoices.</p></div></div>
+        <div class="plan-now">
+          <div><div class="eyebrow" style="color:var(--lime)">Current plan</div><h3 style="margin-top:6px">Free listing</h3><p>Business profile, contact details, hours, photos and review by our team.</p></div>
+          <a class="btn btn-accent" href="advertise.html">Compare plans</a>
+        </div>
+        <div class="pt-grid pt-grid-2e">
+          <div class="pt-card">
+            <div class="pt-card-head"><div><h3>Payment method</h3><p>For featured listings and ads.</p></div></div>
+            <p class="muted" style="font-size:15px">No payment method yet. [PLACEHOLDER: payment options, for example eSewa, Khalti or bank transfer]</p>
+            <button class="btn btn-outline" type="button" style="margin-top:16px" data-demo="Payments need the backend.">Add payment method</button>
+          </div>
+          <div class="pt-card">
+            <div class="pt-card-head"><div><h3>Billing details</h3><p>Shown on your invoices.</p></div></div>
+            <div class="kv" style="display:grid;gap:8px;font-size:15px">
+              <div><span class="muted">Business name</span><br><b id="bill-name"></b></div>
+              <div><span class="muted">PAN / VAT number</span><br><b>[PAN NUMBER]</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-card" style="padding:0;overflow:hidden">
+          <div class="pt-card-head" style="padding:20px 22px 0"><div><h3>Invoices</h3></div></div>
+          <div class="empty" style="margin:0 22px 22px;padding:28px"><h2 style="font-size:18px">No invoices yet</h2><p>Invoices for featured listings and ads will appear here.</p></div>
+        </div>
+      </section>
+
+      <!-- Saved -->
+      <section class="panel" id="p-saved" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head"><div><h2>Saved places</h2><p>Businesses you saved from their profile page.</p></div></div>
+        <div id="saved-body"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="panel" id="p-settings" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="pt-head"><div><h2>Settings</h2><p>Your profile, password and notifications.</p></div></div>
+        <div class="pt-grid pt-grid-2">
+          <div class="pt-card">
+            <div class="pt-card-head"><div><h3>Profile</h3></div></div>
+            <form id="acc-form" class="form" novalidate>
+              <div class="row-2">
+                <div class="field"><label for="acc-name">Full name *</label><input class="input" id="acc-name" name="name" type="text" autocomplete="name" required></div>
+                <div class="field"><label for="acc-email">Email *</label><input class="input" id="acc-email" name="email" type="email" autocomplete="email" required></div>
+              </div>
+              <div class="field"><label for="acc-phone">Phone <span class="opt">(optional)</span></label><input class="input" id="acc-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="row-2">
+                <div class="field"><label for="acc-current">Current password</label><input class="input" id="acc-current" name="current" type="password" autocomplete="current-password"></div>
+                <div class="field"><label for="acc-new">New password</label><input class="input" id="acc-new" name="new" type="password" autocomplete="new-password" aria-describedby="acc-new-help"><p class="help" id="acc-new-help">Use at least 8 characters.</p></div>
+              </div>
+              <div class="field"><label for="acc-confirm">Confirm new password</label><input class="input" id="acc-confirm" name="confirm" type="password" autocomplete="new-password"></div>
+              <div id="acc-msg" role="status"></div>
+              <div class="form-actions"><span class="help">Leave the password fields empty to keep your password.</span><button class="btn btn-primary" type="submit">Save changes</button></div>
+            </form>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <div class="pt-card">
+              <div class="pt-card-head"><div><h3>Notifications</h3><p>Where we tell you about new activity.</p></div></div>
+              <div id="toggles"></div>
+            </div>
+            <div class="pt-card">
+              <div class="pt-card-head"><div><h3>Sign out</h3><p>Ends your session on this device.</p></div></div>
+              <button class="btn btn-outline" type="button" id="sign-out"><span data-icon="logout" data-size="18"></span>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 </div>
-</main>
-<ap-footer></ap-footer>
+
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
-<script src="assets/js/components.js"></script>
 <script>
 AP.ready(function () {
   var $ = function (id) { return document.getElementById(id); };
+  var esc = AP.esc, icon = AP.icon;
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var SERIES = '#00849C', MUTED_LINE = '#94A3B8', GRID = '#EEF2F6';
 
   function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
   function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } }
-
-  var user = read('ap-user');
-  var draft = read('ap-draft');
-  if (!user || typeof user !== 'object') user = null;
-  if (!draft || typeof draft !== 'object') draft = null;
-
-  if (!user) {
-    $('demo-banner').innerHTML = '<div class="alert alert-info" style="margin-top:32px">You’re viewing a demo dashboard. <a href="login.html" style="font-weight:700">Sign in</a></div>';
+  function fmt(n) { return Math.round(n).toLocaleString('en-IN'); }
+  function toast(msg) {
+    var t = document.createElement('div'); t.className = 'pt-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600);
   }
-  $('greet').textContent = 'Namaste, ' + ((user && user.name) || 'there');
 
-  // Listing rows: the saved draft (if any), the pending demo row and one approved demo row.
-  var rows = [];
+  /* ---------- Who is signed in ---------- */
+  var user = read('ap-user'); if (!user || typeof user !== 'object') user = null;
+  var draft = read('ap-draft'); if (!draft || typeof draft !== 'object') draft = null;
+  var name = (user && user.name) || 'Ram Shrestha';
+  if (!user) $('demo-banner').innerHTML = '<div class="alert alert-info">You’re viewing a demo of the business portal with sample data. <a href="login.html" style="font-weight:700">Sign in</a> to see it with your name.</div>';
+  var initials = name.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+  $('me').textContent = initials;
+
+  /* ---------- The owner's listings (sample) ---------- */
+  function biz(id) { return AP.biz(id); }
+  var LISTINGS = [
+    { b: biz('thamel-spice-kitchen'), status: 'approved', score: 85, updated: '2026-12-02', since: '2026-09-12' },
+    { b: biz('boudha-rooftop-cafe'), status: 'changes', score: 60, updated: '2026-12-05', note: 'Add a clear photo of your signboard so we can confirm the name.' },
+    { b: biz('himal-thakali-bhanchha'), status: 'pending', score: 70, updated: '2026-12-07' }
+  ];
   if (draft) {
-    var fields = draft.fields || {};
-    var dc = AP.cat(fields['biz-category']), dcity = AP.city(fields['biz-city']);
-    rows.push({
-      name: (fields['biz-name'] || '').trim() || 'Untitled draft',
-      cat: dc ? dc.name : '', city: dcity ? dcity.name : '',
-      status: 'draft', edit: 'add-business.html', view: ''
+    var f = draft.fields || {};
+    LISTINGS.push({ b: { id: '', name: (f['biz-name'] || '').trim() || 'Untitled draft', category: f['biz-category'] || '', sub: f['biz-sub'] || '', city: f['biz-city'] || '', area: '', img: '' }, status: 'draft', score: 30, updated: '' });
+  }
+  var STATUS = { draft: ['status-draft', 'Draft'], pending: ['status-pending', 'Pending review'], changes: ['status-changes', 'Changes requested'], approved: ['status-approved', 'Live'], rejected: ['status-rejected', 'Rejected'] };
+
+  var state = { idx: 0, range: 30, panel: 'overview', enqFilter: 'all', enqOpen: 0, lsTab: 'all', table: false };
+  var cur = function () { return LISTINGS[state.idx]; };
+
+  $('biz-switch').innerHTML = LISTINGS.map(function (l, i) { return '<option value="' + i + '">' + esc(l.b.name) + ' · ' + STATUS[l.status][1] + '</option>'; }).join('');
+  $('biz-switch').addEventListener('change', function () { state.idx = +this.value; renderAll(); });
+
+  /* ---------- Sample analytics (seeded, so numbers stay the same on reload) ---------- */
+  function rng(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+  function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100000; return h; }
+  var TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+  function day(offset) { var d = new Date(TODAY); d.setDate(d.getDate() - offset); return d; }
+  function viewsOn(id, offset) {
+    var r = rng(hash(id) + offset * 17)(), d = day(offset), dow = d.getDay();
+    var weekly = (dow === 6 || dow === 5) ? 1.35 : dow === 0 ? 1.1 : 1;   // busier on Friday and Saturday
+    var trend = 1 + (120 - offset) * 0.004;                               // slowly growing
+    return Math.round((38 + r * 18) * weekly * trend);
+  }
+  var RATES = { calls: 0.055, directions: 0.085, whatsapp: 0.045, website: 0.018 };
+  function series(id, n, shift) {
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) {
+      var v = viewsOn(id, i + (shift || 0)), r = rng(hash(id) + (i + (shift || 0)) * 31);
+      out.push({ date: day(i + (shift || 0)), views: v, calls: Math.round(v * RATES.calls * (0.6 + r() * 0.8)), directions: Math.round(v * RATES.directions * (0.6 + r() * 0.8)), whatsapp: Math.round(v * RATES.whatsapp * (0.6 + r() * 0.8)), website: Math.round(v * RATES.website * (0.6 + r() * 0.8)) });
+    }
+    return out;
+  }
+  function sum(list, k) { return list.reduce(function (a, x) { return a + x[k]; }, 0); }
+  function stats() {
+    var l = cur(); if (l.status !== 'approved') return null;
+    var now = series(l.b.id, state.range, 0), prev = series(l.b.id, state.range, state.range);
+    return { now: now, prev: prev };
+  }
+
+  /* ---------- Charts ---------- */
+  function niceMax(v) { var p = Math.pow(10, Math.floor(Math.log10(v))); var m = [1, 2, 2.5, 5, 10].map(function (x) { return x * p; }).filter(function (x) { return x >= v; })[0]; return m; }
+  var dFmt = function (d, long) { return d.toLocaleDateString('en-GB', long ? { weekday: 'short', day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short' }); };
+
+  function sparkline(values) {
+    var w = 96, h = 32, max = Math.max.apply(null, values), min = Math.min.apply(null, values), span = (max - min) || 1;
+    var pts = values.map(function (v, i) { return [i * (w - 6) / (values.length - 1) + 3, h - 4 - (v - min) / span * (h - 8)]; });
+    var last = pts[pts.length - 1];
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><polyline fill="none" stroke="' + MUTED_LINE + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="4" fill="' + SERIES + '" stroke="#fff" stroke-width="2"/></svg>';
+  }
+  function buckets(list, k, n) {
+    var size = Math.max(1, Math.floor(list.length / n)), out = [];
+    for (var i = list.length % size; i < list.length; i += size) out.push(sum(list.slice(i, i + size), k));
+    return out.slice(-n);
+  }
+
+  /* Line chart of profile views with a crosshair tooltip (mouse, touch and arrow keys). */
+  function lineChart(host, data) {
+    host.innerHTML = '';
+    var W = Math.max(320, host.clientWidth || 640), H = 260, m = { t: 16, r: 14, b: 30, l: 40 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b, max = niceMax(Math.max.apply(null, data.map(function (d) { return d.views; })) * 1.05);
+    var x = function (i) { return m.l + (data.length === 1 ? iw / 2 : i * iw / (data.length - 1)); };
+    var y = function (v) { return m.t + ih - v / max * ih; };
+    var ticks = [0, 0.25, 0.5, 0.75, 1].map(function (t) { return t * max; });
+    var every = Math.ceil(data.length / (W < 500 ? 4 : 7));
+    var line = data.map(function (d, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(d.views).toFixed(1); }).join('');
+    var area = line + 'L' + x(data.length - 1) + ',' + y(0) + 'L' + x(0) + ',' + y(0) + 'Z';
+    var last = data[data.length - 1];
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" tabindex="0" aria-label="Profile views per day, ' + data.length + ' days. Use the arrow keys to read each day.">' +
+      ticks.map(function (t) { return '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + GRID + '" stroke-width="1"/>' +
+        '<text x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="12" fill="#647280" style="font-variant-numeric:tabular-nums">' + fmt(t) + '</text>'; }).join('') +
+      data.map(function (d, i) { return (i % every === (data.length - 1) % every) ? '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="#647280">' + dFmt(d.date) + '</text>' : ''; }).join('') +
+      '<path d="' + area + '" fill="' + SERIES + '" fill-opacity=".1"/>' +
+      '<path d="' + line + '" fill="none" stroke="' + SERIES + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + x(data.length - 1) + '" cy="' + y(last.views) + '" r="4.5" fill="' + SERIES + '" stroke="#fff" stroke-width="2"/>' +
+      '<g class="xh" visibility="hidden"><line y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="#94A3B8" stroke-width="1"/><circle r="5" fill="' + SERIES + '" stroke="#fff" stroke-width="2"/></g>' +
+      '<rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '" fill="transparent"/></svg>';
+    host.innerHTML = svg;
+    var el = host.querySelector('svg'), xh = el.querySelector('.xh'), tip = document.createElement('div');
+    tip.className = 'chart-tip'; tip.hidden = true; host.appendChild(tip);
+    var at = data.length - 1;
+    function show(i) {
+      at = Math.max(0, Math.min(data.length - 1, i)); var d = data[at], scale = host.clientWidth / W;
+      xh.setAttribute('visibility', 'visible');
+      xh.querySelector('line').setAttribute('x1', x(at)); xh.querySelector('line').setAttribute('x2', x(at));
+      xh.querySelector('circle').setAttribute('cx', x(at)); xh.querySelector('circle').setAttribute('cy', y(d.views));
+      tip.innerHTML = ''; var b = document.createElement('b'); b.textContent = fmt(d.views);
+      var s = document.createElement('span'); s.innerHTML = '<i></i>'; s.appendChild(document.createTextNode('Profile views · ' + dFmt(d.date, true)));
+      tip.appendChild(b); tip.appendChild(s); tip.hidden = false;
+      var left = x(at) * scale; left = Math.max(80, Math.min(host.clientWidth - 80, left));
+      tip.style.left = left + 'px'; tip.style.top = (y(d.views) * scale - 12) + 'px';
+    }
+    function hide() { xh.setAttribute('visibility', 'hidden'); tip.hidden = true; }
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
+      show(Math.round((px - m.l) / iw * (data.length - 1)));
+    });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function () { show(at); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
     });
   }
-  rows.push({ name: '[Your Business Name]', cat: '[Category]', city: '[City]', status: 'pending', edit: 'add-business.html', view: '' });
-  var live = AP.businesses[0];
-  rows.push({
-    name: live.name, cat: AP.cat(live.category).name, city: AP.city(live.city).name,
-    status: 'approved', edit: 'add-business.html', view: 'business.html?id=' + encodeURIComponent(live.id)
-  });
 
-  var PILLS = { draft: ['status-draft', 'Draft'], pending: ['status-pending', 'Pending'], changes: ['status-changes', 'Changes requested'], approved: ['status-approved', 'Approved'], rejected: ['status-rejected', 'Rejected'] };
+  function hbars(rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; })) || 1;
+    return '<div class="hbars">' + rows.map(function (r) {
+      return '<div class="hbar" tabindex="0" title="' + esc(r[0]) + ': ' + fmt(r[1]) + '"><span class="name">' + esc(r[0]) + '</span>' +
+        '<span class="track"><span class="bar" style="width:calc((100% - 52px) * ' + (r[1] / max).toFixed(3) + ')"></span><span class="n">' + fmt(r[1]) + '</span></span></div>';
+    }).join('') + '</div>';
+  }
 
-  function table(list, full) {
-    var heads = full ? ['Business', 'Category', 'City', 'Status', 'Actions'] : ['Business', 'Status', 'Actions'];
-    return '<div class="table-wrap"><table class="table"><thead><tr>' +
-      heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') +
-      '</tr></thead><tbody>' +
-      list.map(function (r) {
-        var p = PILLS[r.status];
-        var actions = '<span style="display:flex;gap:16px;flex-wrap:wrap"><a class="link-arrow" href="' + r.edit + '">Edit</a>' +
-          (r.view ? '<a class="link-arrow" href="' + r.view + '">View</a>' : '<span class="help">Not public yet</span>') + '</span>';
-        return '<tr><td><b>' + AP.esc(r.name) + '</b></td>' +
-          (full ? '<td>' + AP.esc(r.cat) + '</td><td>' + AP.esc(r.city) + '</td>' : '') +
-          '<td><span class="status ' + p[0] + '">' + p[1] + '</span></td>' +
-          '<td>' + actions + '</td></tr>';
-      }).join('') +
+  function dataTable(data) {
+    return '<div class="table-wrap" style="max-height:320px;overflow:auto"><table class="table"><thead><tr><th>Date</th><th class="num">Views</th><th class="num">Calls</th><th class="num">Directions</th><th class="num">WhatsApp</th><th class="num">Website</th></tr></thead><tbody>' +
+      data.slice().reverse().map(function (d) { return '<tr><td>' + dFmt(d.date, true) + '</td><td class="num">' + d.views + '</td><td class="num">' + d.calls + '</td><td class="num">' + d.directions + '</td><td class="num">' + d.whatsapp + '</td><td class="num">' + d.website + '</td></tr>'; }).join('') +
       '</tbody></table></div>';
   }
-  $('ov-table').innerHTML = table(rows, false);
-  $('ls-table').innerHTML = table(rows, true);
 
-  // Saved places from business.html
-  var savedIds = read('ap-saved');
-  var saved = Array.isArray(savedIds)
-    ? savedIds.map(function (id) { return AP.biz(id); }).filter(Boolean)
-    : [];
-  $('saved-body').innerHTML = saved.length
-    ? '<div class="grid grid-3">' + saved.map(function (b) { return AP.card(b); }).join('') + '</div>'
-    : '<div class="empty"><h2>No saved places yet</h2><p>Tap the heart on a business profile to save it here.</p>' +
-      '<div class="chips"><a class="btn btn-primary" href="search.html">Search businesses</a></div></div>';
-
-  // Panel switching
-  var NAV = document.querySelectorAll('.dash-nav a');
-  function showPanel(name) {
-    if (!$('p-' + name)) name = 'overview';
-    NAV.forEach(function (a) {
-      var on = a.getAttribute('data-panel') === name;
-      a.classList.toggle('is-active', on);
-      if (on) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== 'p-' + name; });
+  /* ---------- Shared pieces ---------- */
+  function filtersHtml() {
+    return '<div class="seg" role="group" aria-label="Date range">' + [7, 30, 90].map(function (n) {
+      return '<button type="button" data-range="' + n + '" aria-pressed="' + (state.range === n) + '">' + n + ' days</button>';
+    }).join('') + '</div><span class="pt-sample">' + icon('sparkle', 14) + 'Sample data</span>';
   }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-panel]');
-    if (!a) return;
-    e.preventDefault();
-    var name = a.getAttribute('data-panel');
-    showPanel(name);
-    history.replaceState(null, '', '#' + name);
-  });
-  showPanel((location.hash || '#overview').slice(1));
+  function kpiTiles(s) {
+    var defs = [['views', 'Profile views', 'eye'], ['calls', 'Calls', 'phone'], ['directions', 'Direction requests', 'pin'], ['whatsapp', 'WhatsApp taps', 'whatsapp']];
+    return '<div class="kpis">' + defs.map(function (d) {
+      if (!s) return '<div class="kpi"><span class="lbl"><span class="ic">' + icon(d[2], 16) + '</span>' + d[1] + '</span><span class="val">—</span><small class="muted">Starts when the listing is live</small></div>';
+      var a = sum(s.now, d[0]), b = sum(s.prev, d[0]), ch = b ? Math.round((a - b) / b * 100) : 0, up = ch >= 0;
+      return '<div class="kpi"><span class="lbl"><span class="ic">' + icon(d[2], 16) + '</span>' + d[1] + '</span>' +
+        '<div class="row"><span class="val">' + fmt(a) + '</span>' + sparkline(buckets(s.now, d[0], 12)) + '</div>' +
+        '<div><span class="delta ' + (up ? 'up' : 'down') + '">' + icon(up ? 'up' : 'down', 13) + Math.abs(ch) + '%</span> <small>vs previous ' + state.range + ' days</small></div></div>';
+    }).join('') + '</div>';
+  }
+  function actionsCard(s) {
+    return '<div class="pt-card"><div class="pt-card-head"><div><h3>What customers did</h3><p>Taps on your profile, last ' + state.range + ' days</p></div></div>' +
+      hbars([['Directions', sum(s.now, 'directions')], ['Calls', sum(s.now, 'calls')], ['WhatsApp', sum(s.now, 'whatsapp')], ['Website', sum(s.now, 'website')]]) + '</div>';
+  }
+  function searchesCard(s) {
+    var l = cur(), city = AP.city(l.b.city), total = sum(s.now, 'views');
+    var terms = [l.b.tags[0] + ' in ' + city.name, l.b.name.toLowerCase(), l.b.tags[1] || 'restaurant', (AP.sub(l.b.category, l.b.sub) || {}).name, l.b.area.toLowerCase() + ' ' + (l.b.tags[2] || 'food'), 'open now ' + l.b.tags[0]].filter(Boolean);
+    var shares = [0.22, 0.17, 0.12, 0.09, 0.06, 0.04];
+    return '<div class="pt-card"><div class="pt-card-head"><div><h3>Searches that found you</h3><p>Top search words, last ' + state.range + ' days</p></div></div>' +
+      hbars(terms.map(function (t, i) { return [t.toLowerCase(), Math.round(total * shares[i])]; })) + '</div>';
+  }
+  function chartCard(s, withTable) {
+    return '<div class="pt-card"><div class="pt-card-head"><div><h3>Profile views</h3><p>Per day, last ' + state.range + ' days · sample data</p></div>' +
+      (withTable ? '<button type="button" class="linkbtn" id="tbl-toggle" aria-expanded="' + state.table + '">' + (state.table ? 'Hide table' : 'Show as table') + '</button>' : '') + '</div>' +
+      '<div class="chart-wrap" data-chart></div>' + (withTable && state.table ? '<div style="margin-top:16px">' + dataTable(s.now) + '</div>' : '') + '</div>';
+  }
+  function notLiveCard() {
+    var l = cur();
+    return '<div class="pt-card"><div class="empty" style="border:0;padding:24px"><h2 style="font-size:20px">Analytics start when this listing goes live</h2><p>' + esc(l.b.name) + ' is <b>' + ({ pending: 'waiting for our review', changes: 'waiting for your changes', draft: 'still a draft', rejected: 'not published' }[l.status] || 'not live yet') + '</b>. Once our team approves it, views, calls and directions show here.</p>' +
+      '<div class="chips"><a class="btn btn-primary" href="#listings" data-panel="listings">View listing status</a></div></div></div>';
+  }
 
-  // Account settings
+  /* ---------- Overview ---------- */
+  function completeness(l) {
+    var items = [['Name, category and address', true], ['Phone and WhatsApp', true], ['Opening hours', true], ['Pin on the map', l.score >= 70], ['At least 3 photos', l.score >= 85], ['Description of 100+ characters', l.score >= 85], ['Holiday hours', false], ['Website or social link', false]];
+    return items;
+  }
+  function timelineHtml(l) {
+    var steps = [['Submitted', 'You added the listing', true], ['Under review', 'Our team checks the details', l.status !== 'draft'], ['Verified', 'Name, address and phone confirmed', l.status === 'approved'], ['Live', 'Showing in search and on category pages', l.status === 'approved']];
+    var nowAt = l.status === 'approved' ? -1 : l.status === 'draft' ? 0 : 1;
+    return '<ol class="timeline">' + steps.map(function (s, i) {
+      var cls = s[2] && i !== nowAt ? 'done' : i === nowAt ? 'now' : '';
+      return '<li class="' + cls + '"><span class="pt-dot">' + (cls === 'done' ? icon('check', 14) : '') + '</span><span><b>' + s[0] + '</b><small>' + (i === nowAt && l.status === 'changes' ? esc(l.note) : s[1]) + '</small></span></li>';
+    }).join('') + '</ol>';
+  }
+  function renderOverview() {
+    var l = cur(), s = stats(), items = completeness(l), done = items.filter(function (x) { return x[1]; }).length, pct = Math.round(done / items.length * 100);
+    $('greet').textContent = 'Namaste, ' + name.split(' ')[0];
+    $('greet-sub').textContent = s ? 'Here’s how ' + l.b.name + ' did in the last ' + state.range + ' days.' : l.b.name + ' is not live yet.';
+    var newEnq = ENQ.filter(function (e) { return e.status === 'new'; });
+    var html = kpiTiles(s);
+    html += '<div class="pt-grid pt-grid-2">' + (s ? chartCard(s, false) : notLiveCard()) + (s ? actionsCard(s) : '<div class="pt-card"><div class="pt-card-head"><div><h3>Review progress</h3><p>' + esc(l.b.name) + '</p></div><span class="status ' + STATUS[l.status][0] + '">' + STATUS[l.status][1] + '</span></div>' + timelineHtml(l) + '</div>') + '</div>';
+    html += '<div class="pt-grid pt-grid-2">' +
+      '<div class="pt-card"><div class="pt-card-head"><div><h3>Latest enquiries</h3><p>' + newEnq.length + ' new</p></div><a class="link-arrow" href="#enquiries" data-panel="enquiries">Open inbox ' + icon('arrow', 16) + '</a></div>' +
+        ENQ.slice(0, 4).map(function (e, i) {
+          return '<a class="pt-note" href="#enquiries" data-panel="enquiries" data-open="' + i + '" style="color:var(--ink)"><span class="ic">' + icon(e.via === 'WhatsApp' ? 'whatsapp' : e.via === 'Call back' ? 'phone' : 'mail', 16) + '</span>' +
+            '<span style="flex:1;min-width:0"><b style="display:flex;gap:8px;align-items:center">' + esc(e.from) + (e.status === 'new' ? '<span class="badge badge-new" style="font-size:11px;padding:1px 8px">New</span>' : '') + '</b><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(e.msg) + '</small></span><small style="flex:none">' + esc(e.when) + '</small></a>';
+        }).join('') + '</div>' +
+      '<div class="pt-card"><div class="pt-card-head"><div><h3>Profile strength</h3><p>Complete profiles get more calls.</p></div><b style="font-size:22px;color:var(--teal)">' + pct + '%</b></div>' +
+        '<div class="meter" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Profile strength"><span style="width:' + pct + '%"></span></div>' +
+        '<ul class="checklist">' + items.map(function (x) { return '<li class="' + (x[1] ? 'done' : '') + '"><span class="tick">' + icon('check', 13) + '</span><span>' + x[0] + '</span>' + (x[1] ? '' : '<a href="add-business.html">Add</a>') + '</li>'; }).join('') + '</ul></div>' +
+    '</div>';
+    html += '<div class="pt-grid pt-grid-2e">' +
+      (s ? '<div class="pt-card"><div class="pt-card-head"><div><h3>Listing status</h3><p>' + esc(l.b.name) + '</p></div><span class="status ' + STATUS[l.status][0] + '">' + STATUS[l.status][1] + '</span></div>' + timelineHtml(l) +
+        '<a class="link-arrow" href="business.html?id=' + l.b.id + '">View public profile ' + icon('external', 16) + '</a></div>' : '') +
+      '<div class="pt-card"><div class="pt-card-head"><div><h3>Featured placement</h3><p>Show near the top of ' + esc((AP.cat(l.b.category) || {}).short || 'your category') + ' in ' + esc((AP.city(l.b.city) || {}).name || 'your city') + '.</p></div><span class="badge badge-sponsored">Sponsored</span></div>' +
+        '<p class="muted" style="font-size:14px">Featured listings appear above organic results, always labelled Sponsored, and only where they match the search.</p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn btn-primary btn-sm" href="#advertising" data-panel="advertising">See ad options</a><a class="btn btn-outline btn-sm" href="advertise.html">Pricing</a></div></div>' +
+    '</div>';
+    $('ov-body').innerHTML = html;
+    var host = $('ov-body').querySelector('[data-chart]'); if (host && s) lineChart(host, s.now);
+  }
+
+  /* ---------- Analytics ---------- */
+  function renderAnalytics() {
+    var l = cur(), s = stats();
+    $('an-sub').textContent = l.b.name + ' · last ' + state.range + ' days';
+    if (!s) { $('an-body').innerHTML = notLiveCard(); return; }
+    $('an-body').innerHTML = kpiTiles(s) + chartCard(s, true) + '<div class="pt-grid pt-grid-2e">' + searchesCard(s) + actionsCard(s) + '</div>';
+    lineChart($('an-body').querySelector('[data-chart]'), s.now);
+    $('tbl-toggle').addEventListener('click', function () { state.table = !state.table; renderAnalytics(); });
+  }
+
+  /* ---------- Listings ---------- */
+  function renderListings() {
+    var tabs = [['all', 'All'], ['approved', 'Live'], ['changes', 'Needs changes'], ['pending', 'Pending'], ['draft', 'Drafts']];
+    $('ls-tabs').innerHTML = tabs.map(function (t) {
+      var n = LISTINGS.filter(function (l) { return t[0] === 'all' || l.status === t[0]; }).length;
+      return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (state.lsTab === t[0]) + '">' + t[1] + '<span class="n">' + n + '</span></button>';
+    }).join('');
+    var rows = LISTINGS.map(function (l, i) { return { l: l, i: i }; }).filter(function (x) { return state.lsTab === 'all' || x.l.status === state.lsTab; });
+    $('ls-table').innerHTML = !rows.length ? '<div class="empty" style="margin:22px;padding:28px"><h2 style="font-size:18px">Nothing here</h2><p>No listings with this status.</p></div>' :
+      '<div class="table-wrap" style="border:0;border-radius:0"><table class="table pt-table"><thead><tr><th>Business</th><th>Status</th><th>Profile strength</th><th>Last updated</th><th>Actions</th></tr></thead><tbody>' +
+      rows.map(function (x) {
+        var l = x.l, b = l.b, city = AP.city(b.city), path = b.category ? AP.catPath(b, true) : 'No category yet';
+        return '<tr><td><div class="biz"><span class="thumb">' + (b.img ? '<img src="' + AP.img(b.img, 100, 100) + '" alt="">' : esc(b.name[0])) + '</span><span><b>' + esc(b.name) + '</b><small>' + esc(path) + (city ? ' · ' + esc((b.area ? b.area + ', ' : '') + city.name) : '') + '</small></span></div></td>' +
+          '<td><span class="status ' + STATUS[l.status][0] + '">' + STATUS[l.status][1] + '</span>' + (l.note ? '<div class="help" style="max-width:240px;margin-top:6px">' + esc(l.note) + '</div>' : '') + '</td>' +
+          '<td><span class="mini-meter"><span class="meter"><span style="width:' + l.score + '%"></span></span>' + l.score + '%</span></td>' +
+          '<td>' + (l.updated ? AP.fmtDate(l.updated) : '—') + '</td>' +
+          '<td><span style="display:flex;gap:14px;flex-wrap:wrap"><a class="link-arrow" href="add-business.html">' + (l.status === 'changes' ? 'Fix and resubmit' : 'Edit') + '</a>' +
+            (l.status === 'approved' ? '<a class="link-arrow" href="business.html?id=' + b.id + '">View</a><button type="button" class="linkbtn" data-stats="' + x.i + '">Stats</button>' : '') + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  $('ls-tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) { state.lsTab = b.getAttribute('data-tab'); renderListings(); } });
+  $('ls-table').addEventListener('click', function (e) { var b = e.target.closest('[data-stats]'); if (b) { state.idx = +b.getAttribute('data-stats'); $('biz-switch').value = state.idx; go('analytics'); } });
+
+  /* ---------- Enquiries (sample) ---------- */
+  var ENQ = [
+    { from: 'Sita Gurung', via: 'Enquiry form', when: '25 min ago', status: 'new', msg: 'Namaste! Do you take table bookings for 12 people this Saturday evening? We would like a Newari set for everyone.' },
+    { from: 'Aarav Joshi', via: 'WhatsApp', when: '2 h ago', status: 'new', msg: 'Is the thakali set available for lunch, and do you have vegetarian options?' },
+    { from: 'Priya Karki', via: 'Call back', when: 'Yesterday', status: 'new', msg: 'Please call me about catering for an office event of around 40 people next month.' },
+    { from: 'Bikash Thapa', via: 'Enquiry form', when: '2 days ago', status: 'replied', msg: 'What time do you open on public holidays?', reply: 'Namaste! We open at 11 AM on most public holidays. Please check our profile for holiday hours.' },
+    { from: 'Emma Clarke', via: 'Enquiry form', when: '4 days ago', status: 'replied', msg: 'Hi, is there parking near the restaurant? We are coming by car from Lalitpur.', reply: 'Hello! There is a paid parking area about two minutes’ walk away.' },
+    { from: 'Nabin Rai', via: 'WhatsApp', when: 'Last week', status: 'replied', msg: 'Do you deliver to Lazimpat?', reply: 'Not yet, but you can order for pickup by phone.' }
+  ];
+  function renderEnquiries() {
+    var q = $('pt-q').value.trim().toLowerCase();
+    var list = ENQ.map(function (e, i) { return { e: e, i: i }; }).filter(function (x) {
+      return (state.enqFilter === 'all' || x.e.status === state.enqFilter) && (!q || (x.e.from + ' ' + x.e.msg).toLowerCase().indexOf(q) > -1);
+    });
+    if (list.length && !list.some(function (x) { return x.i === state.enqOpen; })) state.enqOpen = list[0].i;
+    $('enq-list').innerHTML = list.length ? list.map(function (x) {
+      var e = x.e;
+      return '<button type="button" class="inbox-item' + (x.i === state.enqOpen ? ' is-active' : '') + '" data-enq="' + x.i + '" role="listitem"><span class="top"><b>' + (e.status === 'new' ? '<span class="new-dot" aria-label="New"></span>' : '') + esc(e.from) + '</b><small>' + esc(e.when) + '</small></span>' +
+        '<p>' + esc(e.via) + ' · ' + esc(e.msg) + '</p></button>';
+    }).join('') : '<div class="empty" style="margin:16px;padding:24px"><h2 style="font-size:17px">No enquiries</h2><p>Nothing matches.</p></div>';
+    var e = list.length ? ENQ[state.enqOpen] : null;
+    $('enq-view').innerHTML = !e ? '' :
+      '<div class="who"><span class="pt-avatar">' + esc(e.from.split(' ').map(function (w) { return w[0]; }).join('')) + '</span><div><b style="font-size:17px">' + esc(e.from) + '</b><div class="muted" style="font-size:13px">' + esc(e.via) + ' · ' + esc(e.when) + ' · about ' + esc(cur().b.name) + '</div></div>' +
+        '<span class="status ' + (e.status === 'new' ? 'status-pending' : 'status-approved') + '" style="margin-left:auto">' + (e.status === 'new' ? 'New' : 'Replied') + '</span></div>' +
+      '<div class="bubble">' + esc(e.msg) + '</div>' + (e.reply ? '<div class="bubble me">' + esc(e.reply) + '</div>' : '') +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-outline btn-sm" href="tel:98XXXXXXXX">' + icon('phone', 16) + 'Call [98XXXXXXXX]</a><a class="btn btn-outline btn-sm" href="#" data-demo="WhatsApp opens once phone numbers are real.">' + icon('whatsapp', 16) + 'WhatsApp</a></div>' +
+      '<form class="reply" id="reply-form"><label class="sr-only" for="reply-text">Reply</label><textarea class="textarea" id="reply-text" placeholder="Write a reply…" rows="2"></textarea><button class="btn btn-primary" type="submit">Send</button></form>';
+    var newN = ENQ.filter(function (x) { return x.status === 'new'; }).length;
+    $('nav-new').textContent = newN || ''; $('nav-new').hidden = !newN;
+    var rf = $('reply-form');
+    if (rf) rf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); var t = $('reply-text').value.trim(); if (!t) { $('reply-text').focus(); return; }
+      e.reply = t; e.status = 'replied'; renderEnquiries(); toast('Reply saved. Sending needs the backend, so the customer has not received it yet.');
+    });
+  }
+  $('enq-list').addEventListener('click', function (ev) { var b = ev.target.closest('[data-enq]'); if (b) { state.enqOpen = +b.getAttribute('data-enq'); renderEnquiries(); } });
+  $('enq-filter').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-f]'); if (!b) return; state.enqFilter = b.getAttribute('data-f');
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderEnquiries();
+  });
+  $('pt-search').addEventListener('submit', function (e) { e.preventDefault(); go('enquiries'); });
+  $('pt-q').addEventListener('input', function () { if (state.panel === 'enquiries') renderEnquiries(); });
+
+  /* ---------- Advertising ---------- */
+  function renderAdvertising() {
+    var l = LISTINGS[0], c = AP.cat(l.b.category), city = AP.city(l.b.city);
+    var camps = [
+      { name: 'Featured listing · ' + c.short + ', ' + city.name, dates: '1 Dec – 31 Dec 2026', status: 'Running', imp: 4820, clicks: 212 },
+      { name: 'Homepage sidebar banner', dates: '1 Nov – 30 Nov 2026', status: 'Ended', imp: 9150, clicks: 168 }
+    ];
+    $('camp-table').innerHTML = '<div class="table-wrap" style="border:0;border-radius:0"><table class="table pt-table"><thead><tr><th>Campaign</th><th>Dates</th><th>Status</th><th class="num">Impressions</th><th class="num">Clicks</th><th class="num">Click rate</th></tr></thead><tbody>' +
+      camps.map(function (k) { return '<tr><td><b>' + esc(k.name) + '</b><div class="help">' + esc(l.b.name) + '</div></td><td>' + k.dates + '</td><td><span class="status ' + (k.status === 'Running' ? 'status-approved' : 'status-draft') + '">' + k.status + '</span></td>' +
+        '<td class="num">' + fmt(k.imp) + '</td><td class="num">' + fmt(k.clicks) + '</td><td class="num">' + (k.clicks / k.imp * 100).toFixed(1) + '%</td></tr>'; }).join('') + '</tbody></table></div>';
+    $('slot-cards').innerHTML = AP.adSlots.map(function (x) {
+      return '<div class="slot-card"><span style="color:var(--teal)">' + icon(x.size === 'rectangle' ? 'image' : 'ad', 22) + '</span><b>' + esc(x.name) + '</b><small>' + esc(x.where) + '</small><small>' + (x.size === 'rectangle' ? '300 × 250' : '728 × 90') + ' · [NPR PRICE] / month</small>' +
+        '<a class="btn btn-outline btn-sm" href="advertise.html#enquire">Request quote</a></div>';
+    }).join('');
+  }
+
+  /* ---------- Saved ---------- */
+  function renderSaved() {
+    var ids = read('ap-saved'), saved = Array.isArray(ids) ? ids.map(AP.biz).filter(Boolean) : [];
+    $('saved-body').innerHTML = saved.length ? '<div class="grid grid-3">' + saved.map(function (b) { return AP.card(b); }).join('') + '</div>'
+      : '<div class="empty"><h2>No saved places yet</h2><p>Tap the heart on a business profile to save it here.</p><div class="chips"><a class="btn btn-primary" href="search.html">Search businesses</a></div></div>';
+  }
+
+  /* ---------- Settings ---------- */
+  var prefs = read('ap-prefs') || { email: true, sms: true, weekly: true, tips: false };
+  var PREFS = [['email', 'New enquiries by email', 'An email each time a customer sends an enquiry.'], ['sms', 'New enquiries by SMS', 'A text message to your phone.'], ['weekly', 'Weekly report', 'Views, calls and directions every Sunday.'], ['tips', 'Tips and offers', 'Occasional advice for getting more customers.']];
+  $('toggles').innerHTML = PREFS.map(function (p) {
+    return '<div class="toggle-row"><span><b>' + p[1] + '</b><small>' + p[2] + '</small></span><span class="switch"><input type="checkbox" data-pref="' + p[0] + '" aria-label="' + p[1] + '"' + (prefs[p[0]] ? ' checked' : '') + '><span></span></span></div>';
+  }).join('');
+  $('toggles').addEventListener('change', function (e) { var k = e.target.getAttribute('data-pref'); if (!k) return; prefs[k] = e.target.checked; write('ap-prefs', prefs); toast('Notification setting saved.'); });
+
   function setError(el, msg) {
-    var field = el.closest('.field');
-    var p = field.querySelector('.error-text');
-    if (!p) {
-      p = document.createElement('p');
-      p.className = 'error-text';
-      p.id = el.id + '-error';
-      field.appendChild(p);
-    }
-    p.textContent = msg;
-    el.classList.add('is-invalid');
-    el.setAttribute('aria-invalid', 'true');
-    el.setAttribute('aria-describedby', p.id);
+    var field = el.closest('.field'), p = field.querySelector('.error-text');
+    if (!p) { p = document.createElement('p'); p.className = 'error-text'; p.id = el.id + '-error'; field.appendChild(p); }
+    p.textContent = msg; el.classList.add('is-invalid'); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id);
   }
   function clearField(field) {
-    var p = field.querySelector('.error-text');
-    if (p) p.parentNode.removeChild(p);
-    field.querySelectorAll('[aria-invalid]').forEach(function (el) {
-      el.classList.remove('is-invalid');
-      el.removeAttribute('aria-invalid');
-      el.removeAttribute('aria-describedby');
+    var p = field.querySelector('.error-text'); if (p) p.remove();
+    field.querySelectorAll('[aria-invalid]').forEach(function (el) { el.classList.remove('is-invalid'); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+  }
+  var accForm = $('acc-form');
+  $('acc-name').value = user ? (user.name || '') : ''; $('acc-email').value = user ? (user.email || '') : '';
+  accForm.addEventListener('input', function (e) { var f = e.target.closest('.field'); if (f) clearField(f); });
+  accForm.addEventListener('submit', function (e) {
+    e.preventDefault(); accForm.querySelectorAll('.field').forEach(clearField);
+    var first = null; function bad(el, msg) { setError(el, msg); if (!first) first = el; }
+    var n = $('acc-name').value.trim(), em = $('acc-email').value.trim(), ph = $('acc-phone').value.trim(), cp = $('acc-current').value, nw = $('acc-new').value, cf = $('acc-confirm').value;
+    if (!n) bad($('acc-name'), 'Enter your name.');
+    if (!em) bad($('acc-email'), 'Enter your email address.'); else if (!EMAIL.test(em)) bad($('acc-email'), 'Enter a valid email, for example name@example.com.');
+    if (ph && ph.replace(/\D/g, '').length < 7) bad($('acc-phone'), 'Enter a phone number with at least 7 digits, or leave it blank.');
+    if (cp || nw || cf) { if (!cp) bad($('acc-current'), 'Enter your current password to change it.'); if (nw.length < 8) bad($('acc-new'), 'Use at least 8 characters.'); else if (nw !== cf) bad($('acc-confirm'), 'The new passwords do not match.'); }
+    if (first) { first.focus(); return; }
+    if (user) { user = { name: n, email: em }; write('ap-user', user); $('acc-msg').innerHTML = '<div class="alert alert-ok">Saved on this device. Phone and password changes need the backend, so they are not stored yet.</div>'; }
+    else $('acc-msg').innerHTML = '<div class="alert alert-info">Demo only. Sign in to save these details. Nothing has been changed.</div>';
+    $('acc-current').value = $('acc-new').value = $('acc-confirm').value = '';
+  });
+  function signOut() { try { localStorage.removeItem('ap-user'); } catch (e) {} location.href = 'index.html'; }
+  $('sign-out').addEventListener('click', signOut);
+
+  /* ---------- Top bar menus ---------- */
+  $('notes').innerHTML = '<div class="hd"><b>Notifications</b></div>' + [
+    ['inbox', 'New enquiry from Sita Gurung', '25 min ago', 'enquiries'],
+    ['edit', 'Changes requested on Boudha Rooftop Café', '3 days ago', 'listings'],
+    ['shield', 'Thamel Spice Kitchen was verified', '12 Sep 2026', 'overview']
+  ].map(function (n) { return '<a class="pt-note" href="#' + n[3] + '" data-panel="' + n[3] + '" style="color:var(--ink)"><span class="ic">' + icon(n[0], 16) + '</span><span><b style="font-weight:600">' + n[1] + '</b><small>' + n[2] + '</small></span></a>'; }).join('');
+  $('me-menu').innerHTML = '<div class="hd"><b>' + esc(name) + '</b><small>' + esc((user && user.email) || 'owner@example.com') + '</small></div>' +
+    '<a href="#settings" data-panel="settings">' + icon('cog', 18) + 'Settings</a><a href="index.html">' + icon('external', 18) + 'Go to askpasa.com</a><button class="item" type="button" id="me-out">' + icon('logout', 18) + 'Sign out</button>';
+  $('me-out').addEventListener('click', signOut);
+  function pop(btn, menu) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation(); var open = menu.hidden;
+      document.querySelectorAll('.pt-menu').forEach(function (m) { m.hidden = true; });
+      document.querySelectorAll('[aria-controls$="menu"], #bell').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      if (btn.id === 'bell') $('bell-dot').hidden = true;
     });
   }
+  pop($('bell'), $('notes')); pop($('me'), $('me-menu'));
+  document.addEventListener('click', function (e) { if (!e.target.closest('.pt-menu')) document.querySelectorAll('.pt-menu').forEach(function (m) { m.hidden = true; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { document.querySelectorAll('.pt-menu').forEach(function (m) { m.hidden = true; }); side(false); } });
 
-  var accForm = $('acc-form');
-  $('acc-name').value = user ? (user.name || '') : '';
-  $('acc-email').value = user ? (user.email || '') : '';
+  /* ---------- Mobile sidebar ---------- */
+  function side(open) { $('pt').classList.toggle('is-open', open); $('menu').setAttribute('aria-expanded', String(open)); }
+  $('menu').addEventListener('click', function () { side(true); });
+  $('side-close').addEventListener('click', function () { side(false); });
+  $('scrim').addEventListener('click', function () { side(false); });
 
-  var clearOnEdit = function (e) {
-    var f = e.target.closest && e.target.closest('.field');
-    if (f) clearField(f);
-  };
-  accForm.addEventListener('input', clearOnEdit);
-  accForm.addEventListener('change', clearOnEdit);
-
-  accForm.addEventListener('submit', function (e) {
+  /* ---------- Routing ---------- */
+  var TITLES = { overview: 'Overview', listings: 'My listings', enquiries: 'Enquiries', analytics: 'Analytics', advertising: 'Advertising', billing: 'Plan & billing', saved: 'Saved places', settings: 'Settings' };
+  var RENDER = { overview: renderOverview, listings: renderListings, enquiries: renderEnquiries, analytics: renderAnalytics, advertising: renderAdvertising, saved: renderSaved };
+  function go(name) {
+    if (!TITLES[name]) name = 'overview';
+    state.panel = name;
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== 'p-' + name; });
+    document.querySelectorAll('#nav a').forEach(function (a) { var on = a.getAttribute('data-panel') === name; a.classList.toggle('is-active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('page-title').textContent = TITLES[name]; document.title = TITLES[name] + ' | AskPasa business portal';
+    document.querySelectorAll('[data-filters]').forEach(function (f) { f.innerHTML = filtersHtml(); });
+    if (RENDER[name]) RENDER[name]();
+    if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+    side(false); window.scrollTo(0, 0);
+  }
+  function renderAll() { $('bill-name').textContent = LISTINGS[0].b.name; renderEnquiries(); go(state.panel); }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-range]'); if (r) { state.range = +r.getAttribute('data-range'); go(state.panel); return; }
+    var d = e.target.closest('[data-demo]'); if (d) { e.preventDefault(); toast(d.getAttribute('data-demo')); return; }
+    var a = e.target.closest('a[data-panel]'); if (!a) return;
     e.preventDefault();
-    accForm.querySelectorAll('.field').forEach(clearField);
-    var first = null;
-    function bad(el, msg) { setError(el, msg); if (!first) first = el; }
-
-    var n = $('acc-name').value.trim();
-    var em = $('acc-email').value.trim();
-    var ph = $('acc-phone').value.trim();
-    var cur = $('acc-current').value, nw = $('acc-new').value, cf = $('acc-confirm').value;
-
-    if (!n) bad($('acc-name'), 'Enter your name.');
-    if (!em) bad($('acc-email'), 'Enter your email address.');
-    else if (!EMAIL.test(em)) bad($('acc-email'), 'Enter a valid email, for example name@example.com.');
-    if (ph && ph.replace(/\D/g, '').length < 7) bad($('acc-phone'), 'Enter a phone number with at least 7 digits, or leave it blank.');
-    if (cur || nw || cf) {
-      if (!cur) bad($('acc-current'), 'Enter your current password to change it.');
-      if (nw.length < 8) bad($('acc-new'), 'Use at least 8 characters.');
-      else if (nw !== cf) bad($('acc-confirm'), 'The new passwords do not match.');
-    }
-    if (first) { first.focus(); return; }
-
-    var msg = $('acc-msg');
-    if (user) {
-      write('ap-user', { name: n, email: em });
-      user = { name: n, email: em };
-      msg.innerHTML = '<div class="alert alert-ok">Saved on this device. Phone and password changes need the backend, so they are not stored yet.</div>';
-    } else {
-      msg.innerHTML = '<div class="alert alert-info">Demo only. Sign in to save these details. Nothing has been changed.</div>';
-    }
-    $('acc-current').value = '';
-    $('acc-new').value = '';
-    $('acc-confirm').value = '';
+    if (a.hasAttribute('data-open')) state.enqOpen = +a.getAttribute('data-open');
+    document.querySelectorAll('.pt-menu').forEach(function (m) { m.hidden = true; });
+    go(a.getAttribute('data-panel'));
   });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (state.panel === 'overview' || state.panel === 'analytics') RENDER[state.panel](); }, 150); });
 
-  $('sign-out').addEventListener('click', function () {
-    try { localStorage.removeItem('ap-user'); } catch (e) {}
-    location.href = 'index.html';
-  });
+  state.panel = (location.hash || '#overview').slice(1);
+  renderAll();
 });
 </script>
 </body>

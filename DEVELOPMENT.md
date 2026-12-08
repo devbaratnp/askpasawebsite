@@ -47,6 +47,10 @@ AP.ready(function () {
 </html>
 ```
 
+## Business portal
+
+`dashboard.html` is an app-style portal with its own sidebar and top bar, so it does not use `<ap-header>` or `<ap-footer>`. Its styles are the `pt-` classes in the "Business portal" section of `site.css`. Sections switch by URL hash (`#overview`, `#listings`, `#enquiries`, `#analytics`, `#advertising`, `#billing`, `#saved`, `#settings`). All numbers, enquiries and campaigns are seeded sample data, labelled "Sample data" on the page, until the backend provides real ones.
+
 ## Shared components
 
 - `<ap-header active="search">`: logo, sticky search bar (with autocomplete and city picker), Sign in, Add Your Business, the nav row, and the mobile menu.
