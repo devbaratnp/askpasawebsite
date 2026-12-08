@@ -31,6 +31,13 @@
 
 <div class="container">
   <section class="section" style="padding-top:40px">
+    <div class="section-head">
+      <div><h2>Every category and sub-category</h2><p>Each category is split into sub-categories. The numbers show how many listings each has.</p></div>
+    </div>
+    <div class="cat-tree" id="cat-list"></div>
+  </section>
+
+  <section class="section">
     <div class="grid grid-3" id="cat-photos"></div>
   </section>
 
@@ -41,12 +48,6 @@
     <div class="az" id="az"></div>
   </section>
 
-  <section class="section">
-    <div class="section-head">
-      <div><h2>Every category</h2><p>The number shows how many listings each category has.</p></div>
-    </div>
-    <div class="grid grid-auto" id="cat-list"></div>
-  </section>
 </div>
 </main>
 <ap-footer></ap-footer>
@@ -71,9 +72,12 @@ AP.ready(function () {
   }).join('');
 
   $('cat-list').innerHTML = AP.categories.map(function (c) {
-    return '<a class="cat-tile hover-lift" href="category.html?slug=' + encodeURIComponent(c.slug) + '">' +
+    return '<div class="cat-node"><a href="' + AP.categoryUrl(c.slug) + '">' +
       '<span class="ic">' + AP.icon(c.icon, 24) + '</span>' +
-      '<span><b>' + AP.esc(c.name) + '</b><small>' + listings(AP.countBy('category', c.slug)) + '</small></span></a>';
+      '<span><b>' + AP.esc(c.name) + '</b><small>' + listings(AP.countBy('category', c.slug)) + ' · ' + c.subs.length + ' sub-categories</small></span></a>' +
+      '<ul>' + c.subs.map(function (s) {
+        return '<li><a href="' + AP.categoryUrl(c.slug, s.slug) + '">' + AP.esc(s.name) + '<span class="n">' + AP.countSub(c.slug, s.slug) + '</span></a></li>';
+      }).join('') + '</ul></div>';
   }).join('');
 });
 </script>

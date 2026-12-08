@@ -82,6 +82,20 @@
     </div>
   </section>
 
+  <section class="section" id="ad-spaces">
+    <div class="section-head">
+      <div><h2>Banner ad spaces</h2><p>Display ads on the homepage, search, category, city and business pages. Every banner is labelled “Advertisement”.</p></div>
+    </div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Ad space</th><th>Where it shows</th><th>Size</th><th>Price</th></tr></thead>
+      <tbody id="ad-slots"></tbody>
+    </table></div>
+    <div class="grid grid-2" style="margin-top:24px;align-items:start">
+      <div><p class="eyebrow" style="margin-bottom:10px">Banner preview</p><div id="ad-demo-wide"></div></div>
+      <div style="max-width:300px"><p class="eyebrow" style="margin-bottom:10px">Sidebar preview</p><div id="ad-demo-rect"></div></div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="section-head">
       <div><h2>Our advertising rules</h2><p>These rules apply to every paid placement.</p></div>
@@ -139,6 +153,8 @@
               <option>Featured listing</option>
               <option>Category sponsorship</option>
               <option>Homepage banner</option>
+            <option>Category or city banner</option>
+            <option>Search results banner</option>
               <option>Sponsored article</option>
               <option>Other</option>
             </select>
@@ -170,6 +186,12 @@
 <script src="assets/js/components.js"></script>
 <script>
 AP.ready(function () {
+  document.getElementById('ad-slots').innerHTML = AP.adSlots.map(function (x) {
+    return '<tr><td><b>' + AP.esc(x.name) + '</b></td><td>' + AP.esc(x.where) + '</td><td>' + (x.size === 'rectangle' ? '300 × 250' : '728 × 90 (320 × 100 on phones)') + '</td><td>[NPR PRICE] / month</td></tr>';
+  }).join('');
+  document.getElementById('ad-demo-wide').innerHTML = AP.ad('home-top', 'leaderboard');
+  document.getElementById('ad-demo-rect').innerHTML = AP.ad('category-side', 'rectangle');
+
   var form = document.getElementById('enquire-form');
   if (!form) return;
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

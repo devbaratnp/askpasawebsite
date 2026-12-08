@@ -54,6 +54,11 @@
                   <select class="select" id="biz-category" data-categories="Choose a category" required></select>
                 </div>
                 <div class="field">
+                  <label for="biz-sub">Sub-category *</label>
+                  <select class="select" id="biz-sub" required disabled><option value="">Choose a main category first</option></select>
+                  <p class="help">For example Healthcare › Dental, or Restaurants › Momo &amp; fast food.</p>
+                </div>
+                <div class="field">
                   <label for="biz-extra-cat">More categories <span class="opt">(optional, up to 3)</span></label>
                   <select class="select" id="biz-extra-cat" data-categories="Add another category" data-nodraft></select>
                   <div class="chips" id="extra-chips" style="margin-top:4px"></div>
@@ -219,6 +224,16 @@
 <script src="assets/js/components.js"></script>
 <script>
 AP.ready(function () {
+  // Sub-category options follow the main category.
+  function fillSubs() {
+    var sel = document.getElementById('biz-sub'), c = AP.cat(document.getElementById('biz-category').value), cur = sel.value;
+    sel.disabled = !c;
+    sel.innerHTML = c ? '<option value="">Choose a sub-category</option>' + c.subs.map(function (x) {
+      return '<option value="' + x.slug + '"' + (x.slug === cur ? ' selected' : '') + '>' + AP.esc(x.name) + '</option>';
+    }).join('') : '<option value="">Choose a main category first</option>';
+  }
+  document.getElementById('biz-category').addEventListener('change', fillSubs);
+
   var $ = function (id) { return document.getElementById(id); };
   var form = $('biz-form');
   var DRAFT_KEY = 'ap-draft';
@@ -285,6 +300,7 @@ AP.ready(function () {
     if (n === 1) {
       if (!$('biz-name').value.trim()) bad($('biz-name'), 'Enter the business name.');
       if (!$('biz-category').value) bad($('biz-category'), 'Choose a main category.');
+      else if (!$('biz-sub').value) bad($('biz-sub'), 'Choose a sub-category.');
       if (!$('biz-desc').value.trim()) bad($('biz-desc'), 'Describe what the business does.');
       if (!checkedValue('role')) bad($('role-group'), 'Choose the role that describes you.');
     } else if (n === 2) {
@@ -341,6 +357,7 @@ AP.ready(function () {
       { n: 1, title: 'Business details', rows: [
         ['Business name', val('biz-name')],
         ['Main category', cat ? cat.name : ''],
+        ['Sub-category', (AP.sub(val('biz-category'), val('biz-sub')) || {}).name || ''],
         ['More categories', extras.map(function (s) { return AP.cat(s).name; }).join(', ')],
         ['Description', val('biz-desc')],
         ['Your role', ROLE_NAMES[checkedValue('role')] || '']
@@ -444,6 +461,7 @@ AP.ready(function () {
     var fields = d.fields || {}, checks = d.checks || {}, radios = d.radios || {}, list = [];
     Object.keys(fields).forEach(function (id) {
       var el = $(id);
+      if (id === 'biz-sub') fillSubs();
       if (el && el.tagName !== 'DIV') el.value = fields[id];
     });
     Object.keys(checks).forEach(function (id) {

@@ -10,15 +10,17 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser, o
 - `index.html`: homepage, search hero with autocomplete, categories, featured, cities, recent listings, A–Z, guides
 - `search.html`: search with filters (category, area, verified, open now), sorting, paging and shareable URLs
 - `business.html?id=…`: business profile with gallery, hours, map, verification details, similar places
-- `categories.html`, `category.html?slug=…`: all categories and one category
+- `categories.html`, `category.html?slug=…[&sub=…]`: all categories with their sub-categories, and one category or sub-category (two levels: Category › Sub-category)
 - `cities.html`, `city.html?slug=…`: all cities and one city
 - `guides.html`, `guide.html?slug=…`: local guides
+
+- `emergency.html`: national emergency and helpline numbers, plus hospitals and clinics by city
 
 **For businesses**
 - `add-business.html`: 5-step listing form with draft saving
 - `claim.html?id=…`: claim an existing listing
 - `dashboard.html`: owner dashboard (listings, statuses, saved places, settings)
-- `advertise.html`: listing plans and advertising enquiry
+- `advertise.html`: listing plans, banner ad spaces and advertising enquiry
 - `admin.html`: moderator review queue (prototype)
 
 **Accounts and info**
@@ -31,6 +33,10 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser, o
 All search runs in the browser (`AP.search` in `assets/js/app.js`). It matches every word of the query against business names, services, categories, areas, cities and descriptions, and ranks name matches highest. The query and filters live in the URL, so any search can be shared. At most one sponsored listing is shown, pinned on top and labelled "Sponsored", and only when it matches the search.
 
 With a real backend, replace `assets/js/data.js` with an API call and move the search to the server (for example MySQL full-text search or Meilisearch).
+
+## Ad spaces
+
+Banner ad spaces (`AP.ad(slot, size)` in `app.js`) sit on the homepage, search results, category, city and business pages. The list of spaces is `AP.adSlots`. Until an ad is booked in `AP.ads` (`{ slot, img, href, alt }`), each space shows a placeholder that links to the advertise page. Every banner is labelled "Advertisement".
 
 ## Code layout
 
@@ -57,6 +63,7 @@ With a real backend, replace `assets/js/data.js` with an API call and move the s
 
 ## Before launch
 
+- Check every emergency number in `AP.emergency` (`data.js`) with the authority that runs it, and collect city-level numbers.
 - Every business in `data.js` is fictional sample content. Phone numbers, addresses, prices and contact details are `[placeholders]`.
 - Photos are Unsplash stock images loaded from images.unsplash.com. Replace them with real photos of businesses and places.
 - Forms, sign-in, the dashboard and the admin queue are front-end only. They need the backend (accounts, listings, review workflow).

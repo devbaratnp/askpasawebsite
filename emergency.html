@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency numbers in Nepal | AskPasa</title>
+<meta name="description" content="Police, fire, ambulance and helpline numbers for Nepal, with hospitals and clinics in each city. Tap a number to call.">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<ap-header active="emergency"></ap-header>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Emergency numbers</span></nav>
+    <h1>Emergency numbers</h1>
+    <p class="lead">Police, fire, ambulance and helplines for all of Nepal. On a phone, tap a number to call it.</p>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section" style="padding-top:40px">
+    <div class="section-head">
+      <div><h2>National numbers</h2><p>These work from any phone in Nepal, free of charge.</p></div>
+    </div>
+    <div class="sos-grid" id="national"></div>
+    <div class="alert alert-warn" style="margin-top:20px">Before launch: check each number with the authority that runs it. [PLACEHOLDER: date last checked]</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2>Hospitals and clinics by city</h2><p>Health listings on AskPasa in the city you choose.</p></div>
+      <label style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--teal)">City
+        <select class="select" id="city" data-cities="All of Nepal" style="width:auto;min-height:42px"></select>
+      </label>
+    </div>
+    <div class="layout">
+      <div class="main card" id="health"></div>
+      <div class="aside">
+        <div class="card-soft">
+          <h3 style="font-size:20px;font-weight:800">City emergency contacts</h3>
+          <p class="muted" style="margin-top:6px;font-size:15px">Local police stations, ambulance services and blood banks for each city.</p>
+          <p style="margin-top:12px;font-size:15px">[PLACEHOLDER: city-level numbers to be collected and verified]</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:20px;font-weight:800">Run an ambulance or hospital?</h3>
+          <p class="muted" style="margin-top:6px;font-size:15px">Add your service so people can find it when it matters.</p>
+          <a class="btn btn-primary btn-block" style="margin-top:16px" href="add-business.html">Add your service</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<ap-footer></ap-footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/components.js"></script>
+<script>
+AP.ready(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $('national').innerHTML = AP.emergency.map(AP.sosCard).join('');
+
+  var HEALTH = ['hospitals', 'clinics', 'children', 'pharmacies'];
+  function renderHealth() {
+    var city = $('city').value, c = AP.city(city);
+    var list = AP.businesses.filter(function (b) {
+      return b.category === 'healthcare' && HEALTH.indexOf(b.sub) > -1 && (!city || b.city === city);
+    });
+    $('health').innerHTML = '<h3 style="font-size:20px;font-weight:800">' + (c ? 'In ' + AP.esc(c.name) : 'Across Nepal') + '</h3>' +
+      (list.length ? list.map(AP.miniRow).join('')
+        : '<p class="muted" style="margin-top:10px">No hospitals or clinics listed here yet.</p>') +
+      '<a class="link-arrow" style="margin-top:14px" href="' + AP.searchUrl({ category: 'healthcare', city: city }) + '">All healthcare' + (c ? ' in ' + AP.esc(c.name) : '') + ' ' + AP.icon('arrow', 18) + '</a>';
+  }
+  $('city').addEventListener('change', renderHealth);
+  renderHealth();
+});
+</script>
+</body>
+</html>

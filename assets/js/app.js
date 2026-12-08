@@ -15,9 +15,23 @@
   };
   AP.param = function (name) { return new URLSearchParams(location.search).get(name) || ''; };
   AP.cat = function (slug) { return (AP.categories || []).filter(function (c) { return c.slug === slug; })[0]; };
+  /* Sub-category of a category: AP.sub('healthcare', 'dental') -> { slug, name } */
+  AP.sub = function (catSlug, subSlug) {
+    var c = AP.cat(catSlug); if (!c || !subSlug) return undefined;
+    return c.subs.filter(function (s) { return s.slug === subSlug; })[0];
+  };
+  /* "Healthcare › Dental" for a business. */
+  AP.catPath = function (b, short) {
+    var c = AP.cat(b.category), s = AP.sub(b.category, b.sub);
+    return (c ? (short ? c.short : c.name) : '') + (s ? ' › ' + s.name : '');
+  };
+  AP.categoryUrl = function (catSlug, subSlug) {
+    return 'category.html?slug=' + encodeURIComponent(catSlug) + (subSlug ? '&sub=' + encodeURIComponent(subSlug) : '');
+  };
   AP.city = function (slug) { return (AP.cities || []).filter(function (c) { return c.slug === slug; })[0]; };
   AP.biz = function (id) { return (AP.businesses || []).filter(function (b) { return b.id === id; })[0]; };
   AP.countBy = function (key, val) { return AP.businesses.filter(function (b) { return b[key] === val; }).length; };
+  AP.countSub = function (catSlug, subSlug) { return AP.businesses.filter(function (b) { return b.category === catSlug && b.sub === subSlug; }).length; };
   AP.fmtDate = function (iso) {
     var d = new Date(iso + 'T00:00:00');
     return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -93,6 +107,10 @@
     laptop: '<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/>',
     scissors: '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/>',
     bank: '<path d="M3 9 12 4l9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+    flame: '<path d="M12 21c-4 0-7-2.7-7-6.5 0-3.5 3-5.5 4-9 1.5 1.5 2 3 2 4.5C12.5 8.5 14 6.5 14 4c3 2.5 5 6 5 10.5 0 3.8-3 6.5-7 6.5z"/>',
+    siren: '<path d="M6 18v-6a6 6 0 0 1 12 0v6"/><path d="M4 18h16v3H4zM12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/>',
+    ad: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l2-6 2 6M7.7 13h2.6M14 9v6h1.5a3 3 0 0 0 0-6z"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
     sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'
   };
   AP.icon = function (name, size, cls) {
@@ -117,7 +135,7 @@
       (opts.sponsored && b.sponsored ? '<span class="badge badge-sponsored">Sponsored</span>' : '') + '</div>' +
       '<div class="body"><div class="badges">' + AP.trustBadge(b) + '</div>' +
       '<div class="name">' + AP.esc(b.name) + '</div>' +
-      '<div class="meta">' + AP.esc(c ? c.short : '') + ' · ' + AP.esc(b.tags[0]) + '</div>' +
+      '<div class="meta">' + AP.esc(AP.catPath(b, true) || b.tags[0]) + '</div>' +
       '<div class="loc">' + AP.icon('pin') + AP.esc(b.area + ', ' + (city ? city.name : '')) + '</div></div></a>';
   };
   AP.row = function (b, opts) {
@@ -127,7 +145,7 @@
       '<a class="media" href="business.html?id=' + b.id + '" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + AP.img(b.img, 480, 360) + '" alt=""></a>' +
       '<div class="body"><div class="badges">' + (sp ? '<span class="badge badge-sponsored">Sponsored</span>' : '') + AP.trustBadge(b) + AP.openBadge(b) + '</div>' +
       '<h2 class="name"><a href="business.html?id=' + b.id + '">' + AP.esc(b.name) + '</a></h2>' +
-      '<div class="muted" style="font-size:14px">' + AP.esc(c ? c.name : '') + '</div>' +
+      '<div class="muted" style="font-size:14px">' + AP.esc(AP.catPath(b)) + '</div>' +
       '<p class="desc">' + AP.esc(b.desc) + '</p>' +
       '<div class="facts"><span>' + AP.icon('pin') + AP.esc(b.area + ', ' + (city ? city.name : '')) + '</span></div>' +
       '<div class="tags">' + b.tags.slice(0, 4).map(function (t) { return '<a class="tag" href="' + AP.searchUrl({ q: t, city: b.city }) + '">' + AP.esc(t) + '</a>'; }).join('') + '</div></div>' +
@@ -145,6 +163,48 @@
       '<span class="cap"><b>' + AP.esc(title) + '</b><small>' + AP.esc(sub) + '</small></span></a>';
   };
 
+  /* ---------- Ad spaces ----------
+     AP.ad(slot, size): an ad space. size: 'leaderboard' (wide banner, 728×90 on desktop, 320×100 on phones)
+     or 'rectangle' (300×250, for sidebars). Until an ad is booked for the slot in AP.ads, it shows a
+     placeholder that links to advertise.html. Every ad is labelled "Advertisement". */
+  AP.ad = function (slot, size) {
+    size = size === 'rectangle' ? 'rectangle' : 'leaderboard';
+    var booked = (AP.ads || []).filter(function (a) { return a.slot === slot; })[0];
+    var dims = size === 'rectangle' ? '300 × 250' : '728 × 90';
+    var inner = booked
+      ? '<a class="ad-booked" href="' + AP.esc(booked.href) + '" rel="sponsored noopener" target="_blank"><img src="' + AP.esc(booked.img) + '" alt="' + AP.esc(booked.alt) + '"></a>'
+      : '<a class="ad-empty" href="advertise.html#ad-spaces">' + AP.icon('megaphone', size === 'rectangle' ? 30 : 24) +
+          '<span><b>Your ad here</b><small>' + dims + ' · ' + AP.esc(AP.adSlotName(slot)) + '</small></span>' +
+          '<span class="btn btn-accent btn-sm">Advertise</span></a>';
+    return '<aside class="ad ad-' + size + '" data-slot="' + AP.esc(slot) + '" aria-label="Advertisement"><span class="ad-label">Advertisement</span>' + inner + '</aside>';
+  };
+  AP.adSlots = [
+    { slot: 'home-top', name: 'Homepage top banner', size: 'leaderboard', where: 'Homepage, below the search' },
+    { slot: 'home-mid', name: 'Homepage middle banner', size: 'leaderboard', where: 'Homepage, between sections' },
+    { slot: 'home-side', name: 'Homepage sidebar', size: 'rectangle', where: 'Homepage, next to recent listings' },
+    { slot: 'search-inline', name: 'Search results banner', size: 'leaderboard', where: 'Inside search results, after the 4th result' },
+    { slot: 'search-side', name: 'Search sidebar', size: 'rectangle', where: 'Search page, under the filters' },
+    { slot: 'category-top', name: 'Category banner', size: 'leaderboard', where: 'Top of a category or sub-category page' },
+    { slot: 'category-side', name: 'Category sidebar', size: 'rectangle', where: 'Category page sidebar' },
+    { slot: 'city-top', name: 'City banner', size: 'leaderboard', where: 'Top of a city page' },
+    { slot: 'business-side', name: 'Business page sidebar', size: 'rectangle', where: 'Business profile sidebar' }
+  ];
+  AP.adSlotName = function (slot) { var s = AP.adSlots.filter(function (x) { return x.slot === slot; })[0]; return s ? s.name : 'Ad space'; };
+
+  /* ---------- Emergency numbers ---------- */
+  AP.sosCard = function (e) {
+    return '<a class="sos-card" href="tel:' + e.number + '" aria-label="Call ' + AP.esc(e.name) + ', ' + e.number + '">' +
+      '<span class="ic">' + AP.icon(e.icon, 22) + '</span><span class="t"><b>' + AP.esc(e.name) + '</b><small>' + AP.esc(e.note) + '</small></span>' +
+      '<span class="num">' + e.number + '</span></a>';
+  };
+  /* Red strip with the main numbers, for the top of pages. */
+  AP.sosStrip = function () {
+    return '<div class="sos-strip"><div class="sos-head">' + AP.icon('siren', 22) + '<b>Emergency numbers</b></div>' +
+      '<div class="sos-nums">' + (AP.emergency || []).slice(0, 5).map(function (e) {
+        return '<a href="tel:' + e.number + '" aria-label="Call ' + AP.esc(e.name) + ', ' + e.number + '"><span>' + AP.esc(e.name) + '</span><b>' + e.number + '</b></a>';
+      }).join('') + '</div><a class="sos-more" href="emergency.html">All numbers ' + AP.icon('arrow', 16) + '</a></div>';
+  };
+
   /* ---------- Search engine ---------- */
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
   AP.norm = norm;
@@ -152,9 +212,9 @@
   // Returns a relevance score; 0 means no match. Every word of the query must match somewhere.
   function score(b, words) {
     if (!words.length) return 1;
-    var c = AP.cat(b.category) || {}, city = AP.city(b.city) || {};
+    var c = AP.cat(b.category) || {}, city = AP.city(b.city) || {}, sub = AP.sub(b.category, b.sub) || {};
     var fields = [
-      [norm(b.name), 10], [norm(b.tags.join(' ')), 7], [norm(c.name + ' ' + c.short), 6],
+      [norm(b.name), 10], [norm(b.tags.join(' ')), 7], [norm(sub.name), 7], [norm(c.name + ' ' + c.short), 6],
       [norm(b.area), 4], [norm(city.name), 3], [norm(b.desc), 2]
     ];
     var total = 0;
@@ -174,7 +234,7 @@
     return total;
   }
 
-  /* opts: { q, category, city, areas[], letter, verified, open, sort: relevance|recent|az } */
+  /* opts: { q, category, sub, city, areas[], letter, verified, open, sort: relevance|recent|az } */
   AP.search = function (opts) {
     opts = opts || {};
     var words = norm(opts.q).split(' ').filter(function (w) { return w && ['in', 'near', 'the', 'and', 'of', 'me'].indexOf(w) < 0; });
@@ -182,6 +242,7 @@
       var b = x.b;
       if (!x.s) return false;
       if (opts.category && b.category !== opts.category) return false;
+      if (opts.sub && b.sub !== opts.sub) return false;
       if (opts.city && b.city !== opts.city) return false;
       if (opts.areas && opts.areas.length && opts.areas.indexOf(b.area) < 0) return false;
       if (opts.letter && b.name[0].toUpperCase() !== opts.letter.toUpperCase()) return false;
@@ -213,12 +274,15 @@
   function suggestions(q) {
     var nq = norm(q); if (!nq) return null;
     var cats = AP.categories.filter(function (c) { return norm(c.name).indexOf(nq) > -1; }).slice(0, 3);
+    var subs = [];
+    AP.categories.forEach(function (c) { c.subs.forEach(function (s) { if (norm(s.name).indexOf(nq) > -1) subs.push({ cat: c, sub: s }); }); });
+    subs = subs.slice(0, 3);
     var tagSet = {};
     AP.businesses.forEach(function (b) { b.tags.forEach(function (t) { if (norm(t).indexOf(nq) === 0 || norm(t).indexOf(' ' + nq) > -1) tagSet[t] = (tagSet[t] || 0) + 1; }); });
     var tags = Object.keys(tagSet).sort(function (a, z) { return tagSet[z] - tagSet[a]; }).slice(0, 4);
     var biz = AP.businesses.filter(function (b) { return norm(b.name).indexOf(nq) > -1; }).slice(0, 4);
     var places = AP.cities.filter(function (c) { return norm(c.name).indexOf(nq) === 0; }).slice(0, 2);
-    return { cats: cats, tags: tags, biz: biz, places: places };
+    return { cats: cats, subs: subs, tags: tags, biz: biz, places: places };
   }
   function bindSuggest(input) {
     var box = document.createElement('div');
@@ -231,9 +295,10 @@
 
     function render() {
       var q = input.value.trim(), s = suggestions(q), city = citySel ? citySel.value : '';
-      if (!s || (!s.cats.length && !s.tags.length && !s.biz.length && !s.places.length)) { box.hidden = true; return; }
+      if (!s || (!s.cats.length && !s.subs.length && !s.tags.length && !s.biz.length && !s.places.length)) { box.hidden = true; return; }
       var h = '';
       if (s.cats.length) h += '<div class="grp">Categories</div>' + s.cats.map(function (c) { return '<a href="' + AP.searchUrl({ category: c.slug, city: city }) + '"><span class="s-ic">' + AP.icon(c.icon) + '</span><span>' + highlight(c.name, q) + '</span></a>'; }).join('');
+      if (s.subs.length) h += (s.cats.length ? '' : '<div class="grp">Categories</div>') + s.subs.map(function (x) { return '<a href="' + AP.searchUrl({ category: x.cat.slug, sub: x.sub.slug, city: city }) + '"><span class="s-ic">' + AP.icon(x.cat.icon) + '</span><span>' + highlight(x.sub.name, q) + '<small>in ' + AP.esc(x.cat.name) + '</small></span></a>'; }).join('');
       if (s.tags.length) h += '<div class="grp">Services</div>' + s.tags.map(function (t) { return '<a href="' + AP.searchUrl({ q: t, city: city }) + '"><span class="s-ic">' + AP.icon('search') + '</span><span>' + highlight(t, q) + '</span></a>'; }).join('');
       if (s.places.length) h += '<div class="grp">Places</div>' + s.places.map(function (c) { return '<a href="city.html?slug=' + c.slug + '"><span class="s-ic">' + AP.icon('pin') + '</span><span>' + highlight(c.name, q) + '<small>' + AP.esc(c.province) + '</small></span></a>'; }).join('');
       if (s.biz.length) h += '<div class="grp">Businesses</div>' + s.biz.map(function (b) { var ci = AP.city(b.city); return '<a href="business.html?id=' + b.id + '"><span class="s-ic"><img src="' + AP.img(b.img, 80, 80) + '" alt=""></span><span>' + highlight(b.name, q) + '<small>' + AP.esc(b.area + ', ' + (ci ? ci.name : '')) + '</small></span></a>'; }).join('');

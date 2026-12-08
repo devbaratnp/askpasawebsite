@@ -51,8 +51,14 @@
 </section>
 
 <div class="container">
+  <!-- Emergency numbers -->
+  <div id="sos" style="margin-top:32px"></div>
+
   <!-- Stats -->
   <div class="stats" id="stats"></div>
+
+  <!-- Ad: top banner -->
+  <div id="ad-top" style="margin-top:40px"></div>
 
   <!-- Featured -->
   <section class="section">
@@ -83,6 +89,7 @@
         <div id="recent"></div>
       </div>
       <div class="aside">
+        <div id="ad-side"></div>
         <div class="card-soft">
           <h3 style="font-size:20px;font-weight:800">Browse A–Z</h3>
           <p class="muted" style="margin-top:6px;font-size:15px">Jump to businesses by first letter.</p>
@@ -99,6 +106,9 @@
       </div>
     </div>
   </section>
+
+  <!-- Ad: middle banner -->
+  <div id="ad-mid" style="margin-top:56px"></div>
 
   <!-- Popular categories with photos -->
   <section class="section">
@@ -149,7 +159,7 @@ AP.ready(function () {
   var $ = function (id) { return document.getElementById(id); };
 
   $('hero-cats').innerHTML = AP.categories.map(function (c) {
-    return '<a href="search.html?category=' + c.slug + '"><span class="ic">' + AP.icon(c.icon, 24) + '</span>' + AP.esc(c.short) + '</a>';
+    return '<a href="' + AP.categoryUrl(c.slug) + '"><span class="ic">' + AP.icon(c.icon, 24) + '</span>' + AP.esc(c.short) + '</a>';
   }).join('') + '<a href="categories.html"><span class="ic">' + AP.icon('grid', 24) + '</span>All</a>';
 
   var verified = AP.businesses.filter(function (b) { return b.verified; }).length;
@@ -173,8 +183,13 @@ AP.ready(function () {
   }).join('');
 
   $('popular-cats').innerHTML = ['restaurants', 'healthcare', 'hotels', 'education', 'travel', 'home-services'].map(function (s) {
-    var c = AP.cat(s); return AP.photoTile('search.html?category=' + s, c.img, c.name, c.blurb, AP.countBy('category', s));
+    var c = AP.cat(s); return AP.photoTile(AP.categoryUrl(s), c.img, c.name, c.subs.slice(0, 4).map(function (x) { return x.name; }).join(' · '), AP.countBy('category', s));
   }).join('');
+
+  $('sos').innerHTML = AP.sosStrip();
+  $('ad-top').innerHTML = AP.ad('home-top', 'leaderboard');
+  $('ad-mid').innerHTML = AP.ad('home-mid', 'leaderboard');
+  $('ad-side').innerHTML = AP.ad('home-side', 'rectangle');
 
   $('guides').innerHTML = AP.guides.slice(0, 3).map(function (g) {
     return '<a class="biz-card hover-lift" href="guide.html?slug=' + g.slug + '"><div class="media"><img loading="lazy" src="' + AP.img(g.img, 640, 400) + '" alt=""></div>' +

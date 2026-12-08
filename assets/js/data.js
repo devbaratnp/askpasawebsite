@@ -5,19 +5,34 @@
   var AP = (window.AP = window.AP || {});
 
   AP.categories = [
-    { slug: 'restaurants', name: 'Restaurants & Cafés', short: 'Restaurants', icon: 'utensils', img: 'photo-1694923450868-b432a8ee52aa', blurb: 'Nepali, Newari and Thakali kitchens, cafés, sweet shops and momo stalls.' },
-    { slug: 'shopping', name: 'Shopping & Retail', short: 'Shopping', icon: 'bag', img: 'photo-1765784607115-022fa2ab6648', blurb: 'Groceries, clothing, handicrafts and everyday shops.' },
-    { slug: 'healthcare', name: 'Healthcare', short: 'Healthcare', icon: 'health', img: 'photo-1758691462878-6edc3d3da1be', blurb: 'Clinics, dentists, physiotherapy, eye care and pharmacies.' },
-    { slug: 'education', name: 'Education', short: 'Education', icon: 'cap', img: 'photo-1509062522246-3755977927d7', blurb: 'Tuition centres, language institutes, computer training and preschools.' },
-    { slug: 'automotive', name: 'Automotive', short: 'Automotive', icon: 'car', img: 'photo-1615906655593-ad0386982a0f', blurb: 'Garages, tyre shops, servicing and vehicle rentals.' },
-    { slug: 'real-estate', name: 'Real Estate', short: 'Real Estate', icon: 'home', img: 'photo-1784853879843-f3c5aacf2569', blurb: 'Apartments, houses and land for rent or sale.' },
-    { slug: 'hotels', name: 'Hotels & Stays', short: 'Hotels', icon: 'bed', img: 'photo-1611892440504-42a792e24d32', blurb: 'Hotels, hostels, guest houses and homestays.' },
-    { slug: 'travel', name: 'Travel & Tours', short: 'Travel', icon: 'compass', img: 'photo-1610997686651-98492fd08108', blurb: 'Tour operators, ticketing, trekking and adventure sports.' },
-    { slug: 'home-services', name: 'Home Services', short: 'Home Services', icon: 'wrench', img: 'photo-1621905251189-08b45d6a269e', blurb: 'Electricians, plumbers, hardware and repairs.' },
-    { slug: 'professional', name: 'Professional Services', short: 'Professional', icon: 'briefcase', img: 'photo-1497366811353-6870744d04b2', blurb: 'Accountants, lawyers, printing and consultancies.' },
-    { slug: 'it', name: 'IT & Technology', short: 'IT & Tech', icon: 'laptop', img: 'photo-1515378791036-0648a3ef77b2', blurb: 'Phone and laptop repair, software and web companies.' },
-    { slug: 'beauty', name: 'Beauty & Wellness', short: 'Beauty', icon: 'scissors', img: 'photo-1634449571010-02389ed0f9b0', blurb: 'Beauty parlours, barbers, spas and massage.' },
-    { slug: 'finance', name: 'Banking & Finance', short: 'Finance', icon: 'bank', img: 'photo-1556761175-4b46a572b786', blurb: 'Cooperatives, remittance and financial services.' }
+    { slug: 'restaurants', name: 'Restaurants & Cafés', short: 'Restaurants', icon: 'utensils', img: 'photo-1694923450868-b432a8ee52aa', blurb: 'Nepali, Newari and Thakali kitchens, cafés, sweet shops and momo stalls.', subs: [['nepali-newari', 'Nepali & Newari'], ['thakali', 'Thakali kitchens'], ['momo-fast-food', 'Momo & fast food'], ['cafes', 'Cafés & bakeries'], ['sweets', 'Sweets & snacks']] },
+    { slug: 'shopping', name: 'Shopping & Retail', short: 'Shopping', icon: 'bag', img: 'photo-1765784607115-022fa2ab6648', blurb: 'Groceries, clothing, handicrafts and everyday shops.', subs: [['grocery', 'Grocery & supermarkets'], ['clothing', 'Clothing & fabric'], ['handicrafts', 'Handicrafts & gifts'], ['electronics', 'Electronics & mobiles']] },
+    { slug: 'healthcare', name: 'Healthcare', short: 'Healthcare', icon: 'health', img: 'photo-1758691462878-6edc3d3da1be', blurb: 'Clinics, dentists, physiotherapy, eye care and pharmacies.', subs: [['hospitals', 'Hospitals'], ['clinics', 'Clinics & doctors'], ['children', 'Child health'], ['dental', 'Dental'], ['eye-care', 'Eye care'], ['physiotherapy', 'Physiotherapy'], ['pharmacies', 'Pharmacies']] },
+    { slug: 'education', name: 'Education', short: 'Education', icon: 'cap', img: 'photo-1509062522246-3755977927d7', blurb: 'Tuition centres, language institutes, computer training and preschools.', subs: [['tuition', 'Tuition & coaching'], ['language', 'Language institutes'], ['computer', 'Computer training'], ['preschools', 'Preschools & schools'], ['colleges', 'Colleges']] },
+    { slug: 'automotive', name: 'Automotive', short: 'Automotive', icon: 'car', img: 'photo-1615906655593-ad0386982a0f', blurb: 'Garages, tyre shops, servicing and vehicle rentals.', subs: [['garages', 'Garages & servicing'], ['tyres', 'Tyres & alignment'], ['rentals', 'Vehicle rental'], ['showrooms', 'Showrooms']] },
+    { slug: 'real-estate', name: 'Real Estate', short: 'Real Estate', icon: 'home', img: 'photo-1784853879843-f3c5aacf2569', blurb: 'Apartments, houses and land for rent or sale.', subs: [['apartments', 'Apartments & flats'], ['houses', 'Houses'], ['land', 'Land & plots'], ['agents', 'Agents & brokers']] },
+    { slug: 'hotels', name: 'Hotels & Stays', short: 'Hotels', icon: 'bed', img: 'photo-1611892440504-42a792e24d32', blurb: 'Hotels, hostels, guest houses and homestays.', subs: [['hotels', 'Hotels'], ['hostels', 'Hostels'], ['guest-houses', 'Guest houses & lodges'], ['homestays', 'Homestays']] },
+    { slug: 'travel', name: 'Travel & Tours', short: 'Travel', icon: 'compass', img: 'photo-1610997686651-98492fd08108', blurb: 'Tour operators, ticketing, trekking and adventure sports.', subs: [['tour-operators', 'Tour operators'], ['ticketing', 'Ticketing'], ['trekking', 'Trekking'], ['adventure', 'Adventure sports'], ['safari', 'Jungle safari']] },
+    { slug: 'home-services', name: 'Home Services', short: 'Home Services', icon: 'wrench', img: 'photo-1621905251189-08b45d6a269e', blurb: 'Electricians, plumbers, hardware and repairs.', subs: [['electricians', 'Electricians'], ['plumbers', 'Plumbers'], ['hardware', 'Hardware & paints'], ['appliance-repair', 'Appliance repair'], ['cleaning', 'Cleaning']] },
+    { slug: 'professional', name: 'Professional Services', short: 'Professional', icon: 'briefcase', img: 'photo-1497366811353-6870744d04b2', blurb: 'Accountants, lawyers, printing and consultancies.', subs: [['accountants', 'Accountants & tax'], ['lawyers', 'Lawyers'], ['printing', 'Printing & design'], ['consultancies', 'Consultancies']] },
+    { slug: 'it', name: 'IT & Technology', short: 'IT & Tech', icon: 'laptop', img: 'photo-1515378791036-0648a3ef77b2', blurb: 'Phone and laptop repair, software and web companies.', subs: [['mobile-repair', 'Mobile repair'], ['computer-repair', 'Laptop & computer repair'], ['software', 'Software & web'], ['internet', 'Internet providers']] },
+    { slug: 'beauty', name: 'Beauty & Wellness', short: 'Beauty', icon: 'scissors', img: 'photo-1634449571010-02389ed0f9b0', blurb: 'Beauty parlours, barbers, spas and massage.', subs: [['parlours', 'Beauty parlours'], ['barbers', 'Barbers'], ['spas', 'Spa & massage'], ['fitness', 'Gyms & fitness']] },
+    { slug: 'finance', name: 'Banking & Finance', short: 'Finance', icon: 'bank', img: 'photo-1556761175-4b46a572b786', blurb: 'Cooperatives, remittance and financial services.', subs: [['banks', 'Banks'], ['cooperatives', 'Cooperatives'], ['remittance', 'Remittance'], ['insurance', 'Insurance']] }
+  ];
+
+  // Sub-categories: [slug, name] pairs become { slug, name } objects.
+  AP.categories.forEach(function (c) { c.subs = (c.subs || []).map(function (x) { return { slug: x[0], name: x[1] }; }); });
+
+  /* Emergency and helpline numbers for all of Nepal.
+     Check every number with the authority before launch. */
+  AP.emergency = [
+    { name: 'Police', number: '100', icon: 'shield', note: 'Nepal Police emergency' },
+    { name: 'Fire brigade', number: '101', icon: 'flame', note: 'Fire and rescue' },
+    { name: 'Ambulance', number: '102', icon: 'health', note: 'Ambulance service' },
+    { name: 'Traffic police', number: '103', icon: 'car', note: 'Road accidents and traffic' },
+    { name: 'Tourist police', number: '1144', icon: 'compass', note: 'Help for visitors' },
+    { name: 'Child helpline', number: '1098', icon: 'user', note: 'Children at risk' },
+    { name: 'Women’s helpline', number: '1145', icon: 'phone', note: 'National Women Commission' }
   ];
 
   AP.cities = [
@@ -81,10 +96,60 @@
     ['bharatpur-fresh-mart', 'Bharatpur Fresh Mart', 'shopping', 'grocery, supermarket, vegetables', 'bharatpur', 'Chaubiskothi', 'Groceries, fresh vegetables and household goods.', 1, 0, 'photo-1765784607115-022fa2ab6648', '07:00-21:00', '2026-11-14']
   ];
 
+  // Sub-category of each business (second level under its category).
+  var SUB = {
+    'thamel-spice-kitchen': 'nepali-newari',
+    'ason-bhoj-ghar': 'nepali-newari',
+    'boudha-rooftop-cafe': 'cafes',
+    'himal-thakali-bhanchha': 'thakali',
+    'lakeside-momo-house': 'momo-fast-food',
+    'patan-courtyard-kitchen': 'cafes',
+    'birgunj-sweets-snacks': 'sweets',
+    'patan-family-dental': 'dental',
+    'summit-physiotherapy': 'physiotherapy',
+    'koshi-care-clinic': 'clinics',
+    'pokhara-eye-centre': 'eye-care',
+    'butwal-child-clinic': 'children',
+    'bagmati-learning-centre': 'tuition',
+    'lalitpur-language-institute': 'language',
+    'chitwan-computer-academy': 'computer',
+    'little-stars-montessori': 'preschools',
+    'lakeside-bike-rentals': 'rentals',
+    'ring-road-auto-works': 'garages',
+    'terai-tyre-centre': 'tyres',
+    'valley-homes-realty': 'agents',
+    'pokhara-land-property': 'land',
+    'eastern-heights-apartments': 'apartments',
+    'lumbini-guest-inn': 'guest-houses',
+    'phewa-view-hotel': 'hotels',
+    'thamel-heritage-hostel': 'hostels',
+    'bhaktapur-courtyard-stay': 'homestays',
+    'annapurna-paragliding': 'adventure',
+    'valley-tours-travels': 'ticketing',
+    'chitwan-jungle-tours': 'safari',
+    'gauri-hardware-paints': 'hardware',
+    'quick-fix-electricians': 'electricians',
+    'valley-plumbing-services': 'plumbers',
+    'shrestha-associates': 'accountants',
+    'nepal-legal-desk': 'lawyers',
+    'pokhara-print-design': 'printing',
+    'koshi-mobile-repair': 'mobile-repair',
+    'newroad-laptop-care': 'computer-repair',
+    'himalayan-web-solutions': 'software',
+    'glow-beauty-parlour': 'parlours',
+    'lakeside-spa': 'spas',
+    'urban-cuts-barbershop': 'barbers',
+    'sajha-savings-cooperative': 'cooperatives',
+    'easy-remit-centre': 'remittance',
+    'newa-craft-house': 'handicrafts',
+    'asan-textiles': 'clothing',
+    'bharatpur-fresh-mart': 'grocery'
+  };
+
   AP.businesses = rows.map(function (r, i) {
     var h = r[10].split('-');
     return {
-      id: r[0], name: r[1], category: r[2],
+      id: r[0], name: r[1], category: r[2], sub: SUB[r[0]] || '',
       tags: r[3].split(',').map(function (t) { return t.trim(); }),
       city: r[4], area: r[5], desc: r[6],
       verified: !!r[7], sponsored: !!r[8], img: r[9],

@@ -35,9 +35,12 @@ AP.ready(function () {
     return;
   }
 
-  document.title = c.name + ' in Nepal | AskPasa';
+  var sub = AP.sub(c.slug, AP.param('sub'));
+  var label = sub ? sub.name : c.name;
+  document.title = label + (sub ? ' · ' + c.name : '') + ' in Nepal | AskPasa';
 
-  var list = AP.businesses.filter(function (b) { return b.category === c.slug; });
+  var all = AP.businesses.filter(function (b) { return b.category === c.slug; });
+  var list = sub ? all.filter(function (b) { return b.sub === sub.slug; }) : all;
   var sponsored = list.filter(function (b) { return b.sponsored; });
   var others = list.filter(function (b) { return !b.sponsored; })
     .sort(function (a, z) { return (z.verified - a.verified) || (a.order - z.order); });
@@ -46,7 +49,7 @@ AP.ready(function () {
   var cityChips = AP.cities.map(function (city) {
     var n = list.filter(function (b) { return b.city === city.slug; }).length;
     if (!n) return '';
-    return '<a class="chip" href="' + AP.esc(AP.searchUrl({ category: c.slug, city: city.slug })) + '">' +
+    return '<a class="chip" href="' + AP.esc(AP.searchUrl({ category: c.slug, sub: sub ? sub.slug : '', city: city.slug })) + '">' +
       AP.esc(city.name) + ' (' + n + ')</a>';
   }).join('');
 
@@ -63,12 +66,27 @@ AP.ready(function () {
     '<div class="container">' +
     '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>' +
     '<a href="categories.html">Categories</a><span aria-hidden="true">/</span>' +
-    '<span aria-current="page">' + AP.esc(c.name) + '</span></nav>' +
-    '<h1>' + AP.esc(c.name) + '</h1>' +
-    '<p class="lead">' + AP.esc(c.blurb) + '</p>' +
+    (sub ? '<a href="' + AP.categoryUrl(c.slug) + '">' + AP.esc(c.name) + '</a><span aria-hidden="true">/</span>' +
+      '<span aria-current="page">' + AP.esc(sub.name) + '</span>' : '<span aria-current="page">' + AP.esc(c.name) + '</span>') + '</nav>' +
+    '<h1>' + AP.esc(label) + '</h1>' +
+    '<p class="lead">' + (sub ? AP.esc(sub.name) + ' in ' + AP.esc(c.name) + ', across Nepal.' : AP.esc(c.blurb)) + '</p>' +
     '</div></section>';
 
   html += '<div class="container">';
+
+  // Level 2: sub-categories of this category.
+  html += '<section class="section" style="padding-top:40px">' +
+    '<div class="eyebrow">' + AP.icon('layers', 16) + ' Sub-categories in ' + AP.esc(c.short) + '</div>' +
+    '<div class="sub-tiles" style="margin-top:12px">' +
+      '<a class="sub-tile' + (sub ? '' : ' is-active') + '" href="' + AP.categoryUrl(c.slug) + '"' + (sub ? '' : ' aria-current="page"') + '>All ' + AP.esc(c.short) + '<span class="n">' + all.length + '</span></a>' +
+      c.subs.map(function (s) {
+        var on = sub && sub.slug === s.slug;
+        return '<a class="sub-tile' + (on ? ' is-active' : '') + '" href="' + AP.categoryUrl(c.slug, s.slug) + '"' + (on ? ' aria-current="page"' : '') + '>' + AP.esc(s.name) +
+          '<span class="n">' + AP.countSub(c.slug, s.slug) + '</span></a>';
+      }).join('') +
+    '</div></section>';
+
+  html += '<div style="margin-top:32px">' + AP.ad('category-top', 'leaderboard') + '</div>';
 
   if (cityChips) {
     html += '<section class="section" style="padding-top:40px">' +
@@ -78,12 +96,12 @@ AP.ready(function () {
 
   var rows = ordered.map(function (b) { return AP.row(b, { sponsored: true }); }).join('');
   html += '<section class="section" style="padding-top:40px"><div class="layout"><div class="main">' +
-    '<h2 style="font-size:26px">Verified in this category</h2>' +
+    '<h2 style="font-size:26px">' + list.length + ' listing' + (list.length === 1 ? '' : 's') + ' in ' + AP.esc(label) + '</h2>' +
     '<p class="muted" style="margin-top:6px;font-size:15px">Paid placements are labelled Sponsored. Verified listings come before owner-submitted ones.</p>' +
     '<div class="results">' + (rows || '<div class="empty"><h2>No listings yet</h2><p>Be the first to add a business in this category.</p>' +
       '<div class="chips"><a class="chip" href="add-business.html">Add your business</a></div></div>') + '</div>' +
     '</div>' +
-    '<aside class="aside">' +
+    '<aside class="aside">' + AP.ad('category-side', 'rectangle') +
       '<div class="card"><h3 style="font-size:20px;font-weight:800">Popular services</h3>' +
       '<div class="chips" style="margin-top:14px">' + (tagChips || '<p class="muted">No services listed yet.</p>') + '</div></div>' +
       '<div class="card-soft"><h3 style="font-size:20px;font-weight:800">Own a business in this category?</h3>' +

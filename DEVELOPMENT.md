@@ -5,13 +5,13 @@ Plain HTML, one shared stylesheet and two shared scripts. No build step, no fram
 ## Files
 
 - `assets/css/site.css`: every style. Do not add `<style>` blocks to pages; use the classes below. Small one-off inline `style=""` for spacing is fine.
-- `assets/js/data.js`: sample data on `window.AP`: `AP.categories`, `AP.cities`, `AP.businesses`, `AP.guides`.
+- `assets/js/data.js`: sample data on `window.AP`: `AP.categories` (each with `subs`: its sub-categories), `AP.cities`, `AP.businesses` (each with `category` and `sub`), `AP.guides`, `AP.emergency`.
 - `assets/js/app.js`: autocomplete, search engine and HTML helpers.
 - `assets/js/components.js`: the shared `<ap-header>` and `<ap-footer>` components. Edit the nav and footer links at the top of this file; every page updates.
 
 ## Page template
 
-Every page uses exactly this shell. Set `active` on `<ap-header>` to highlight a nav link: `home`, `search`, `categories`, `cities`, `guides`, `advertise`, or leave it out.
+Every page uses exactly this shell. Set `active` on `<ap-header>` to highlight a nav link: `home`, `search`, `categories`, `cities`, `guides`, `advertise`, `emergency`, or leave it out.
 
 ```html
 <!doctype html>
@@ -64,7 +64,12 @@ Both are custom elements defined in `assets/js/components.js`. The header search
 | `AP.param(name)` | URL query parameter |
 | `AP.cat(slug)`, `AP.city(slug)`, `AP.biz(id)` | lookup by slug/id |
 | `AP.countBy('category' or 'city', slug)` | number of businesses |
-| `AP.search({ q, category, city, areas, letter, verified, open, sort })` | `{ sponsored, results, total }` |
+| `AP.sub(catSlug, subSlug)`, `AP.countSub(catSlug, subSlug)` | sub-category `{ slug, name }`, and its number of businesses |
+| `AP.catPath(b, short)` | "Healthcare › Dental" for a business |
+| `AP.categoryUrl(catSlug, subSlug)` | link to category.html, with the sub-category if given |
+| `AP.ad(slot, size)` | ad space HTML; size `leaderboard` or `rectangle`; slots are listed in `AP.adSlots` |
+| `AP.sosStrip()`, `AP.sosCard(e)` | emergency numbers strip, and one number as a card |
+| `AP.search({ q, category, sub, city, areas, letter, verified, open, sort })` | `{ sponsored, results, total }` |
 | `AP.card(b, {sponsored})` | business card HTML (for grids) |
 | `AP.row(b, {sponsored})` | wide business row HTML (for result lists) |
 | `AP.miniRow(b)` | compact row with thumbnail (for lists in cards) |
@@ -91,13 +96,15 @@ Any `<select data-cities="All of Nepal">` is filled with cities, any `<select da
 - Pricing: `plan`, `plan is-featured`, `price`.
 - Text: `prose` for articles and legal pages; `eyebrow`; `muted`; `link-arrow`.
 - Tiles: `cat-tile` (icon + name + count), `photo-tile` (via `AP.photoTile`), `az` (A–Z letters).
+- Sub-categories: `cat-tree` > `cat-node` (category with its sub-category list); `sub-tiles` > `sub-tile` (`is-active`).
+- Ads and emergency: `ad`, `ad-leaderboard`, `ad-rectangle` (from `AP.ad`); `sos-strip`, `sos-grid` > `sos-card`.
 - Empty states: `empty` > h2 + p + `chips`.
 
 ## Rules
 
 - Brand: Deep Teal `#0F4C5C`, Lime `#84CC16`, Plus Jakarta Sans. Never use lime for body text on white.
 - Copy is plain, short and specific. No invented statistics, testimonials or prices. Missing facts are `[PLACEHOLDER]` in square brackets.
-- Verified vs owner-submitted is always visible. Paid placements always say "Sponsored".
+- Verified vs owner-submitted is always visible. Paid placements always say "Sponsored"; banner ads always say "Advertisement".
 - Real elements: `<button>`, `<a href>`, `<label>` with every input. Icon-only buttons get `aria-label`.
 - Pages must work at 390px wide: grids collapse via the CSS, nothing overflows sideways.
 - Forms have no backend yet. On submit: `preventDefault()`, validate required fields (add `is-invalid` and an `error-text` under the field), then show a success `alert` and explain what happens next. Use `localStorage` (wrapped in try/catch) only for drafts and demo sign-in state.

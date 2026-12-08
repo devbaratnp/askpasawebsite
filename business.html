@@ -49,12 +49,14 @@ AP.ready(function () {
   }).join('');
 
   var similar = AP.businesses.filter(function (x) { return x.category === b.category && x.id !== b.id; })
-    .sort(function (x, y) { return (y.city === b.city) - (x.city === b.city); }).slice(0, 3);
+    .sort(function (x, y) { return ((y.sub === b.sub) - (x.sub === b.sub)) || ((y.city === b.city) - (x.city === b.city)); }).slice(0, 3);
+  var sub = AP.sub(b.category, b.sub);
   var mapQ = encodeURIComponent(b.name + ', ' + place + ', Nepal');
 
   root.innerHTML =
   '<div class="container" style="padding-top:24px">' +
-    '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="city.html?slug=' + city.slug + '">' + AP.esc(city.name) + '</a><span aria-hidden="true">/</span><a href="search.html?category=' + c.slug + '&city=' + city.slug + '">' + AP.esc(c.name) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + AP.esc(b.name) + '</span></nav>' +
+    '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="city.html?slug=' + city.slug + '">' + AP.esc(city.name) + '</a><span aria-hidden="true">/</span><a href="' + AP.categoryUrl(c.slug) + '">' + AP.esc(c.name) + '</a><span aria-hidden="true">/</span>' +
+      (sub ? '<a href="' + AP.categoryUrl(c.slug, sub.slug) + '">' + AP.esc(sub.name) + '</a><span aria-hidden="true">/</span>' : '') + '<span aria-current="page">' + AP.esc(b.name) + '</span></nav>' +
     '<div class="gallery">' + photos.map(function (ph, i) {
       if (i === 4) return '<a class="more" href="#photos">' + AP.icon('image') + '&nbsp; See all photos</a>';
       return '<div' + (i === 2 || i === 3 ? ' class="hide-sm"' : '') + '><img src="' + AP.img(ph, i === 0 ? 1100 : 500, i === 0 ? 720 : 360) + '" alt="' + (i === 0 ? AP.esc(b.name) : '') + '"' + (i ? ' loading="lazy"' : '') + '></div>';
@@ -62,7 +64,8 @@ AP.ready(function () {
     '<div class="profile-head"><div class="avatar">' + AP.esc(b.name[0]) + '</div><div style="flex:1 1 400px;min-width:0">' +
       '<div class="badges">' + (b.verified ? '<span class="badge badge-verified">' + AP.icon('check', 13) + 'Verified business</span>' : '<span class="badge badge-owner">Owner-submitted · not yet verified</span>') + AP.openBadge(b) + '</div>' +
       '<h1>' + AP.esc(b.name) + '</h1>' +
-      '<div class="sub"><a href="search.html?category=' + c.slug + '" style="font-weight:700">' + AP.esc(c.name) + '</a><span aria-hidden="true">·</span><span>' + AP.esc(b.tags.slice(0, 2).join(', ')) + '</span><span aria-hidden="true">·</span><span>' + AP.esc(place) + '</span></div></div></div>' +
+      '<div class="sub"><a href="' + AP.categoryUrl(c.slug) + '" style="font-weight:700">' + AP.esc(c.name) + '</a>' +
+        (sub ? '<span aria-hidden="true">›</span><a href="' + AP.categoryUrl(c.slug, sub.slug) + '" style="font-weight:700">' + AP.esc(sub.name) + '</a>' : '') + '<span aria-hidden="true">·</span><span>' + AP.esc(b.tags.slice(0, 2).join(', ')) + '</span><span aria-hidden="true">·</span><span>' + AP.esc(place) + '</span></div></div></div>' +
     '<div class="profile-actions">' +
       '<a class="btn btn-primary" href="tel:' + b.phone + '">' + AP.icon('phone', 18) + 'Call</a>' +
       '<a class="btn btn-accent" href="https://wa.me/977' + b.whatsapp + '" target="_blank" rel="noopener">' + AP.icon('whatsapp', 18) + 'WhatsApp</a>' +
@@ -98,6 +101,7 @@ AP.ready(function () {
         '<p class="help" style="margin-top:14px">Listed ' + AP.fmtDate(b.added) + '. <a href="verification.html" style="font-weight:700">How verification works</a></p></section>' +
       '<section class="card" style="padding:24px"><h2 style="font-size:18px">Is this your business?</h2><p class="muted" style="margin-top:8px;font-size:15px">Claim it to update details, add photos and see how people find you.</p><a class="btn btn-primary btn-block" style="margin-top:16px" href="claim.html?id=' + b.id + '">Claim This Business</a></section>' +
       '<a class="link-arrow" style="justify-content:center;color:#475569;font-size:14px" href="report.html?id=' + b.id + '">' + AP.icon('flag', 16) + 'Report incorrect information</a>' +
+      AP.ad('business-side', 'rectangle') +
     '</aside>' +
   '</div></div>';
 
