@@ -152,7 +152,7 @@
     var c = AP.cat(b.category), city = AP.city(b.city), sp = opts.sponsored && b.sponsored;
     return '<article class="biz-row' + (sp ? ' is-sponsored' : '') + '">' +
       '<a class="media" href="business.html?id=' + b.id + '" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + AP.img(b.img, 480, 360) + '" alt=""></a>' +
-      '<div class="body"><div class="badges">' + (sp ? '<span class="badge badge-sponsored">Sponsored</span>' : '') + AP.trustBadge(b) + AP.openBadge(b) + '</div>' +
+      '<div class="body"><div class="badges">' + (sp ? '<span class="badge badge-sponsored">Sponsored</span>' : '') + AP.trustBadge(b) + AP.sosBadge(b) + AP.openBadge(b) + '</div>' +
       '<h2 class="name"><a href="business.html?id=' + b.id + '">' + AP.esc(b.name) + '</a></h2>' +
       '<div class="muted" style="font-size:14px">' + AP.esc(AP.catPath(b)) + '</div>' +
       '<p class="desc">' + AP.esc(b.desc) + '</p>' +
@@ -200,18 +200,45 @@
   ];
   AP.adSlotName = function (slot) { var s = AP.adSlots.filter(function (x) { return x.slot === slot; })[0]; return s ? s.name : 'Ad space'; };
 
-  /* ---------- Emergency numbers ---------- */
+  /* ---------- Emergency services ----------
+     Businesses with an emergency service (b.emergency says what it is), grouped by type. */
+  AP.sosTypes = [
+    { key: 'hospital', name: 'Hospitals', icon: 'health', match: function (b) { return b.sub === 'hospitals'; } },
+    { key: 'ambulance', name: 'Ambulances', icon: 'siren', match: function (b) { return b.sub === 'ambulance'; } },
+    { key: 'pharmacy', name: '24-hour pharmacies', icon: 'plus', match: function (b) { return b.sub === 'pharmacies'; } },
+    { key: 'towing', name: 'Towing & roadside help', icon: 'car', match: function (b) { return b.sub === 'towing'; } },
+    { key: 'repairs', name: 'Emergency repairs', icon: 'wrench', match: function (b) { return b.category === 'home-services'; } }
+  ];
+  AP.sosType = function (b) { return AP.sosTypes.filter(function (t) { return t.match(b); })[0] || AP.sosTypes[AP.sosTypes.length - 1]; };
+  AP.emergencyBiz = function (city) {
+    var order = AP.sosTypes.map(function (t) { return t.key; });
+    return AP.businesses.filter(function (b) { return b.emergency && (!city || b.city === city); }).sort(function (a, z) {
+      return (order.indexOf(AP.sosType(a).key) - order.indexOf(AP.sosType(z).key)) || (z.verified - a.verified) || (a.order - z.order);
+    });
+  };
+  AP.sosBadge = function (b) { return b.emergency ? '<span class="badge badge-sos">' + AP.icon('siren', 13) + AP.esc(b.emergency) + '</span>' : ''; };
+  /* One emergency business as a card with a call button. */
+  AP.sosBizCard = function (b) {
+    var city = AP.city(b.city), t = AP.sosType(b);
+    return '<div class="sos-card"><span class="ic">' + AP.icon(t.icon, 22) + '</span>' +
+      '<span class="t"><a href="business.html?id=' + b.id + '"><b>' + AP.esc(b.name) + '</b></a><small>' + AP.esc(b.emergency) + ' · ' + AP.esc(b.area + ', ' + (city ? city.name : '')) + '</small>' +
+      '<span class="badges" style="margin-top:6px">' + AP.trustBadge(b) + '</span></span>' +
+      '<a class="btn btn-sos btn-sm" href="tel:' + b.phone + '" aria-label="Call ' + AP.esc(b.name) + '">' + AP.icon('phone', 16) + 'Call</a></div>';
+  };
   AP.sosCard = function (e) {
     return '<a class="sos-card" href="tel:' + e.number + '" aria-label="Call ' + AP.esc(e.name) + ', ' + e.number + '">' +
       '<span class="ic">' + AP.icon(e.icon, 22) + '</span><span class="t"><b>' + AP.esc(e.name) + '</b><small>' + AP.esc(e.note) + '</small></span>' +
       '<span class="num">' + e.number + '</span></a>';
   };
-  /* Red strip with the main numbers, for the top of pages. */
-  AP.sosStrip = function () {
-    return '<div class="sos-strip"><div class="sos-head">' + AP.icon('siren', 22) + '<b>Emergency numbers</b></div>' +
-      '<div class="sos-nums">' + (AP.emergency || []).slice(0, 5).map(function (e) {
-        return '<a href="tel:' + e.number + '" aria-label="Call ' + AP.esc(e.name) + ', ' + e.number + '"><span>' + AP.esc(e.name) + '</span><b>' + e.number + '</b></a>';
-      }).join('') + '</div><a class="sos-more" href="emergency.html">All numbers ' + AP.icon('arrow', 16) + '</a></div>';
+  /* Red strip of emergency-service businesses (in one city, if given), for the top of pages. */
+  AP.sosStrip = function (citySlug) {
+    var city = AP.city(citySlug), list = AP.emergencyBiz(citySlug).slice(0, 5);
+    var more = 'emergency.html' + (citySlug ? '?city=' + encodeURIComponent(citySlug) : '');
+    return '<div class="sos-strip"><div class="sos-head">' + AP.icon('siren', 22) + '<b>Emergency services' + (city ? ' in ' + AP.esc(city.name) : '') + '</b></div>' +
+      '<div class="sos-nums">' + (list.length ? list.map(function (b) {
+        return '<a href="tel:' + b.phone + '" aria-label="Call ' + AP.esc(b.name) + '"><span class="s-t"><span>' + AP.esc(b.name) + '</span><small>' + AP.esc(AP.sosType(b).name + ' · ' + b.area) + '</small></span><b>' + AP.icon('phone', 16) + 'Call</b></a>';
+      }).join('') : '<span class="muted" style="font-size:14px;align-self:center">No emergency services listed here yet.</span>') +
+      '</div><a class="sos-more" href="' + more + '">All emergency services ' + AP.icon('arrow', 16) + '</a></div>';
   };
 
   /* ---------- Search engine ---------- */
@@ -252,6 +279,7 @@
       if (!x.s) return false;
       if (opts.category && b.category !== opts.category) return false;
       if (opts.sub && b.sub !== opts.sub) return false;
+      if (opts.emergency && !b.emergency) return false;
       if (opts.city && b.city !== opts.city) return false;
       if (opts.areas && opts.areas.length && opts.areas.indexOf(b.area) < 0) return false;
       if (opts.letter && b.name[0].toUpperCase() !== opts.letter.toUpperCase()) return false;

@@ -5,7 +5,7 @@ Plain HTML, one shared stylesheet and two shared scripts. No build step, no fram
 ## Files
 
 - `assets/css/site.css`: every style. Do not add `<style>` blocks to pages; use the classes below. Small one-off inline `style=""` for spacing is fine.
-- `assets/js/data.js`: sample data on `window.AP`: `AP.categories` (each with `subs`: its sub-categories), `AP.cities`, `AP.businesses` (each with `category` and `sub`), `AP.guides`, `AP.emergency`.
+- `assets/js/data.js`: sample data on `window.AP`: `AP.categories` (each with `subs`: its sub-categories), `AP.cities`, `AP.businesses` (each with `category` and `sub`), `AP.guides`, `AP.emergency` (national helplines). A business with an emergency service has `emergency` set to what it offers, for example "Ambulance, 24 hours".
 - `assets/js/app.js`: autocomplete, search engine and HTML helpers.
 - `assets/js/components.js`: the shared `<ap-header>` and `<ap-footer>` components. Edit the nav and footer links at the top of this file; every page updates.
 
@@ -72,7 +72,9 @@ Both are custom elements defined in `assets/js/components.js`. The header search
 | `AP.catPath(b, short)` | "Healthcare › Dental" for a business |
 | `AP.categoryUrl(catSlug, subSlug)` | link to category.html, with the sub-category if given |
 | `AP.ad(slot, size)` | ad space HTML; size `leaderboard` or `rectangle`; slots are listed in `AP.adSlots` |
-| `AP.sosStrip()`, `AP.sosCard(e)` | emergency numbers strip, and one number as a card |
+| `AP.emergencyBiz(citySlug)` | businesses with an emergency service (`b.emergency` says what), grouped by `AP.sosTypes` |
+| `AP.sosStrip(citySlug)`, `AP.sosBizCard(b)`, `AP.sosBadge(b)` | red emergency-services strip, one service as a card with Call, and its badge |
+| `AP.sosCard(e)` | one national helpline number (`AP.emergency`) as a card |
 | `AP.search({ q, category, sub, city, areas, letter, verified, open, sort })` | `{ sponsored, results, total }` |
 | `AP.card(b, {sponsored})` | business card HTML (for grids) |
 | `AP.row(b, {sponsored})` | wide business row HTML (for result lists) |

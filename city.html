@@ -81,7 +81,7 @@ AP.ready(function () {
   }).join('');
 
   $('body').innerHTML =
-    '<div style="margin-top:32px">' + AP.sosStrip() + '</div>' +
+    '<div style="margin-top:32px">' + AP.sosStrip(c.slug) + '</div>' +
     '<div style="margin-top:32px">' + AP.ad('city-top', 'leaderboard') + '</div>' +
     '<section class="section" style="padding-top:40px"><div class="section-head"><div>' +
       '<h2>Browse by category</h2><p>Only categories with businesses in ' + AP.esc(c.name) + '.</p></div></div>' +

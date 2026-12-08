@@ -62,7 +62,7 @@ AP.ready(function () {
       return '<div' + (i === 2 || i === 3 ? ' class="hide-sm"' : '') + '><img src="' + AP.img(ph, i === 0 ? 1100 : 500, i === 0 ? 720 : 360) + '" alt="' + (i === 0 ? AP.esc(b.name) : '') + '"' + (i ? ' loading="lazy"' : '') + '></div>';
     }).join('') + '</div>' +
     '<div class="profile-head"><div class="avatar">' + AP.esc(b.name[0]) + '</div><div style="flex:1 1 400px;min-width:0">' +
-      '<div class="badges">' + (b.verified ? '<span class="badge badge-verified">' + AP.icon('check', 13) + 'Verified business</span>' : '<span class="badge badge-owner">Owner-submitted · not yet verified</span>') + AP.openBadge(b) + '</div>' +
+      '<div class="badges">' + (b.verified ? '<span class="badge badge-verified">' + AP.icon('check', 13) + 'Verified business</span>' : '<span class="badge badge-owner">Owner-submitted · not yet verified</span>') + AP.sosBadge(b) + AP.openBadge(b) + '</div>' +
       '<h1>' + AP.esc(b.name) + '</h1>' +
       '<div class="sub"><a href="' + AP.categoryUrl(c.slug) + '" style="font-weight:700">' + AP.esc(c.name) + '</a>' +
         (sub ? '<span aria-hidden="true">›</span><a href="' + AP.categoryUrl(c.slug, sub.slug) + '" style="font-weight:700">' + AP.esc(sub.name) + '</a>' : '') + '<span aria-hidden="true">·</span><span>' + AP.esc(b.tags.slice(0, 2).join(', ')) + '</span><span aria-hidden="true">·</span><span>' + AP.esc(place) + '</span></div></div></div>' +

@@ -446,7 +446,13 @@ ap-footer { display: block; }
 .sos-head { display: flex; align-items: center; gap: 8px; color: var(--bad); font-size: 16px; }
 .sos-nums { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto; }
 .sos-nums a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid #FECACA; color: var(--ink); font-size: 14px; font-weight: 600; }
-.sos-nums a b { color: var(--bad); font-size: 16px; font-weight: 800; }
+.sos-nums a { padding: 6px 8px 6px 16px; border-radius: 14px; gap: 12px; }
+.sos-nums a .s-t { display: flex; flex-direction: column; line-height: 1.25; }
+.sos-nums a .s-t small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.sos-nums a b { display: inline-flex; align-items: center; gap: 4px; background: var(--bad); color: #fff; font-size: 13px; font-weight: 700; border-radius: 10px; padding: 6px 10px; }
+.badge-sos { background: var(--bad-bg); color: var(--bad); }
+.sos-card .t a { color: var(--ink); }
+.sos-card .t a:hover { color: var(--teal); }
 .sos-nums a:hover { border-color: var(--bad); }
 .sos-more { display: inline-flex; align-items: center; gap: 6px; color: var(--bad); font-weight: 700; font-size: 14px; }
 .sos-more:hover { color: #991B1B; }
@@ -709,3 +715,6 @@ ap-footer { display: block; }
   .pt-menu { position: fixed; left: 12px; right: 12px; top: 68px; min-width: 0; }
 }
 .pt-table .linkbtn { font-size: inherit; }
+.sos-grid.biz { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.sos-grid.biz .sos-card { align-items: flex-start; }
+.sos-grid.biz .sos-card .btn { align-self: center; }

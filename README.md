@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser, o
 - `cities.html`, `city.html?slug=…`: all cities and one city
 - `guides.html`, `guide.html?slug=…`: local guides
 
-- `emergency.html`: national emergency and helpline numbers, plus hospitals and clinics by city
+- `emergency.html`: emergency services listed on AskPasa (hospitals, ambulances, 24-hour pharmacies, towing, emergency repairs) by city and type, plus national helplines
 
 **For businesses**
 - `add-business.html`: 5-step listing form with draft saving
@@ -63,7 +63,7 @@ Banner ad spaces (`AP.ad(slot, size)` in `app.js`) sit on the homepage, search r
 
 ## Before launch
 
-- Check every emergency number in `AP.emergency` (`data.js`) with the authority that runs it, and collect city-level numbers.
+- Emergency services: confirm each listed service really runs 24 hours or offers emergency call-outs before showing it, and check the national helplines in `AP.emergency`.
 - Every business in `data.js` is fictional sample content. Phone numbers, addresses, prices and contact details are `[placeholders]`.
 - Photos are Unsplash stock images loaded from images.unsplash.com. Replace them with real photos of businesses and places.
 - Forms, sign-in, the dashboard and the admin queue are front-end only. They need the backend (accounts, listings, review workflow).

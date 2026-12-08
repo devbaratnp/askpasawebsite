@@ -55,6 +55,7 @@
         <fieldset><legend>Trust &amp; hours</legend>
           <label class="check"><input type="checkbox" id="f-verified">Verified only</label>
           <label class="check"><input type="checkbox" id="f-open">Open now</label>
+          <label class="check"><input type="checkbox" id="f-emergency">Emergency service</label>
         </fieldset>
         <fieldset><legend>City</legend><div id="f-cities"></div></fieldset>
         <fieldset><legend>Category</legend><div id="f-cats"></div></fieldset>
@@ -79,16 +80,16 @@ AP.ready(function () {
   var state = {
     q: p.get('q') || '', city: p.get('city') || '', category: p.get('category') || '', sub: p.get('sub') || '',
     areas: (p.get('area') || '').split(',').filter(Boolean), letter: p.get('letter') || '',
-    verified: p.get('verified') === '1', open: p.get('open') === '1',
+    verified: p.get('verified') === '1', open: p.get('open') === '1', emergency: p.get('emergency') === '1',
     sort: p.get('sort') || 'relevance', page: +p.get('page') || 1
   };
 
   $('hs-q').value = state.q; $('hs-city').value = state.city; $('sort').value = state.sort;
-  $('f-verified').checked = state.verified; $('f-open').checked = state.open;
+  $('f-verified').checked = state.verified; $('f-open').checked = state.open; $('f-emergency').checked = state.emergency;
 
   function syncUrl() {
     var o = { q: state.q, city: state.city, category: state.category, sub: state.category ? state.sub : '', area: state.areas.join(','), letter: state.letter,
-      verified: state.verified ? '1' : '', open: state.open ? '1' : '', sort: state.sort === 'relevance' ? '' : state.sort, page: state.page > 1 ? state.page : '' };
+      verified: state.verified ? '1' : '', open: state.open ? '1' : '', emergency: state.emergency ? '1' : '', sort: state.sort === 'relevance' ? '' : state.sort, page: state.page > 1 ? state.page : '' };
     history.replaceState(null, '', AP.searchUrl(o));
   }
 
@@ -147,6 +148,7 @@ AP.ready(function () {
     if (state.letter) chips.push(['letter', 'Starts with ' + state.letter.toUpperCase()]);
     if (state.verified) chips.push(['verified', 'Verified only']);
     if (state.open) chips.push(['open', 'Open now']);
+    if (state.emergency) chips.push(['emergency', 'Emergency service']);
     $('active').innerHTML = chips.map(function (c) { return '<button type="button" data-k="' + AP.esc(c[0]) + '" aria-label="Remove filter ' + AP.esc(c[1]) + '">' + AP.esc(c[1]) + ' ' + AP.icon('close', 14) + '</button>'; }).join('');
   }
 
@@ -168,9 +170,9 @@ AP.ready(function () {
     if (!r.total) {
       var tips = ['momo', 'clinic', 'hotel', 'repair', 'tuition'];
       $('results').innerHTML = '<div class="empty"><h2>No businesses match that search</h2><p>Check the spelling, remove a filter, or try a related word.</p>' +
-        '<div class="chips">' + (state.city || state.category || state.verified || state.open || state.areas.length ? '<button class="chip" type="button" id="broaden">Search all of Nepal, no filters</button>' : '') +
+        '<div class="chips">' + (state.city || state.category || state.verified || state.open || state.emergency || state.areas.length ? '<button class="chip" type="button" id="broaden">Search all of Nepal, no filters</button>' : '') +
         tips.map(function (w) { return '<a class="chip" href="' + AP.searchUrl({ q: w, city: state.city }) + '">' + w + '</a>'; }).join('') + '</div></div>';
-      var br = $('broaden'); if (br) br.onclick = function () { state = { q: state.q, city: '', category: '', sub: '', areas: [], letter: '', verified: false, open: false, sort: 'relevance', page: 1 }; $('hs-city').value = ''; update(); };
+      var br = $('broaden'); if (br) br.onclick = function () { state = { q: state.q, city: '', category: '', sub: '', areas: [], letter: '', verified: false, open: false, emergency: false, sort: 'relevance', page: 1 }; $('hs-city').value = ''; update(); };
     } else {
       // An ad space sits after the 4th result (or at the end of a short list).
       var rowsHtml = slice.map(function (b, i) { return AP.row(b) + (i === 3 ? '<div class="ad-inline">' + AP.ad('search-inline', 'leaderboard') + '</div>' : ''); }).join('');
@@ -198,6 +200,7 @@ AP.ready(function () {
   $('sort').addEventListener('change', function () { state.sort = this.value; update(); });
   $('f-verified').addEventListener('change', function () { state.verified = this.checked; update(); });
   $('f-open').addEventListener('change', function () { state.open = this.checked; update(); });
+  $('f-emergency').addEventListener('change', function () { state.emergency = this.checked; update(); });
   $('filters').addEventListener('change', function (e) {
     if (e.target.name === 'cat') { state.category = e.target.value; state.sub = ''; update(); }
     if (e.target.name === 'sub') { state.sub = e.target.value; update(); }
@@ -208,8 +211,8 @@ AP.ready(function () {
     }
   });
   $('clear').addEventListener('click', function () {
-    state = { q: '', city: '', category: '', sub: '', areas: [], letter: '', verified: false, open: false, sort: 'relevance', page: 1 };
-    $('hs-q').value = ''; $('hs-city').value = ''; $('sort').value = 'relevance'; $('f-verified').checked = false; $('f-open').checked = false;
+    state = { q: '', city: '', category: '', sub: '', areas: [], letter: '', verified: false, open: false, emergency: false, sort: 'relevance', page: 1 };
+    $('hs-q').value = ''; $('hs-city').value = ''; $('sort').value = 'relevance'; $('f-verified').checked = false; $('f-open').checked = false; $('f-emergency').checked = false;
     render();
   });
   $('active').addEventListener('click', function (e) {
@@ -222,6 +225,7 @@ AP.ready(function () {
     else if (k === 'letter') state.letter = '';
     else if (k === 'verified') { state.verified = false; $('f-verified').checked = false; }
     else if (k === 'open') { state.open = false; $('f-open').checked = false; }
+    else if (k === 'emergency') { state.emergency = false; $('f-emergency').checked = false; }
     else if (k.indexOf('area:') === 0) state.areas = state.areas.filter(function (a) { return a !== k.slice(5); });
     update();
   });

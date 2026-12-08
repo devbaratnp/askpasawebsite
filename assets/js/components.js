@@ -21,7 +21,7 @@
     { title: 'Discover', links: [['Search businesses', 'search.html'], ['All categories', 'categories.html'], ['Cities', 'cities.html'], ['Local guides', 'guides.html']] },
     { title: 'Top cities', links: function () { return AP.cities.slice(0, 5).map(function (c) { return [c.name, 'city.html?slug=' + c.slug]; }); } },
     { title: 'For businesses', links: [['Add your business', 'add-business.html'], ['Claim your business', 'claim.html'], ['Advertise', 'advertise.html'], ['Business dashboard', 'dashboard.html']] },
-    { title: 'AskPasa', links: [['Emergency numbers', 'emergency.html'], ['About', 'about.html'], ['How verification works', 'verification.html'], ['Report a listing', 'report.html'], ['Contact', 'contact.html']] }
+    { title: 'AskPasa', links: [['Emergency services', 'emergency.html'], ['About', 'about.html'], ['How verification works', 'verification.html'], ['Report a listing', 'report.html'], ['Contact', 'contact.html']] }
   ];
   var LEGAL = [['Privacy', 'privacy.html'], ['Terms', 'terms.html'], ['Listing policy', 'terms.html#listing-policy']];
 
@@ -45,7 +45,7 @@
               '<button class="btn btn-accent hs-btn" type="submit" aria-label="Search">' + AP.icon('search', 18) + '<span class="hs-btn-text">Search</span></button>' +
             '</form>' +
             '<div class="header-actions">' +
-              '<a class="btn btn-sos btn-square show-sm" href="emergency.html" aria-label="Emergency numbers">' + AP.icon('siren', 20) + '</a>' +
+              '<a class="btn btn-sos btn-square show-sm" href="emergency.html" aria-label="Emergency services">' + AP.icon('siren', 20) + '</a>' +
               '<a class="btn btn-ghost hide-sm" href="login.html">Sign in</a>' +
               '<a class="btn btn-primary" href="add-business.html">' + AP.icon('store', 18) + '<span class="cta-long">Add Your Business</span><span class="cta-short">Add</span></a>' +
               '<button class="btn btn-outline btn-square menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">' + AP.icon('menu', 22) + '</button>' +
@@ -53,11 +53,11 @@
           '</div>' +
           '<div class="subnav"><div class="container"><nav class="nav" aria-label="Primary">' + navLinks +
             '<a class="nav-right" href="dashboard.html">Business dashboard</a>' +
-            '<a class="nav-sos' + (active === 'emergency' ? ' is-active' : '') + '" href="emergency.html">' + AP.icon('siren', 16) + 'Emergency numbers</a></nav></div></div>' +
+            '<a class="nav-sos' + (active === 'emergency' ? ' is-active' : '') + '" href="emergency.html">' + AP.icon('siren', 16) + 'Emergency services</a></nav></div></div>' +
           '<nav id="drawer" class="drawer" aria-label="Menu" hidden><div class="container" style="padding:0">' +
             NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') +
             '<a href="login.html">Sign in</a><a href="dashboard.html">Business dashboard</a>' +
-            '<a class="drawer-sos" href="emergency.html">' + AP.icon('siren', 18) + 'Emergency numbers</a>' +
+            '<a class="drawer-sos" href="emergency.html">' + AP.icon('siren', 18) + 'Emergency services</a>' +
           '</div></nav>' +
         '</header>';
 

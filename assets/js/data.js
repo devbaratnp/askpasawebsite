@@ -7,9 +7,9 @@
   AP.categories = [
     { slug: 'restaurants', name: 'Restaurants & Cafés', short: 'Restaurants', icon: 'utensils', img: 'photo-1694923450868-b432a8ee52aa', blurb: 'Nepali, Newari and Thakali kitchens, cafés, sweet shops and momo stalls.', subs: [['nepali-newari', 'Nepali & Newari'], ['thakali', 'Thakali kitchens'], ['momo-fast-food', 'Momo & fast food'], ['cafes', 'Cafés & bakeries'], ['sweets', 'Sweets & snacks']] },
     { slug: 'shopping', name: 'Shopping & Retail', short: 'Shopping', icon: 'bag', img: 'photo-1765784607115-022fa2ab6648', blurb: 'Groceries, clothing, handicrafts and everyday shops.', subs: [['grocery', 'Grocery & supermarkets'], ['clothing', 'Clothing & fabric'], ['handicrafts', 'Handicrafts & gifts'], ['electronics', 'Electronics & mobiles']] },
-    { slug: 'healthcare', name: 'Healthcare', short: 'Healthcare', icon: 'health', img: 'photo-1758691462878-6edc3d3da1be', blurb: 'Clinics, dentists, physiotherapy, eye care and pharmacies.', subs: [['hospitals', 'Hospitals'], ['clinics', 'Clinics & doctors'], ['children', 'Child health'], ['dental', 'Dental'], ['eye-care', 'Eye care'], ['physiotherapy', 'Physiotherapy'], ['pharmacies', 'Pharmacies']] },
+    { slug: 'healthcare', name: 'Healthcare', short: 'Healthcare', icon: 'health', img: 'photo-1758691462878-6edc3d3da1be', blurb: 'Clinics, dentists, physiotherapy, eye care and pharmacies.', subs: [['hospitals', 'Hospitals'], ['clinics', 'Clinics & doctors'], ['children', 'Child health'], ['ambulance', 'Ambulance services'], ['dental', 'Dental'], ['eye-care', 'Eye care'], ['physiotherapy', 'Physiotherapy'], ['pharmacies', 'Pharmacies']] },
     { slug: 'education', name: 'Education', short: 'Education', icon: 'cap', img: 'photo-1509062522246-3755977927d7', blurb: 'Tuition centres, language institutes, computer training and preschools.', subs: [['tuition', 'Tuition & coaching'], ['language', 'Language institutes'], ['computer', 'Computer training'], ['preschools', 'Preschools & schools'], ['colleges', 'Colleges']] },
-    { slug: 'automotive', name: 'Automotive', short: 'Automotive', icon: 'car', img: 'photo-1615906655593-ad0386982a0f', blurb: 'Garages, tyre shops, servicing and vehicle rentals.', subs: [['garages', 'Garages & servicing'], ['tyres', 'Tyres & alignment'], ['rentals', 'Vehicle rental'], ['showrooms', 'Showrooms']] },
+    { slug: 'automotive', name: 'Automotive', short: 'Automotive', icon: 'car', img: 'photo-1615906655593-ad0386982a0f', blurb: 'Garages, tyre shops, servicing and vehicle rentals.', subs: [['garages', 'Garages & servicing'], ['tyres', 'Tyres & alignment'], ['towing', 'Towing & roadside help'], ['rentals', 'Vehicle rental'], ['showrooms', 'Showrooms']] },
     { slug: 'real-estate', name: 'Real Estate', short: 'Real Estate', icon: 'home', img: 'photo-1784853879843-f3c5aacf2569', blurb: 'Apartments, houses and land for rent or sale.', subs: [['apartments', 'Apartments & flats'], ['houses', 'Houses'], ['land', 'Land & plots'], ['agents', 'Agents & brokers']] },
     { slug: 'hotels', name: 'Hotels & Stays', short: 'Hotels', icon: 'bed', img: 'photo-1611892440504-42a792e24d32', blurb: 'Hotels, hostels, guest houses and homestays.', subs: [['hotels', 'Hotels'], ['hostels', 'Hostels'], ['guest-houses', 'Guest houses & lodges'], ['homestays', 'Homestays']] },
     { slug: 'travel', name: 'Travel & Tours', short: 'Travel', icon: 'compass', img: 'photo-1610997686651-98492fd08108', blurb: 'Tour operators, ticketing, trekking and adventure sports.', subs: [['tour-operators', 'Tour operators'], ['ticketing', 'Ticketing'], ['trekking', 'Trekking'], ['adventure', 'Adventure sports'], ['safari', 'Jungle safari']] },
@@ -23,7 +23,7 @@
   // Sub-categories: [slug, name] pairs become { slug, name } objects.
   AP.categories.forEach(function (c) { c.subs = (c.subs || []).map(function (x) { return { slug: x[0], name: x[1] }; }); });
 
-  /* Emergency and helpline numbers for all of Nepal.
+  /* National helpline numbers, shown at the bottom of emergency.html.
      Check every number with the authority before launch. */
   AP.emergency = [
     { name: 'Police', number: '100', icon: 'shield', note: 'Nepal Police emergency' },
@@ -93,7 +93,13 @@
     ['easy-remit-centre', 'Easy Remit Centre', 'finance', 'remittance, money transfer', 'birgunj', 'Ghantaghar', 'Receive money transfers sent from abroad.', 1, 0, 'photo-1497366754035-f200968a6e72', '09:00-18:00', '2026-11-03'],
     ['newa-craft-house', 'Newa Craft House', 'shopping', 'handicraft, pottery, souvenirs, gifts', 'bhaktapur', 'Taumadhi', 'Handmade pottery, wood carvings and gifts.', 1, 0, 'photo-1546006200-f8c574598b28', '09:00-19:00', '2026-11-24'],
     ['asan-textiles', 'Asan Textiles', 'shopping', 'fabric, clothing, dhaka, kurta', 'kathmandu', 'Asan', 'Fabric, dhaka cloth and ready-made kurta.', 0, 0, 'photo-1781637851987-314fe0a2481c', '10:00-19:00', '2026-10-28'],
-    ['bharatpur-fresh-mart', 'Bharatpur Fresh Mart', 'shopping', 'grocery, supermarket, vegetables', 'bharatpur', 'Chaubiskothi', 'Groceries, fresh vegetables and household goods.', 1, 0, 'photo-1765784607115-022fa2ab6648', '07:00-21:00', '2026-11-14']
+    ['bharatpur-fresh-mart', 'Bharatpur Fresh Mart', 'shopping', 'grocery, supermarket, vegetables', 'bharatpur', 'Chaubiskothi', 'Groceries, fresh vegetables and household goods.', 1, 0, 'photo-1765784607115-022fa2ab6648', '07:00-21:00', '2026-11-14'],
+    ['valley-city-hospital', 'Valley City Hospital', 'healthcare', 'hospital, emergency, icu, accident', 'kathmandu', 'Maharajgunj', 'General hospital with a 24-hour emergency ward, ICU and ambulance bay.', 1, 0, 'photo-1758691462878-6edc3d3da1be', '00:00-24:00', '2026-11-30'],
+    ['koshi-city-hospital', 'Koshi City Hospital', 'healthcare', 'hospital, emergency, maternity', 'biratnagar', 'Traffic Chowk', 'Hospital with emergency care, maternity and surgery.', 1, 0, 'photo-1638202993928-7267aad84c31', '00:00-24:00', '2026-11-18'],
+    ['pokhara-ambulance-service', 'Pokhara Ambulance Service', 'healthcare', 'ambulance, emergency, patient transport', 'pokhara', 'Nayabazar', 'Ambulances with oxygen, for emergencies and hospital transfers.', 1, 0, 'photo-1758691463582-11aea602cd4a', '00:00-24:00', '2026-12-01'],
+    ['valley-ambulance-network', 'Valley Ambulance Network', 'healthcare', 'ambulance, emergency, oxygen', 'lalitpur', 'Satdobato', 'Ambulances across the valley, with trained staff on board.', 0, 0, 'photo-1758691463198-dc663b8a64e4', '00:00-24:00', '2026-12-04'],
+    ['patan-24-hour-pharmacy', 'Patan 24-Hour Pharmacy', 'healthcare', 'pharmacy, medicine, chemist, 24 hour', 'lalitpur', 'Pulchowk', 'Medicines and first-aid supplies, open day and night.', 1, 0, 'photo-1638202993928-7267aad84c31', '00:00-24:00', '2026-11-22'],
+    ['kalanki-towing-service', 'Kalanki Towing & Roadside Help', 'automotive', 'towing, breakdown, recovery, puncture', 'kathmandu', 'Kalanki', 'Towing, jump starts and puncture help on the road, day and night.', 1, 0, 'photo-1615906655593-ad0386982a0f', '00:00-24:00', '2026-11-27']
   ];
 
   // Sub-category of each business (second level under its category).
@@ -143,13 +149,31 @@
     'easy-remit-centre': 'remittance',
     'newa-craft-house': 'handicrafts',
     'asan-textiles': 'clothing',
-    'bharatpur-fresh-mart': 'grocery'
+    'bharatpur-fresh-mart': 'grocery',
+    'valley-city-hospital': 'hospitals',
+    'koshi-city-hospital': 'hospitals',
+    'pokhara-ambulance-service': 'ambulance',
+    'valley-ambulance-network': 'ambulance',
+    'patan-24-hour-pharmacy': 'pharmacies',
+    'kalanki-towing-service': 'towing'
+  };
+
+  // Businesses that offer an emergency service, with what they offer.
+  var EMERGENCY = {
+    'valley-city-hospital': 'Emergency ward, 24 hours',
+    'koshi-city-hospital': 'Emergency ward, 24 hours',
+    'pokhara-ambulance-service': 'Ambulance, 24 hours',
+    'valley-ambulance-network': 'Ambulance, 24 hours',
+    'patan-24-hour-pharmacy': 'Open 24 hours',
+    'kalanki-towing-service': 'Towing, 24 hours',
+    'quick-fix-electricians': 'Emergency call-outs',
+    'valley-plumbing-services': 'Emergency call-outs'
   };
 
   AP.businesses = rows.map(function (r, i) {
     var h = r[10].split('-');
     return {
-      id: r[0], name: r[1], category: r[2], sub: SUB[r[0]] || '',
+      id: r[0], name: r[1], category: r[2], sub: SUB[r[0]] || '', emergency: EMERGENCY[r[0]] || '',
       tags: r[3].split(',').map(function (t) { return t.trim(); }),
       city: r[4], area: r[5], desc: r[6],
       verified: !!r[7], sponsored: !!r[8], img: r[9],

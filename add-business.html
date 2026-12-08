@@ -152,6 +152,14 @@
                   <p class="help">Leave a day blank if you have not decided yet. Times are Nepal time.</p>
                 </div>
                 <div id="hours" class="form" style="gap:16px"></div>
+                <div class="field">
+                  <label class="check" for="biz-emergency" style="font-weight:600"><input type="checkbox" id="biz-emergency"> <span>We offer an emergency service</span></label>
+                  <p class="help">For hospitals, ambulances, 24-hour pharmacies, towing and emergency repairs. Verified emergency services are listed on the Emergency services page.</p>
+                </div>
+                <div class="field" id="emergency-what-field" hidden>
+                  <label for="biz-emergency-what">What emergency service do you offer?</label>
+                  <input class="input" id="biz-emergency-what" type="text" placeholder="For example: Ambulance, 24 hours">
+                </div>
                 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
                   <button class="btn btn-outline btn-sm" type="button" id="same-hours">Same hours every day</button>
                   <span class="help" id="same-msg" role="status"></span>
@@ -233,6 +241,8 @@ AP.ready(function () {
     }).join('') : '<option value="">Choose a main category first</option>';
   }
   document.getElementById('biz-category').addEventListener('change', fillSubs);
+  function syncEmergency() { document.getElementById('emergency-what-field').hidden = !document.getElementById('biz-emergency').checked; }
+  document.getElementById('biz-emergency').addEventListener('change', syncEmergency);
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $('biz-form');
@@ -376,7 +386,8 @@ AP.ready(function () {
         ['Facebook page', val('biz-facebook')]
       ] },
       { n: 4, title: 'Photos & hours', rows: [['Photos', photos.length + (photos.length === 1 ? ' photo' : ' photos')]]
-        .concat(DAYS.map(function (d) { return [d[1], hoursText(d[0])]; })) }
+        .concat(DAYS.map(function (d) { return [d[1], hoursText(d[0])]; }))
+        .concat([['Emergency service', $('biz-emergency').checked ? ($('biz-emergency-what').value.trim() || 'Yes') : 'No']]) }
     ];
     $('review').innerHTML = sections.map(function (s) {
       return '<div style="border-top:1px solid var(--line-2);padding-top:18px">' +
@@ -647,6 +658,7 @@ AP.ready(function () {
   try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (err) { draft = null; }
   if (draft && typeof draft === 'object') {
     restore(draft);
+    syncEmergency();
     $('restore-wrap').hidden = false;
     show(Math.min(Math.max(Number(draft.step) || 1, 1), TOTAL));
   } else {

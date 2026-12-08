@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emergency numbers in Nepal | AskPasa</title>
-<meta name="description" content="Police, fire, ambulance and helpline numbers for Nepal, with hospitals and clinics in each city. Tap a number to call.">
+<title>Emergency services in Nepal | AskPasa</title>
+<meta name="description" content="Hospitals, ambulances, 24-hour pharmacies, towing and emergency repairs across Nepal. Tap to call.">
 <meta name="theme-color" content="#0F4C5C">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -18,43 +18,40 @@
 <main>
 <section class="page-hero">
   <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Emergency numbers</span></nav>
-    <h1>Emergency numbers</h1>
-    <p class="lead">Police, fire, ambulance and helplines for all of Nepal. On a phone, tap a number to call it.</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Emergency services</span></nav>
+    <h1>Emergency services</h1>
+    <p class="lead">Hospitals, ambulances, 24-hour pharmacies, towing and emergency repairs listed on AskPasa. On a phone, tap Call.</p>
   </div>
 </section>
 
 <div class="container">
   <section class="section" style="padding-top:40px">
     <div class="section-head">
-      <div><h2>National numbers</h2><p>These work from any phone in Nepal, free of charge.</p></div>
-    </div>
-    <div class="sos-grid" id="national"></div>
-    <div class="alert alert-warn" style="margin-top:20px">Before launch: check each number with the authority that runs it. [PLACEHOLDER: date last checked]</div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div><h2>Hospitals and clinics by city</h2><p>Health listings on AskPasa in the city you choose.</p></div>
+      <div><h2 id="where">Across Nepal</h2><p id="count"></p></div>
       <label style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--teal)">City
         <select class="select" id="city" data-cities="All of Nepal" style="width:auto;min-height:42px"></select>
       </label>
     </div>
-    <div class="layout">
-      <div class="main card" id="health"></div>
-      <div class="aside">
-        <div class="card-soft">
-          <h3 style="font-size:20px;font-weight:800">City emergency contacts</h3>
-          <p class="muted" style="margin-top:6px;font-size:15px">Local police stations, ambulance services and blood banks for each city.</p>
-          <p style="margin-top:12px;font-size:15px">[PLACEHOLDER: city-level numbers to be collected and verified]</p>
-        </div>
-        <div class="card">
-          <h3 style="font-size:20px;font-weight:800">Run an ambulance or hospital?</h3>
-          <p class="muted" style="margin-top:6px;font-size:15px">Add your service so people can find it when it matters.</p>
-          <a class="btn btn-primary btn-block" style="margin-top:16px" href="add-business.html">Add your service</a>
-        </div>
+    <div class="chips" id="types" style="margin-bottom:24px"></div>
+    <div id="groups" style="display:grid;gap:36px"></div>
+  </section>
+
+  <section class="section">
+    <div class="band">
+      <div style="flex:1 1 440px;min-width:0">
+        <div class="eyebrow">For businesses</div>
+        <h2 style="margin-top:12px">Run a hospital, ambulance or 24-hour service?</h2>
+        <p>Add your business and tick “We offer an emergency service”. Once our team checks it, it shows here and in the red emergency strip.</p>
+        <div style="margin-top:28px"><a class="btn btn-accent" href="add-business.html">Add your service</a></div>
       </div>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2 style="font-size:26px">National helplines</h2><p>Government numbers for all of Nepal. Check each one before launch.</p></div>
+    </div>
+    <div class="sos-grid" id="national"></div>
   </section>
 </div>
 </main>
@@ -65,21 +62,30 @@
 <script>
 AP.ready(function () {
   var $ = function (id) { return document.getElementById(id); };
+  var type = AP.param('type');
   $('national').innerHTML = AP.emergency.map(AP.sosCard).join('');
 
-  var HEALTH = ['hospitals', 'clinics', 'children', 'pharmacies'];
-  function renderHealth() {
-    var city = $('city').value, c = AP.city(city);
-    var list = AP.businesses.filter(function (b) {
-      return b.category === 'healthcare' && HEALTH.indexOf(b.sub) > -1 && (!city || b.city === city);
-    });
-    $('health').innerHTML = '<h3 style="font-size:20px;font-weight:800">' + (c ? 'In ' + AP.esc(c.name) : 'Across Nepal') + '</h3>' +
-      (list.length ? list.map(AP.miniRow).join('')
-        : '<p class="muted" style="margin-top:10px">No hospitals or clinics listed here yet.</p>') +
-      '<a class="link-arrow" style="margin-top:14px" href="' + AP.searchUrl({ category: 'healthcare', city: city }) + '">All healthcare' + (c ? ' in ' + AP.esc(c.name) : '') + ' ' + AP.icon('arrow', 18) + '</a>';
+  function render() {
+    var city = $('city').value, c = AP.city(city), all = AP.emergencyBiz(city);
+    $('where').textContent = c ? 'In ' + c.name : 'Across Nepal';
+    $('count').textContent = all.length + ' emergency service' + (all.length === 1 ? '' : 's') + ' listed. Verified ones come first.';
+    $('types').innerHTML = '<button type="button" class="chip' + (!type ? ' is-active' : '') + '" data-type="">All</button>' + AP.sosTypes.map(function (t) {
+      var n = all.filter(function (b) { return AP.sosType(b).key === t.key; }).length;
+      return '<button type="button" class="chip' + (type === t.key ? ' is-active' : '') + '" data-type="' + t.key + '">' + AP.esc(t.name) + ' (' + n + ')</button>';
+    }).join('');
+    var groups = AP.sosTypes.filter(function (t) { return !type || t.key === type; }).map(function (t) {
+      var list = all.filter(function (b) { return AP.sosType(b).key === t.key; });
+      return '<div><h3 style="font-size:20px;font-weight:800;display:flex;gap:10px;align-items:center">' + AP.icon(t.icon, 22) + AP.esc(t.name) + '</h3>' +
+        (list.length ? '<div class="sos-grid biz" style="margin-top:14px">' + list.map(AP.sosBizCard).join('') + '</div>'
+          : '<p class="muted" style="margin-top:10px">None listed' + (c ? ' in ' + AP.esc(c.name) : '') + ' yet.</p>') + '</div>';
+    }).join('');
+    $('groups').innerHTML = groups;
+    var u = new URLSearchParams(); if (city) u.set('city', city); if (type) u.set('type', type);
+    history.replaceState(null, '', 'emergency.html' + (u.toString() ? '?' + u : ''));
   }
-  $('city').addEventListener('change', renderHealth);
-  renderHealth();
+  $('city').addEventListener('change', render);
+  $('types').addEventListener('click', function (e) { var b = e.target.closest('[data-type]'); if (b) { type = b.getAttribute('data-type'); render(); } });
+  render();
 });
 </script>
 </body>
